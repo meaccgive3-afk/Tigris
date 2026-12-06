@@ -54,9 +54,9 @@ class OnScreenKeyboard(context: Context) : View(context) {
             bottomRow("123", "عربي"),
         )
         Page.ARABIC -> listOf(
-            "ض ص ث ق ف غ ع ه خ ح".split(" ").map { K(it) },
-            "ش س ي ب ل ا ت ن م ك".split(" ").map { K(it) },
-            "ط ئ ء ؤ ر لا ى ة و ز ظ".split(" ").map { K(it) } + listOf(K("⌫", null, 1.5f)),
+            "ض ص ث ق ف غ ع ه خ ح ج".split(" ").map { K(it) },
+            "ش س ي ب ل ا ت ن م ك ط".split(" ").map { K(it) },
+            "ئ ء ؤ ر لا ى ة و ز ظ".split(" ").map { K(it) } + listOf(K("⌫", null, 1.5f)),
             bottomRow("123", "ABC"),
         )
         Page.NUMBERS -> listOf(
@@ -68,7 +68,7 @@ class OnScreenKeyboard(context: Context) : View(context) {
     }
 
     private fun bottomRow(pageKey: String, langKey: String) = listOf(
-        K(pageKey, null, 1.4f), K(langKey, null, 1.4f), K("space", " ", 4f),
+        K(pageKey, null, 1.4f), K(langKey, null, 1.4f), K(I18n.text(R.string.kb_space), " ", 4f),
         K(if (showPassword) I18n.text(R.string.kb_hide) else I18n.text(R.string.kb_show), null, 1.6f),
         K(I18n.text(R.string.kb_done), null, 1.6f),
     )
@@ -92,25 +92,28 @@ class OnScreenKeyboard(context: Context) : View(context) {
         val rows = rows()
         val w = width.toFloat()
         var y = 0f
-        val radius = dp(12f)
+        val radius = dp(10f)
         for ((ri, row) in rows.withIndex()) {
             val totalSpan = row.sumOf { it.span.toDouble() }.toFloat()
             val unit = (w - gap * (row.size - 1)) / totalSpan
             var x = 0f
-            for ((ci, k) in row.withIndex()) {
+            val rtl = page == Page.ARABIC
+            val order = if (rtl) row.indices.reversed().toList() else row.indices.toList()
+            for (ci in order) {
+                val k = row[ci]
                 val kw = unit * k.span
                 val r = RectF(x, y, x + kw, y + keyH)
                 val focused = ri == focusRow && ci == focusCol && hasFocus()
-                bg.color = Color.argb(if (focused) 110 else 45, 255, 255, 255)
+                bg.color = Color.argb(if (focused) 150 else 50, 255, 255, 255)
                 canvas.drawRoundRect(r, radius, radius, bg)
                 if (focused) {
-                    stroke.color = Color.WHITE; stroke.strokeWidth = dp(2f)
+                    stroke.color = Color.WHITE; stroke.strokeWidth = dp(2.5f)
                     canvas.drawRoundRect(r, radius, radius, stroke)
                 }
                 txt.textSize = dp(if (k.label.length > 2) 15f else 20f)
                 txt.typeface = if (k.label == "عربي" || k.label == "ABC" || k.text != null) android.graphics.Typeface.DEFAULT else android.graphics.Typeface.DEFAULT_BOLD
                 val cy = r.centerY() - (txt.descent() + txt.ascent()) / 2
-                canvas.drawText(if (k.label == "space") "" else k.label, r.centerX(), cy, txt)
+                canvas.drawText(k.label, r.centerX(), cy, txt)
                 rects.add(r); keys.add(k)
                 x += kw + gap
             }

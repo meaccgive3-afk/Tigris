@@ -165,6 +165,8 @@ class SettingsActivity : Activity() {
     private lateinit var repo: AppRepo
     private lateinit var list: LinearLayout
     private lateinit var heading: TextView
+    private var leftPanel: View? = null
+    private var viewportPanel: View? = null
     private lateinit var about: TextView
     private lateinit var icon: ImageView
     private lateinit var backdrop: ImageView
@@ -223,6 +225,7 @@ class SettingsActivity : Activity() {
             marginStart = dp(56); topMargin = dp(42)
         })
         val left = FrameLayout(this).apply { clipChildren = false; clipToPadding = false }
+        leftPanel = left
         icon = ImageView(this).apply {
             showIcon(this)
             scaleType = ImageView.ScaleType.FIT_CENTER
@@ -280,6 +283,7 @@ class SettingsActivity : Activity() {
         scroll.addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ ->
             v.clipBounds = Rect(0, 0, v.width, v.height)
         }
+        viewportPanel = viewport
         root.addView(viewport, FrameLayout.LayoutParams(-1, -1).apply {
             marginStart = dp(438); marginEnd = dp(40); topMargin = dp(38); bottomMargin = dp(30)
         })
@@ -322,6 +326,18 @@ class SettingsActivity : Activity() {
     private fun show(p: Page, focusIndex: Int = 0) {
         page = p
         clicked = focusIndex
+        // The Wi-Fi page is a full-width Tizen-style network screen: no left icon/description column.
+        val fullWidth = p == Page.WIFI
+        leftPanel?.visibility = if (fullWidth) View.GONE else View.VISIBLE
+        viewportPanel?.let { vp ->
+            val lp = vp.layoutParams as FrameLayout.LayoutParams
+            val ms = if (fullWidth) dp(56) else dp(438)
+            val me = if (fullWidth) dp(56) else dp(40)
+            val tm = if (fullWidth) dp(128) else dp(38)
+            if (lp.marginStart != ms || lp.marginEnd != me || lp.topMargin != tm) {
+                lp.marginStart = ms; lp.marginEnd = me; lp.topMargin = tm; vp.layoutParams = lp
+            }
+        }
         glass.removeWithin(list)
         list.removeAllViews()
         scroll.scrollTo(0, 0)
@@ -702,7 +718,7 @@ class SettingsActivity : Activity() {
 
     private fun wifiPage() {
         val mode = Privileged.detect(this, prefs)
-        groupHeading(I18n.text(R.string.wifi_title), I18n.text(R.string.wifi_desc))
+        heading.text = I18n.text(R.string.wifi_title)
         row(I18n.text(R.string.wifi_mode), null, {
             I18n.text(when (mode) {
                 PrivilegeMode.PRIVILEGED -> R.string.wifi_mode_system
@@ -711,8 +727,12 @@ class SettingsActivity : Activity() {
             })
         }) { }
         val st = WifiSettings.status(this)
-        if (mode != PrivilegeMode.USER) {
-            row(I18n.text(R.string.wifi_title), null, { onOff(st.enabled) }, checked = { st.enabled }) {
+        // The switch row is always visible. Privileged/root toggle directly; a normal install
+        // cannot (Android 10+), so the tap opens the system Wi-Fi panel and the note says so.
+        row(I18n.text(R.string.wifi_title), if (mode == PrivilegeMode.USER) I18n.text(R.string.wifi_toggle_system_note) else null,
+            { onOff(st.enabled) }, checked = { st.enabled }) {
+            if (mode == PrivilegeMode.USER) WifiSettings.openSystemWifi(this)
+            else {
                 if (!WifiSettings.setEnabled(this, !st.enabled, mode))
                     Toast.makeText(this, I18n.text(R.string.wifi_toggle_failed), Toast.LENGTH_LONG).show()
                 list.postDelayed({ if (!isFinishing && !isDestroyed) show(page, 0) }, 1500)
@@ -722,26 +742,36 @@ class SettingsActivity : Activity() {
             if (mode == PrivilegeMode.USER) information(I18n.text(R.string.wifi_title), I18n.text(R.string.wifi_off))
         } else {
             row(if (st.ssid.isBlank()) I18n.text(R.string.wifi_not_connected) else st.ssid, null,
-                { if (st.ssid.isBlank()) "" else I18n.text(R.string.wifi_connected, st.rssi, st.linkSpeedMbps) + "  " + I18n.text(R.string.wifi_ip, st.ip) }) { }
+                { if (st.ssid.isBlank()) "" else I18n.text(R.string.wifi_connected_short) },
+                chevron = st.ssid.isNotBlank(),
+                appIcon = if (st.ssid.isBlank()) null else WifiIcon(WifiSettings.bars(st.rssi), true, true),
+                details = if (st.ssid.isBlank()) null else "\u2066" + st.rssi + " dBm\u2069 · \u2066" + st.linkSpeedMbps + " Mb/s\u2069 · IP \u2066" + st.ip + "\u2069") {
+                if (st.ssid.isNotBlank()) dialog(I18n.text(R.string.wifi_forget), st.ssid,
+                    primary = I18n.text(R.string.wifi_forget), confirm = {
+                        WifiSettings.forget(this, st.ssid, WifiSettings.saved(this).firstOrNull { it.ssid == st.ssid }?.savedId ?: -1)
+                        show(page, 0); true
+                    })
+            }
         }
         if (!WifiSettings.hasLocationPermission(this)) {
             row(I18n.text(R.string.wifi_permission), I18n.text(R.string.wifi_permission_help), { "" }, chevron = true) {
                 requestPermissions(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION), 4077)
             }
         } else if (st.enabled) {
+            row(I18n.text(R.string.wifi_add_network), null, { "" }, chevron = true) { wifiAddNetwork() }
             row(I18n.text(R.string.wifi_rescan), null, { "" }) { v ->
                 v.text = I18n.text(R.string.wifi_rescan_wait)
                 if (!WifiSettings.startScan(this)) Toast.makeText(this, I18n.text(R.string.wifi_scan_limited), Toast.LENGTH_LONG).show()
                 list.postDelayed({ if (!isFinishing && !isDestroyed) show(page, 1) }, 2500)
             }
-            for (net in WifiSettings.networks(this)) {
+            for (net in WifiSettings.networks(this).filter { it.ssid != st.ssid }) {
                 row(net.ssid, null, {
                     when {
                         net.connected -> I18n.text(R.string.wifi_connected_short)
                         net.suggested -> I18n.text(R.string.wifi_added_short)
-                        else -> (if (net.secured) I18n.text(R.string.wifi_secured) else I18n.text(R.string.wifi_open)) + " \u00b7 " + (net.level * 25) + "%"
+                        else -> ""
                     }
-                }, chevron = !net.connected) {
+                }, chevron = !net.connected, appIcon = WifiIcon(net.level, net.secured, net.connected)) {
                     when {
                         net.connected && net.suggested -> dialog(I18n.text(R.string.wifi_forget), net.ssid,
                             primary = I18n.text(R.string.wifi_forget), confirm = { WifiSettings.forget(this, net.ssid, net.savedId); show(page, 0); true })
@@ -758,7 +788,8 @@ class SettingsActivity : Activity() {
             if (saved.isNotEmpty()) {
                 row(I18n.text(R.string.wifi_saved), null, { "" }) { }
                 for (net in saved) {
-                    row(net.ssid, null, { if (net.connected) I18n.text(R.string.wifi_connected_short) else "" }, chevron = true) {
+                    row(net.ssid, null, { if (net.connected) I18n.text(R.string.wifi_connected_short) else "" }, chevron = true,
+                        appIcon = WifiIcon(0, true, net.connected)) {
                         dialog(I18n.text(R.string.wifi_forget), net.ssid,
                             primary = I18n.text(R.string.wifi_forget), confirm = { WifiSettings.forget(this, net.ssid, net.savedId); show(page, 0); true })
                     }
@@ -777,21 +808,77 @@ class SettingsActivity : Activity() {
         }
     }
 
+    private fun wifiAddNetwork() {
+        val ssid = EditText(this).apply {
+            isSingleLine = true
+            hint = I18n.text(R.string.wifi_ssid_hint)
+            textSize = 20f
+            setTextColor(Color.WHITE); setHintTextColor(IDLE_VALUE)
+            background = rounded(Color.argb(45,255,255,255), dp(14).toFloat())
+            setPadding(dp(18), 0, dp(18), 0)
+            gravity = Gravity.CENTER_VERTICAL or Gravity.START
+            minHeight = dp(56); isCursorVisible = true; showSoftInputOnFocus = false
+        }
+        val pass = EditText(this).apply {
+            isSingleLine = true
+            hint = I18n.text(R.string.wifi_password_hint)
+            textSize = 20f
+            setTextColor(Color.WHITE); setHintTextColor(IDLE_VALUE)
+            background = rounded(Color.argb(45,255,255,255), dp(14).toFloat())
+            setPadding(dp(18), 0, dp(18), 0)
+            gravity = Gravity.CENTER_VERTICAL or Gravity.START
+            minHeight = dp(56); isCursorVisible = true
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+            showSoftInputOnFocus = false
+        }
+        val kb = OnScreenKeyboard(this).apply { target = pass; syncShow(false) }
+        val focusTarget = View.OnFocusChangeListener { v, has -> if (has) kb.target = v as EditText }
+        ssid.onFocusChangeListener = focusTarget; pass.onFocusChangeListener = focusTarget
+        val down = View.OnKeyListener { v, code, ev ->
+            if (code == KeyEvent.KEYCODE_DPAD_DOWN && ev.action == KeyEvent.ACTION_DOWN) {
+                (if (v === ssid) pass else kb).requestFocus(); true
+            } else false
+        }
+        ssid.setOnKeyListener(down); pass.setOnKeyListener(down)
+        val connect = {
+            val name = ssid.text.toString().trim()
+            val pw = pass.text.toString()
+            when {
+                name.isEmpty() -> { ssid.error = "SSID"; ssid.requestFocus(); false }
+                pw.isNotEmpty() && pw.length < 8 -> { pass.error = "8+"; pass.requestFocus(); false }
+                else -> { wifiConnect(name, pw.ifEmpty { null }, false); true }
+            }
+        }
+        kb.onDone = { if (connect()) activeDialog?.dismiss() }
+        val column = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding(dp(4), dp(4), dp(4), 0)
+            addView(ssid, android.widget.LinearLayout.LayoutParams(-1, dp(56)))
+            addView(pass, android.widget.LinearLayout.LayoutParams(-1, dp(56)).apply { topMargin = dp(12) })
+            addView(kb, android.widget.LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(18) })
+        }
+        dialog(I18n.text(R.string.wifi_add_network), body = column, tall = true,
+            primary = I18n.text(R.string.wifi_connect), confirm = connect)
+    }
+
     private fun wifiPassword(net: WifiSettings.Network) {
         val input = EditText(this).apply {
             isSingleLine = true
             hint = I18n.text(R.string.wifi_password_hint)
-            textSize = 18f
+            textSize = 20f
             setTextColor(Color.WHITE)
             setHintTextColor(IDLE_VALUE)
-            background = rounded(Color.argb(45,255,255,255), dp(12).toFloat())
-            setPadding(dp(16), dp(12), dp(16), dp(12))
-            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+            background = rounded(Color.argb(45,255,255,255), dp(14).toFloat())
+            setPadding(dp(18), 0, dp(18), 0)
+            gravity = Gravity.CENTER_VERTICAL or Gravity.START
+            minHeight = dp(56)
+            isCursorVisible = true
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
             showSoftInputOnFocus = false
         }
         val kb = OnScreenKeyboard(this).apply {
             target = input
-            syncShow(true)
+            syncShow(false)
         }
         input.setOnKeyListener { _, code, ev ->
             if (code == KeyEvent.KEYCODE_DPAD_DOWN && ev.action == KeyEvent.ACTION_DOWN) { kb.requestFocus(); true } else false
@@ -804,10 +891,11 @@ class SettingsActivity : Activity() {
         kb.onDone = { if (connect()) activeDialog?.dismiss() }
         val column = android.widget.LinearLayout(this).apply {
             orientation = android.widget.LinearLayout.VERTICAL
-            addView(input, android.widget.LinearLayout.LayoutParams(-1, -2))
-            addView(kb, android.widget.LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
+            setPadding(dp(4), dp(4), dp(4), 0)
+            addView(input, android.widget.LinearLayout.LayoutParams(-1, dp(56)))
+            addView(kb, android.widget.LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(18) })
         }
-        dialog(I18n.text(R.string.wifi_password_title, net.ssid), body = column,
+        dialog(I18n.text(R.string.wifi_password_title, net.ssid), body = column, tall = true,
             primary = I18n.text(R.string.wifi_connect), confirm = connect)
     }
 
@@ -1181,12 +1269,12 @@ class SettingsActivity : Activity() {
     }
 
     private fun dialog(title: String, message: String? = null, body: View? = null,
-                       compact: Boolean = false, primary: String = getString(android.R.string.ok),
+                       compact: Boolean = false, tall: Boolean = false, primary: String = getString(android.R.string.ok),
                        secondary: String = getString(android.R.string.cancel),
                        secondaryAction: (() -> Unit)? = null, confirm: () -> Boolean = { true }) {
         activeDialog?.dismiss()
         activeDialog = SettingsDialog(this, scene ?: Backgrounds.render("graphite"), title,
-            message, body, compact, primary, confirm, secondary, secondaryAction).also { it.show() }
+            message, body, compact, tall, primary, confirm, secondary, secondaryAction).also { it.show() }
     }
 
     /** Search only after the user selects Search; the platform owns the TV keyboard. */
@@ -1277,7 +1365,7 @@ class SettingsActivity : Activity() {
     /** One focus target per row; explicit switch/checkbox semantics and bounded value width. */
     private fun row(label: String, desc: String?, value: () -> String, chevron: Boolean = false,
                     checked: (() -> Boolean)? = null, checkbox: Boolean = false,
-                    appIcon: Drawable? = null, onClick: (TextView) -> Unit) {
+                    appIcon: Drawable? = null, details: String? = null, onClick: (TextView) -> Unit) {
         val r = object : LinearLayout(this) {
             override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfo) {
                 super.onInitializeAccessibilityNodeInfo(info)
@@ -1309,7 +1397,17 @@ class SettingsActivity : Activity() {
             gravity = Gravity.END
             maxWidth = dp(155)
         }
-        r.addView(l, LinearLayout.LayoutParams(0, -2, 1f))
+        if (details != null) {
+            val d = text(13f, IDLE_VALUE).apply { text = details; maxLines = 2; ellipsize = TextUtils.TruncateAt.END }
+            val stack = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                addView(l, LinearLayout.LayoutParams(-1, -2))
+                addView(d, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(4) })
+            }
+            r.addView(stack, LinearLayout.LayoutParams(0, -2, 1f))
+        } else {
+            r.addView(l, LinearLayout.LayoutParams(0, -2, 1f))
+        }
         r.addView(v, LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(14) })
         val toggle = if (checked != null && !checkbox) UpdateSwitch(this) else null
         toggle?.let { r.addView(it, LinearLayout.LayoutParams(dp(42), dp(26)).apply { marginStart = dp(14) }) }

@@ -111,11 +111,16 @@ class RenderHomeTest {
             findFirst(dv, android.widget.EditText::class.java)?.setText("maj1")
             findFirst(dv, OnScreenKeyboard::class.java)?.requestFocus()
             org.robolectric.shadows.ShadowLooper.idleMainLooper(2, java.util.concurrent.TimeUnit.SECONDS)
+            val behind: View = act.window.decorView
+            behind.measure(View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY))
+            behind.layout(0, 0, 1920, 1080)
             val root2: View = dlg.window!!.decorView
             root2.measure(View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY))
             root2.layout(0, 0, 1920, 1080)
             val bmp2 = Bitmap.createBitmap(1920, 1080, Bitmap.Config.ARGB_8888)
-            root2.draw(Canvas(bmp2))
+            val cv = Canvas(bmp2)
+            behind.draw(cv)
+            root2.draw(cv)
             FileOutputStream(File(out, screen + "_" + java.util.Locale.getDefault().language + ".png")).use { bmp2.compress(Bitmap.CompressFormat.PNG, 100, it) }
             return
         } else if (screen == "settings") {

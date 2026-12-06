@@ -22,6 +22,7 @@ internal class SettingsDialog(
     message: String? = null,
     body: View? = null,
     compact: Boolean = false,
+    tall: Boolean = false,
     primary: String,
     private val confirm: () -> Boolean = { true },
     secondary: String = activity.getString(android.R.string.cancel),
@@ -37,7 +38,7 @@ internal class SettingsDialog(
         root.setBackgroundColor(Color.argb(130, 3, 7, 15))
         root.clipChildren = false
         val width = minOf(activity.dp(650), activity.resources.displayMetrics.widthPixels - activity.dp(80))
-        val height = minOf(activity.dp(if (compact) 242 else 410),
+        val height = minOf(activity.dp(if (compact) 242 else if (tall) 620 else 410),
             activity.resources.displayMetrics.heightPixels - activity.dp(76))
         val frame = FrameLayout(activity).apply {
             background = rounded(Color.argb(230, 12, 22, 36), activity.dp(28).toFloat())

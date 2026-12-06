@@ -35,4 +35,8 @@
     <string name="kb_show">显示</string>
     <string name="kb_hide">隐藏</string>
     <string name="kb_done">完成</string>
+    <string name="kb_space">空格</string>
+    <string name="wifi_toggle_system_note">Android 10 及以上仅允许系统应用切换 Wi-Fi;此项将打开系统 Wi-Fi 面板。</string>
+    <string name="wifi_add_network">添加网络</string>
+    <string name="wifi_ssid_hint">网络名称 (SSID)</string>
 </resources>

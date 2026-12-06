@@ -35,4 +35,8 @@
     <string name="kb_show">إظهار</string>
     <string name="kb_hide">إخفاء</string>
     <string name="kb_done">تم</string>
+    <string name="kb_space">مسافة</string>
+    <string name="wifi_toggle_system_note">Android 10 وما بعده يسمح فقط لتطبيقات النظام بتبديل Wi-Fi؛ يفتح هذا لوحة Wi-Fi في النظام.</string>
+    <string name="wifi_add_network">إضافة شبكة</string>
+    <string name="wifi_ssid_hint">اسم الشبكة (SSID)</string>
 </resources>

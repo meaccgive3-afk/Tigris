@@ -115,5 +115,10 @@ object WifiSettings {
         }
     }
 
+    /** Signal strength as 0..4 bars for the row icon. */
+    fun bars(rssi: Int): Int = when {
+        rssi >= -55 -> 4; rssi >= -66 -> 3; rssi >= -77 -> 2; rssi >= -88 -> 1; else -> 0
+    }
+
     fun openSystemWifi(ctx: Context) = ctx.startActivity(Intent(Settings.ACTION_WIFI_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 }
