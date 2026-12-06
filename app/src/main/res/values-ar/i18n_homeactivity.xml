@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="i18n_homeactivity_001" formatted="false">إعدادات الشبكة</string>
+    <string name="i18n_homeactivity_002" formatted="false">مركز التحكم</string>
+    <string name="i18n_homeactivity_003" formatted="false">إعدادات الشاشة الرئيسية</string>
+    <string name="i18n_homeactivity_004" formatted="false">EEEE، d MMM</string>
+    <string name="i18n_homeactivity_005">تعذّر فتح %1$s</string>
+    <string name="i18n_homeactivity_006" formatted="false">تعديل الشاشة الرئيسية</string>
+    <string name="i18n_homeactivity_007" formatted="false">إزالة من الشاشة الرئيسية</string>
+    <string name="i18n_homeactivity_008" formatted="false">إلغاء</string>
+    <string name="i18n_homeactivity_009" formatted="false">تعديل الشاشة الرئيسية</string>
+    <string name="i18n_homeactivity_010" formatted="false">نقل إلى مجلد</string>
+    <string name="i18n_homeactivity_011" formatted="false">إخفاء</string>
+    <string name="i18n_homeactivity_012" formatted="false">إلغاء</string>
+    <string name="i18n_homeactivity_013" formatted="false">معلومات التطبيق</string>
+    <string name="i18n_homeactivity_014" formatted="false">إلغاء تثبيت التطبيق</string>
+    <string name="i18n_homeactivity_015" formatted="false">إلغاء</string>
+    <string name="i18n_homeactivity_016" formatted="false">اسم المجلد</string>
+    <string name="i18n_homeactivity_017" formatted="false">حفظ</string>
+    <string name="i18n_homeactivity_018" formatted="false">إلغاء</string>
+    <string name="i18n_homeactivity_019" formatted="false">أدخل اسمًا</string>
+    <string name="i18n_homeactivity_020" formatted="false">نقل إلى مجلد</string>
+    <string name="i18n_homeactivity_021" formatted="false">مجلد جديد…</string>
+    <string name="i18n_homeactivity_022" formatted="false">مجلد جديد</string>
+    <string name="i18n_homeactivity_023" formatted="false">إلغاء</string>
+    <string name="i18n_homeactivity_024">تعذّر فتح %1$s</string>
+    <string name="i18n_homeactivity_025" formatted="false">إدارة</string>
+    <string name="i18n_homeactivity_026" formatted="false">رجوع</string>
+    <string name="i18n_homeactivity_027" formatted="false">هذا المجلد فارغ. اضغط مطولًا على تطبيق في الشاشة الرئيسية لنقله إلى هنا.</string>
+    <string name="i18n_homeactivity_028" formatted="false">إعادة تسمية</string>
+    <string name="i18n_homeactivity_029" formatted="false">إخراج التطبيق</string>
+    <string name="i18n_homeactivity_030" formatted="false">تعديل الشاشة الرئيسية</string>
+    <string name="i18n_homeactivity_031" formatted="false">حذف المجلد</string>
+    <string name="i18n_homeactivity_032" formatted="false">إعادة إلى الشاشة الرئيسية</string>
+    <string name="i18n_homeactivity_033" formatted="false">إلغاء</string>
+    <string name="i18n_homeactivity_034">حذف %1$s؟</string>
+    <string name="i18n_homeactivity_035" formatted="false">ستعود أيقونات التطبيقات إلى الشاشة الرئيسية. لن يتم إلغاء تثبيت التطبيقات.</string>
+    <string name="i18n_homeactivity_036" formatted="false">حذف</string>
+    <string name="i18n_homeactivity_037" formatted="false">إلغاء</string>
+    <string name="i18n_homeactivity_038" formatted="false">إلغاء</string>
+    <string name="i18n_homeactivity_039" formatted="false">يجب أولًا السماح بالتصحيح المحلي</string>
+    <string name="i18n_homeactivity_040" formatted="false">اختر «ابدأ»، ثم اختر «السماح دائمًا» عندما يطلب التلفاز إذن التصحيح.</string>
+    <string name="i18n_homeactivity_041" formatted="false">ابدأ</string>
+    <string name="i18n_homeactivity_042" formatted="false">إلغاء</string>
+    <string name="i18n_homeactivity_043" formatted="false">هذا تطبيق مثبّت مسبقًا. بعد إزالته لن يظهر في الشاشة الرئيسية ولن يعمل في الخلفية. يمكنك استعادته من إعدادات الشاشة الرئيسية ← التطبيقات المثبّتة مسبقًا المُزالة.</string>
+    <string name="i18n_homeactivity_044" formatted="false">هذا تطبيق شاشة رئيسية يمكنه العمل بدلًا من الحالي عند تعطله. إذا أزلته وتوقف هذا المشغّل، فلن يكون لدى التلفاز شاشة رئيسية احتياطية. سيتم حذف التطبيق وبياناته.</string>
+    <string name="i18n_homeactivity_045" formatted="false">سيتم حذف التطبيق وبياناته.</string>
+    <string name="i18n_homeactivity_046">إلغاء تثبيت «%1$s»؟</string>
+    <string name="i18n_homeactivity_047" formatted="false">إلغاء التثبيت</string>
+    <string name="i18n_homeactivity_048" formatted="false">إلغاء</string>
+    <string name="i18n_homeactivity_049" formatted="false">استخدم أزرار الأسهم للتحريك، ثم اضغط OK عند الانتهاء</string>
+    <string name="i18n_homeactivity_050" formatted="false">تفعيل الإيقاف وتحرير الذاكرة</string>
+    <string name="i18n_homeactivity_051" formatted="false">اختر «ابدأ»، ثم اختر «السماح دائمًا» عندما يطلب التلفاز إذن التصحيح.</string>
+    <string name="i18n_homeactivity_052" formatted="false">ابدأ</string>
+    <string name="i18n_homeactivity_053" formatted="false">لاحقًا</string>
+    <string name="i18n_homeactivity_054" formatted="false">في النافذة، حدّد «السماح دائمًا» ثم اضغط «سماح»</string>
+    <string name="i18n_homeactivity_055" formatted="false">تم التفعيل. الإيقاف وتحرير الذاكرة جاهزان.</string>
+    <string name="i18n_homeactivity_056" formatted="false">فشل التفويض. يمكنك المحاولة مجددًا من إعدادات الشاشة الرئيسية.</string>
+    <string name="i18n_homeactivity_057">فشل إلغاء التثبيت: %1$s</string>
+    <string name="i18n_homeactivity_058" formatted="false">التصحيح المحلي غير متاح</string>
+</resources>

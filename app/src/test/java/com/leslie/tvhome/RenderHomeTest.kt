@@ -19,7 +19,13 @@ import java.io.FileOutputStream
 @Config(sdk = [34], qualifiers = "w960dp-h540dp-land-xhdpi")
 class RenderHomeTest {
     @Test
-    fun renderHome() {
+    fun renderHome() = render()
+
+    @Test
+    @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi")
+    fun renderHomeAr() = render()
+
+    private fun render() {
         val out = File(System.getProperty("render.out") ?: "/tmp/render").also { it.mkdirs() }
         Prefs(ApplicationProvider.getApplicationContext()).apply { welcomeCompleted = true; adbAuthorized = true; intro = Prefs.INTRO_OFF }
         val app = ApplicationProvider.getApplicationContext<android.app.Application>()
