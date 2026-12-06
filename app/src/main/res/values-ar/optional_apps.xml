@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="optional_hgtv_name">دراما HGTV القصيرة</string>
+    <string name="optional_apps_help">تطبيقات تلفاز اختيارية · MiracastReceiver (البث) وHGTV (الدراما القصيرة) تطبيقان منفصلان من جهات خارجية. لا يتم تنزيل أو تثبيت شيء حتى تختار «تثبيت». تظهر التطبيقات المثبّتة في شبكة التطبيقات ويمكن وضعها في الشريط. التحديثات التلقائية تنطبق فقط على التطبيقات المثبّتة بالفعل.</string>
+    <string name="optional_app_open">فتح %1$s</string>
+    <string name="optional_app_not_installed">هذا التطبيق غير مثبّت بعد</string>
+    <string name="optional_missing_digest">ينقص ملف APK الخارجي ملخص SHA-256 موثّق للإصدار. تم إيقاف التثبيت.</string>
+</resources>

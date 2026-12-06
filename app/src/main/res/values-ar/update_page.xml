@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_page_description">أبقِ تلفازك محدّثًا.
+أضف التطبيقات عند الحاجة.</string>
+    <string name="update_auto_description">يحدّث التطبيقات المثبّتة فقط. لا تُثبَّت التطبيقات الاختيارية تلقائيًا.</string>
+    <string name="update_section_home">Tigris</string>
+    <string name="update_section_optional">تطبيقات اختيارية</string>
+    <string name="update_version_status">%1$s · %2$s</string>
+    <string name="update_working">جارٍ العمل…</string>
+    <string name="update_app_version">Tigris %1$s</string>
+    <string name="update_available_version">التحديث إلى %1$s</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_apps_group">التطبيقات</string>
+    <string name="settings_row_value">%1$s · %2$s</string>
+    <string name="settings_removed_empty">لا توجد تطبيقات لاستعادتها. ستظهر هنا التطبيقات المثبّتة مسبقًا المحذوفة.</string>
+    <string name="settings_search">بحث</string>
+    <string name="settings_city_short">أدخل اسم مدينة</string>
+    <string name="settings_city_minimum">أدخل حرفين على الأقل.</string>
+    <string name="settings_about">Tigris %1$s
+
+بيت لتلفازك. التطبيقات والخلفيات وعناصر التحكم بتصميم Liquid Glass.</string>
+</resources>

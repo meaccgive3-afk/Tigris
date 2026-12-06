@@ -1,0 +1,10 @@
+{
+"media_quality_wall_title": "جودة الخلفيات",
+"media_quality_wall_desc": "تلقائي: استخدام UHD على تلفازات 4K القادرة عند توفر ذاكرة كافية. 1080p: وضع التوافق. تفضيل 4K: محاولة UHD والرجوع عند عدم التوفر.",
+"media_quality_aerial_title": "جودة الفيديو الجوي",
+"media_quality_aerial_desc": "تلقائي: استخدام 4K HEVC على تلفازات 4K المدعومة. تفضيل 4K: المحاولة عند توفر فك الترميز بالعتاد. متوافق: استخدام 2K. يعود التشغيل تلقائيًا عند الحاجة.",
+"media_quality_4k": "تفضيل 4K",
+"media_quality_1080": "1080p",
+"media_quality_auto": "تلقائي",
+"media_quality_compat": "متوافق"
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="i18n_keeperservice_001" formatted="false">خلفية الشاشة الرئيسية</string>
+    <string name="i18n_keeperservice_002" formatted="false">الشاشة الرئيسية</string>
+    <string name="i18n_keeperservice_003" formatted="false">تحرير الذاكرة تلقائيًا في وضع الاستعداد</string>
+</resources>

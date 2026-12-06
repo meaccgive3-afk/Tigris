@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome_continue">اضغط OK للمتابعة  ‹</string>
+    <string name="welcome_writing">Tigris. اضغط OK لإنهاء حركة الشعار.</string>
+    <string name="welcome_preview">معاينة ترحيب الاستخدام الأول</string>
+    <string name="welcome_preview_help">شاهد شعار Tigris يُكتب بنفسه على سماء زرقاء. المعاينة لا تعيد ضبط إعداد الاستخدام الأول.</string>
+</resources>

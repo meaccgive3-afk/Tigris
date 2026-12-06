@@ -1,0 +1,10 @@
+{
+"update_page_description": "أبقِ تلفازك محدّثًا.\nأضف التطبيقات عند الحاجة.",
+"update_auto_description": "يحدّث التطبيقات المثبّتة فقط. لا تُثبَّت التطبيقات الاختيارية تلقائيًا.",
+"update_section_home": "Tigris",
+"update_section_optional": "تطبيقات اختيارية",
+"update_version_status": "%1$s · %2$s",
+"update_working": "جارٍ العمل…",
+"update_app_version": "Tigris %1$s",
+"update_available_version": "التحديث إلى %1$s"
+}
