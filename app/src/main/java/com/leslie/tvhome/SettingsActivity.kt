@@ -193,7 +193,7 @@ class SettingsActivity : Activity() {
      * rebuilt on return; the others are app lists.
      */
     private enum class Page(val settings: Boolean) {
-        MAIN(true), HOME(true), APPEARANCE(true), WALLPAPER(true), SAVER(true), WIDGETS(true),
+        MAIN(true), HOME(true), APPEARANCE(true), WALLPAPER(true), SAVER(true), WIDGETS(true), PRAYER(true),
         INTRO(true), APPS(true), POWER(true), SYSTEM(true), CLOCK(true),
         KEEP(false), HIDDEN(false), REMOVED(false), SHELF_APP(false)
     }
@@ -332,6 +332,7 @@ class SettingsActivity : Activity() {
             Page.WALLPAPER -> wallpaperPage()
             Page.SAVER -> saverPage()
             Page.WIDGETS -> widgetsPage()
+            Page.PRAYER -> prayerPage()
             Page.INTRO -> introPage()
             Page.APPS -> appsPage()
             Page.POWER -> powerPage()
@@ -474,6 +475,7 @@ class SettingsActivity : Activity() {
         group(Page.WALLPAPER, I18n.text(R.string.settings_wallpaper_title), I18n.text(R.string.settings_wallpaper_desc)) { wallpaperLabel() }
         group(Page.SAVER, I18n.text(R.string.settings_saver_title), I18n.text(R.string.settings_saver_desc)) { onOff(prefs.frameScreensaver) }
         group(Page.WIDGETS, I18n.text(R.string.settings_widgets_title), I18n.text(R.string.settings_widgets_desc))
+        group(Page.PRAYER, I18n.text(R.string.prayer_settings), I18n.text(R.string.prayer_enabled_help))
         group(Page.INTRO, I18n.text(R.string.i18n_settingsactivity_040), I18n.text(R.string.settings_intro_desc)) { introLabel() }
 
         section(I18n.text(R.string.settings_group_manage))
@@ -664,6 +666,33 @@ class SettingsActivity : Activity() {
                 prefs.weatherCity = city.name
                 prefs.weatherLatitude = city.latitude
                 prefs.weatherLongitude = city.longitude
+                value.text = city.name
+            }
+        }
+    }
+
+    private fun prayerPage() {
+        groupHeading(I18n.text(R.string.prayer_settings), I18n.text(R.string.prayer_enabled_help))
+        row(I18n.text(R.string.prayer_enabled), I18n.text(R.string.prayer_enabled_help),
+            { onOff(prefs.prayerEnabled) }, checked = { prefs.prayerEnabled }) {
+            prefs.prayerEnabled = !prefs.prayerEnabled
+            PrayerScheduler.schedule(this)
+            show(page, clicked)
+        }
+        if (!prefs.prayerEnabled) return
+        row(I18n.text(R.string.prayer_method), I18n.text(R.string.prayer_method_help),
+            { prefs.prayerMethod.title() }) {
+            val all = PrayerMethod.entries
+            prefs.prayerMethod = all[(all.indexOf(prefs.prayerMethod) + 1) % all.size]
+            PrayerScheduler.schedule(this)
+        }
+        row(I18n.text(R.string.prayer_city), I18n.text(R.string.prayer_city_help),
+            { prefs.prayerCity.ifBlank { I18n.text(R.string.prayer_default_city) } }, chevron = true) { value ->
+            selectWeatherCity { city ->
+                prefs.prayerCity = city.name
+                prefs.prayerLatitude = city.latitude
+                prefs.prayerLongitude = city.longitude
+                PrayerScheduler.schedule(this)
                 value.text = city.name
             }
         }

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_fajr">الفجر</string>
+    <string name="prayer_dhuhr">الظهر</string>
+    <string name="prayer_asr">العصر</string>
+    <string name="prayer_maghrib">المغرب</string>
+    <string name="prayer_isha">العشاء</string>
+    <string name="prayer_alert_title">%1$s بعد</string>
+    <string name="prayer_alert_now">حان وقت %1$s</string>
+    <string name="prayer_alert_time">%1$s</string>
+    <string name="prayer_channel">تذكير الصلاة</string>
+    <string name="prayer_settings">تذكير الصلاة</string>
+    <string name="prayer_enabled">تذكيري قبل كل صلاة</string>
+    <string name="prayer_enabled_help">يعرض تنبيهًا مع عدّ تنازلي قبل 10 دقائق من الفجر والظهر والعصر والمغرب والعشاء. تُحسب الأوقات على التلفاز دون إنترنت. فوق التطبيقات الأخرى يحتاج إلى إذن «العرض فوق التطبيقات الأخرى»، وإلا يُستخدم إشعار.</string>
+    <string name="prayer_method">طريقة الحساب</string>
+    <string name="prayer_method_help">أم القرى هي الطريقة الرسمية في المملكة العربية السعودية.</string>
+    <string name="prayer_city">موقع الصلاة</string>
+    <string name="prayer_city_help">مكان ثابت تُحسب له أوقات الصلاة. لا يُحدَّد تلقائيًا.</string>
+    <string name="prayer_method_umm_al_qura">أم القرى</string>
+    <string name="prayer_method_mwl">رابطة العالم الإسلامي</string>
+    <string name="prayer_method_egypt">الهيئة المصرية العامة للمساحة</string>
+    <string name="prayer_method_karachi">كراتشي</string>
+    <string name="prayer_method_isna">ISNA</string>
+    <string name="prayer_default_city">الرياض</string>
+</resources>

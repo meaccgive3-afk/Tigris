@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_fajr">晨礼</string>
+    <string name="prayer_dhuhr">晌礼</string>
+    <string name="prayer_asr">晡礼</string>
+    <string name="prayer_maghrib">昏礼</string>
+    <string name="prayer_isha">宵礼</string>
+    <string name="prayer_alert_title">%1$s 倒计时</string>
+    <string name="prayer_alert_now">%1$s 时间到</string>
+    <string name="prayer_alert_time">%1$s</string>
+    <string name="prayer_channel">礼拜提醒</string>
+    <string name="prayer_settings">礼拜提醒</string>
+    <string name="prayer_enabled">每次礼拜前提醒我</string>
+    <string name="prayer_enabled_help">在晨礼、晌礼、晡礼、昏礼和宵礼前 10 分钟显示带倒计时的提醒。时间在电视上离线计算。在其他应用上方显示需要“显示在其他应用上层”权限，否则使用通知。</string>
+    <string name="prayer_method">计算方法</string>
+    <string name="prayer_method_help">乌姆古拉是沙特阿拉伯的官方方法。</string>
+    <string name="prayer_city">礼拜地点</string>
+    <string name="prayer_city_help">用于计算礼拜时间的固定地点，不会自动定位。</string>
+    <string name="prayer_method_umm_al_qura">乌姆古拉</string>
+    <string name="prayer_method_mwl">穆斯林世界联盟</string>
+    <string name="prayer_method_egypt">埃及大地测量总局</string>
+    <string name="prayer_method_karachi">卡拉奇</string>
+    <string name="prayer_method_isna">ISNA</string>
+    <string name="prayer_default_city">利雅得</string>
+</resources>

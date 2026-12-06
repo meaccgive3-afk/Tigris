@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+    <string name="prayer_alert_title">%1$s in</string>
+    <string name="prayer_alert_now">It is time for %1$s</string>
+    <string name="prayer_alert_time">%1$s</string>
+    <string name="prayer_channel">Prayer reminders</string>
+    <string name="prayer_settings">Prayer Reminders</string>
+    <string name="prayer_enabled">Remind me before each prayer</string>
+    <string name="prayer_enabled_help">Shows an alert with a countdown 10 minutes before Fajr, Dhuhr, Asr, Maghrib and Isha. Times are calculated on the TV with no network. Over other apps it needs the "display over other apps" permission; otherwise a notification is used.</string>
+    <string name="prayer_method">Calculation method</string>
+    <string name="prayer_method_help">Umm al-Qura is the official method in Saudi Arabia.</string>
+    <string name="prayer_city">Prayer location</string>
+    <string name="prayer_city_help">Fixed place used for prayer times. Not detected automatically.</string>
+    <string name="prayer_method_umm_al_qura">Umm al-Qura</string>
+    <string name="prayer_method_mwl">Muslim World League</string>
+    <string name="prayer_method_egypt">Egyptian General Authority</string>
+    <string name="prayer_method_karachi">Karachi</string>
+    <string name="prayer_method_isna">ISNA</string>
+    <string name="prayer_default_city">Riyadh</string>
+</resources>

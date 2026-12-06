@@ -25,8 +25,7 @@ class RenderHomeTest {
     @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi")
     fun renderHomeAr() = render()
 
-    private fun render(screen: String = "home") {
-        val out = File(System.getProperty("render.out") ?: "/tmp/render").also { it.mkdirs() }
+    private fun setupHome(): HomeActivity {
         Prefs(ApplicationProvider.getApplicationContext()).apply { welcomeCompleted = true; adbAuthorized = true; intro = Prefs.INTRO_OFF }
         val app = ApplicationProvider.getApplicationContext<android.app.Application>()
         File(app.filesDir, "wall").apply { mkdirs() }.let { d ->
@@ -48,11 +47,19 @@ class RenderHomeTest {
         }
         val ctrl = Robolectric.buildActivity(HomeActivity::class.java).create().start().resume().visible()
         org.robolectric.shadows.ShadowLooper.idleMainLooper(2, java.util.concurrent.TimeUnit.SECONDS)
-        var act: Activity = ctrl.get()
+        return ctrl.get()
+    }
+
+    private fun render(screen: String = "home") {
+        val out = File(System.getProperty("render.out") ?: "/tmp/render").also { it.mkdirs() }
+        var act: Activity = setupHome()
         if (screen == "control") {
             val f = HomeActivity::class.java.getDeclaredField("control").apply { isAccessible = true }
             (f.get(act) as ControlCenter).open()
             org.robolectric.shadows.ShadowLooper.idleMainLooper(2, java.util.concurrent.TimeUnit.SECONDS)
+        } else if (screen == "prayer") {
+            (act as HomeActivity).showPrayerAlert(Prayer.ASR, java.time.ZonedDateTime.now().plusMinutes(8).plusSeconds(23))
+            org.robolectric.shadows.ShadowLooper.idleMainLooper(3, java.util.concurrent.TimeUnit.SECONDS)
         } else if (screen == "settings") {
             val c2 = Robolectric.buildActivity(SettingsActivity::class.java).create().start().resume().visible()
             org.robolectric.shadows.ShadowLooper.idleMainLooper(2, java.util.concurrent.TimeUnit.SECONDS)
@@ -68,6 +75,62 @@ class RenderHomeTest {
 
     @Test fun renderControl() = render("control")
     @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi") fun renderControlAr() = render("control")
+    @Test fun renderPrayer() = render("prayer")
+    @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi") fun renderPrayerAr() = render("prayer")
     @Test fun renderSettings() = render("settings")
     @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi") fun renderSettingsAr() = render("settings")
+
+    /**
+     * Drives the real alert frame by frame: intro, time-compressed countdown, finish, exit.
+     * Robolectric completes ViewPropertyAnimator instantly, so the intro and exit frames apply the
+     * app's own animation parameters (OvershootInterpolator 1.1, 650 ms in / 380 ms out, -120 dp
+     * slide, 0.92 scale) manually. Countdown, ring, texts and layout are the real view.
+     */
+    @Test
+    @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi")
+    fun renderPrayerVideo() {
+        val dir = File("/tmp/frames").also { it.deleteRecursively(); it.mkdirs() }
+        val act = setupHome()
+        val root = act.window.decorView as android.widget.FrameLayout
+        root.measure(View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY))
+        root.layout(0, 0, 1920, 1080)
+        var offset = 0L
+        val t0 = java.time.ZonedDateTime.now()
+        PrayerAlertView.testClock = { t0.plus(java.time.Duration.ofMillis(offset)) }
+        val v = PrayerAlertView(act, Prayer.ASR, t0.plusSeconds(75)) { }
+        val content = HomeActivity::class.java.getDeclaredField("root").apply { isAccessible = true }.get(act) as android.widget.FrameLayout
+        content.addView(v, android.widget.FrameLayout.LayoutParams(-2, -2, android.view.Gravity.TOP or android.view.Gravity.CENTER_HORIZONTAL).apply { topMargin = act.dp(36) })
+        var n = 0
+        val bmp = Bitmap.createBitmap(1920, 1080, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+        fun snap() {
+            org.robolectric.shadows.ShadowLooper.idleMainLooper()
+            bmp.eraseColor(android.graphics.Color.BLACK)
+            root.draw(canvas)
+            FileOutputStream(File(dir, "f%04d.jpg".format(java.util.Locale.US, n++))).use { bmp.compress(Bitmap.CompressFormat.JPEG, 92, it) }
+        }
+        val drop = act.dp(120).toFloat()
+        val interp = android.view.animation.OvershootInterpolator(1.1f)
+        // Intro: 650 ms of the real spring curve, 20 frames.
+        for (i in 0..19) {
+            val p = interp.getInterpolation((i * 33f / 650f).coerceAtMost(1f))
+            v.translationY = -drop * (1 - p); v.scaleX = 0.92f + 0.08f * p; v.scaleY = 0.92f + 0.08f * p; v.alpha = p
+            snap()
+        }
+        v.translationY = 0f; v.scaleX = 1f; v.scaleY = 1f; v.alpha = 1f
+        // Countdown: 75 s at 500 ms per frame (time-compressed 15x).
+        repeat(150) { offset += 500; org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMillis(500)); snap() }
+        repeat(16) { offset += 33; org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMillis(33)); snap() }  // pulse
+        repeat(60) { offset += 33; org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMillis(33)); snap() }  // hold final state
+        // Exit: the real 380 ms slide-up fade, driven by hand.
+        for (i in 1..12) {
+            val p = i / 12f
+            v.translationY = -drop * p; v.alpha = 1 - p
+            snap()
+        }
+        content.removeView(v)
+        repeat(6) { snap() }
+        PrayerAlertView.testClock = null
+        println("FRAMES " + n)
+    }
 }

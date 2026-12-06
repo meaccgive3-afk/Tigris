@@ -278,6 +278,30 @@ class Prefs(ctx: Context) {
         get() = sp.getString("weather_longitude", "0")!!.toDoubleOrNull() ?: 0.0
         set(v) = sp.edit().putString("weather_longitude", v.toString()).apply()
 
+    /** Prayer reminders: 10 minutes before each prayer. Offline, fixed location (default: Riyadh city center). */
+    var prayerEnabled: Boolean
+        get() = sp.getBoolean("prayer_enabled", true)
+        set(v) = sp.edit().putBoolean("prayer_enabled", v).apply()
+
+    var prayerMethod: PrayerMethod
+        get() = runCatching { PrayerMethod.valueOf(sp.getString("prayer_method", "")!!) }.getOrDefault(PrayerMethod.UMM_AL_QURA)
+        set(v) = sp.edit().putString("prayer_method", v.name).apply()
+
+    /** Blank means the default Riyadh city place. */
+    var prayerCity: String
+        get() = sp.getString("prayer_city", "")!!
+        set(v) = sp.edit().putString("prayer_city", v).apply()
+
+    var prayerLatitude: Double
+        get() = sp.getString("prayer_latitude", "")!!.toDoubleOrNull() ?: PRAYER_DEFAULT_LAT
+        set(v) = sp.edit().putString("prayer_latitude", v.toString()).apply()
+
+    var prayerLongitude: Double
+        get() = sp.getString("prayer_longitude", "")!!.toDoubleOrNull() ?: PRAYER_DEFAULT_LON
+        set(v) = sp.edit().putString("prayer_longitude", v.toString()).apply()
+
+    /** Zone the prayer times are shown in: the TV's own zone. */
+
     /** 24-hour clock ("14:05") instead of "2:05 PM". */
     var clock24: Boolean
         get() = sp.getBoolean("clock_24", false)
@@ -434,6 +458,8 @@ class Prefs(ctx: Context) {
         const val TILE_AUTO = "auto"
         const val TILE_BANNER = "banner"
         const val TILE_ICON = "icon"
+        const val PRAYER_DEFAULT_LAT = 24.7136
+        const val PRAYER_DEFAULT_LON = 46.6753
         const val INTRO_OFF = "off"
         const val INTRO_BOOT = "boot"
         const val INTRO_WAKE = "wake"

@@ -72,6 +72,7 @@ class HomeActivity : Activity(), TileAdapter.Listener {
     }
 
     private lateinit var root: FrameLayout
+    private var prayerAlert: PrayerAlertView? = null
     private lateinit var scene: FrameLayout
     private lateinit var backdrop: FrameLayout
     private lateinit var bg: ImageView
@@ -1846,8 +1847,18 @@ class HomeActivity : Activity(), TileAdapter.Listener {
         main.postDelayed({ Guard.rebindIfStalled(this) }, 5_000)
     }
 
+    /** Prayer reminder shown while Home is in front: top center, like tvOS banners. */
+    fun showPrayerAlert(prayer: Prayer, time: java.time.ZonedDateTime) {
+        prayerAlert?.dismiss()
+        val v = PrayerAlertView(this, prayer, time) { view -> root.removeView(view); if (prayerAlert === view) prayerAlert = null }
+        prayerAlert = v
+        root.addView(v, FrameLayout.LayoutParams(-2, -2, android.view.Gravity.TOP or android.view.Gravity.CENTER_HORIZONTAL).apply { topMargin = dp(36) })
+        v.start()
+    }
+
     override fun onResume() {
         super.onResume()
+        PrayerAlerts.homeHost = { prayer, time -> showPrayerAlert(prayer, time); true }
         IdleTimerTakeover.noteHomeResumed()
         IdleTimerTakeover.sync(this)
         // Rebuild only after Settings changes column count; order/folders remain in Prefs.
@@ -1910,6 +1921,8 @@ class HomeActivity : Activity(), TileAdapter.Listener {
         val interactive = getSystemService(android.os.PowerManager::class.java)?.isInteractive == true
         outboundLaunch = HomeReturnPolicy.markPaused(outboundLaunch, interactive)
         cancelReturnCue()
+        if (PrayerAlerts.homeHost != null) PrayerAlerts.homeHost = null
+        prayerAlert?.dismiss(); prayerAlert = null
         HomeGuardService.onHomePaused()
         resumed = false
         prefs.unobserve(wallpaperChanges)

@@ -7,6 +7,7 @@ class App : Application() {
         super.onCreate()
         ScreensaverScope.register(this)
         I18n.initialize(this)
+        Updates.executor.execute { PrayerScheduler.schedule(this) }
         Updates.executor.execute {
             val legacyShots = java.io.File(cacheDir, "app_shots")
             if (legacyShots.exists() && !legacyShots.deleteRecursively()) {

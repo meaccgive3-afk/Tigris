@@ -11,6 +11,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- RevivalSync.ensure() reads and writes the Android SyncAdapter configuration.
          Normal permissions, installed automatically; no runtime prompt or ADB grant. -->
     <uses-permission android:name="android.permission.READ_SYNC_SETTINGS" />
@@ -96,6 +97,15 @@
         <service
             android:name=".KeeperService"
             android:exported="false" />
+
+        <receiver android:name=".PrayerReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
 
         <receiver
             android:name=".BootReceiver"
