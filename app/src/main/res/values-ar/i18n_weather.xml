@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="weather_settings">بطاقة الطقس</string>
+  <string name="weather_settings_help">طقس Open-Meteo اختياري في الشاشة الرئيسية؛ متوقف افتراضيًا.</string>
+  <string name="weather_city_settings">مدينة الطقس</string>
+  <string name="weather_city_help">ابحث عن مدينة. لا يوجد تحديد تلقائي للموقع.</string>
+  <string name="weather_choose_city">اختر مدينة</string>
+  <string name="weather_search_city">ابحث عن مدينة بالاسم</string>
+  <string name="weather_city_unknown">غير محددة</string>
+  <string name="weather_city_none">لم يتم العثور على مدن مطابقة</string>
+  <string name="weather_city_error">تعذّر البحث عن المدن. تحقق من الشبكة.</string>
+  <string name="weather_weather_pending">اختر مدينة من الإعدادات</string>
+  <string name="weather_weather_unavailable">الطقس غير متاح</string>
+  <string name="weather_card_text" formatted="false">%1$s  %2$s · %3$s°%7$s · %6$s\nالعظمى %4$s°%7$s · الصغرى %5$s°%7$s</string>
+  <string name="weather_clear">صافٍ</string><string name="weather_partly">غائم جزئيًا</string>
+  <string name="weather_cloud">غائم</string><string name="weather_fog">ضباب</string>
+  <string name="weather_rain">مطر</string><string name="weather_snow">ثلج</string>
+  <string name="weather_storm">عاصفة رعدية</string>
+  <string name="weather_unit_settings">وحدة الحرارة</string>
+  <string name="weather_unit_help">مئوية أو فهرنهايت.</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="i18n_wallpapers_001" formatted="false">خلفيات 360</string>
+    <string name="i18n_wallpapers_002" formatted="false">Liziyuan</string>
+    <string name="i18n_wallpapers_003" formatted="false">متحف كليفلاند للفنون · ملكية عامة</string>
+    <string name="i18n_wallpapers_004" formatted="false">خلفيات أنمي</string>
+    <string name="i18n_wallpapers_005" formatted="false">مناظر طبيعية</string>
+    <string name="i18n_wallpapers_006" formatted="false">حيوانات أليفة لطيفة</string>
+    <string name="i18n_wallpapers_007" formatted="false">فنون جميلة</string>
+    <string name="i18n_wallpapers_008" formatted="false">صوري</string>
+    <string name="i18n_wallpapers_009" formatted="false">رابط مخصص</string>
+    <string name="i18n_wallpapers_010" formatted="false">صور المناظر الطبيعية</string>
+    <string name="i18n_wallpapers_011" formatted="false">أخضر</string>
+    <string name="i18n_wallpapers_012" formatted="false">أزرق</string>
+    <string name="i18n_wallpapers_013" formatted="false">بنفسجي</string>
+    <string name="i18n_wallpapers_014" formatted="false">برتقالي</string>
+    <string name="i18n_wallpapers_015" formatted="false">رمادي داكن</string>
+</resources>

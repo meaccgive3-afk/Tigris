@@ -1,0 +1,15 @@
+{
+"live_wallpaper_local": "الفيديو الخاص بي · 4K",
+"live_wallpaper_aerial": "مناظر Apple الجوية · 4K",
+"live_wallpaper_stream": "بث بدقة 4K عند الدعم، مع الرجوع عند الحاجة",
+"live_wallpaper_upload": "امسح رمز QR لرفع فيديو أولًا",
+"live_wallpaper_failed": "الفيديو غير متاح. تُعرض خلفية ثابتة؛ تحقق من الصيغة أو الشبكة.",
+"download_default_backdrop": "خلفية الإعدادات الافتراضية",
+"download_default_intro": "فيديو الترحيب الافتراضي",
+"optional_asset_help": "تنزيل اختياري. للملفات المرفوعة الأولوية. احذفه لتوفير المساحة؛ وبدون وسائط تُستخدم الخلفية العادية أو شعار Tigris.",
+"asset_downloading": "جارٍ العمل…",
+"asset_download": "تنزيل",
+"asset_remove": "تم التنزيل · إزالة",
+"asset_done": "تم التحديث",
+"asset_failed": "فشل التنزيل. تحقق من الشبكة وأعد المحاولة؛ الملفات الحالية لم تتغير."
+}

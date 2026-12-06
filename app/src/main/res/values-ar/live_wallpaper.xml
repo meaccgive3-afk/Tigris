@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_wallpaper_local">الفيديو الخاص بي · 4K</string>
+    <string name="live_wallpaper_aerial">مناظر Apple الجوية · 4K</string>
+    <string name="live_wallpaper_stream">بث بدقة 4K عند الدعم، مع الرجوع عند الحاجة</string>
+    <string name="live_wallpaper_upload">امسح رمز QR لرفع فيديو أولًا</string>
+    <string name="live_wallpaper_failed">الفيديو غير متاح. تُعرض خلفية ثابتة؛ تحقق من الصيغة أو الشبكة.</string>
+    <string name="download_default_backdrop">خلفية الإعدادات الافتراضية</string>
+    <string name="download_default_intro">فيديو الترحيب الافتراضي</string>
+    <string name="optional_asset_help">تنزيل اختياري. للملفات المرفوعة الأولوية. احذفه لتوفير المساحة؛ وبدون وسائط تُستخدم الخلفية العادية أو شعار Tigris.</string>
+    <string name="asset_downloading">جارٍ العمل…</string>
+    <string name="asset_download">تنزيل</string>
+    <string name="asset_remove">تم التنزيل · إزالة</string>
+    <string name="asset_done">تم التحديث</string>
+    <string name="asset_failed">فشل التنزيل. تحقق من الشبكة وأعد المحاولة؛ الملفات الحالية لم تتغير.</string>
+</resources>

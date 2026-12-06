@@ -1,0 +1,18 @@
+{
+"optional_apps_subtitle": "ثبّت ما تختاره فقط. تطبيقاتك وشريطك.",
+"optional_category_home": "الشاشة الرئيسية · Tigris",
+"optional_category_cast": "بث الشاشة · اختياري",
+"optional_category_drama": "دراما قصيرة · اختياري",
+"optional_status_not_installed": "غير مثبّت · احصل عليه وقت ما تريد",
+"optional_action_get": "احصل",
+"optional_action_open": "فتح",
+"optional_action_update": "تحديث",
+"optional_action_current": "محدّث",
+"optional_action_downloading": "جارٍ التنزيل",
+"optional_action_verifying": "جارٍ التثبيت…",
+"optional_action_waiting": "جارٍ التثبيت…",
+"optional_action_confirm": "متابعة",
+"optional_action_uninstall": "إلغاء تثبيت القديم",
+"optional_action_retry": "إعادة المحاولة",
+"optional_auto_update": "تحديث التطبيقات المثبّتة تلقائيًا"
+}

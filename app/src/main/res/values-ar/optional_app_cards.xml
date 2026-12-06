@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="optional_apps_subtitle">ثبّت ما تختاره فقط. تطبيقاتك وشريطك.</string>
+    <string name="optional_category_home">الشاشة الرئيسية · Tigris</string>
+    <string name="optional_category_cast">بث الشاشة · اختياري</string>
+    <string name="optional_category_drama">دراما قصيرة · اختياري</string>
+    <string name="optional_status_not_installed">غير مثبّت · احصل عليه وقت ما تريد</string>
+    <string name="optional_action_get">احصل</string>
+    <string name="optional_action_open">فتح</string>
+    <string name="optional_action_update">تحديث</string>
+    <string name="optional_action_current">محدّث</string>
+    <string name="optional_action_downloading">جارٍ التنزيل</string>
+    <string name="optional_action_verifying">جارٍ التثبيت…</string>
+    <string name="optional_action_waiting">جارٍ التثبيت…</string>
+    <string name="optional_action_confirm">متابعة</string>
+    <string name="optional_action_uninstall">إلغاء تثبيت القديم</string>
+    <string name="optional_action_retry">إعادة المحاولة</string>
+    <string name="optional_auto_update">تحديث التطبيقات المثبّتة تلقائيًا</string>
+</resources>

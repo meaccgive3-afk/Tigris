@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="i18n_wallpaperactivity_001" formatted="false">الخلفية</string>
+    <string name="i18n_wallpaperactivity_002" formatted="false">اختر خلفية للشاشة الرئيسية. تستخدم شاشة التوقف مصدر الصور نفسه.</string>
+    <string name="i18n_wallpaperactivity_003" formatted="false">الإعداد عبر هاتفك</string>
+    <string name="i18n_wallpaperactivity_004" formatted="false">صِل هاتفك بشبكة Wi-Fi نفسها وامسح الرمز بالكاميرا أو WeChat: ارفع الصور أو أدخل رابط صورة (صورة واحدة أو نقطة صور عشوائية أو صفحة تسرد الصور أو JSON). يجلبها التلفاز يوميًا.</string>
+    <string name="i18n_wallpaperactivity_005" formatted="false">جارٍ البدء…</string>
+    <string name="i18n_wallpaperactivity_006" formatted="false">التلفاز غير متصل بالإنترنت. اتصل ثم افتح هذه الصفحة مجددًا.</string>
+    <string name="i18n_wallpaperactivity_007" formatted="false">امسح لرفع الصور</string>
+    <string name="i18n_wallpaperactivity_008" formatted="false">امسح لإدخال رابط صورة</string>
+    <string name="i18n_wallpaperactivity_009" formatted="false">يبدأ التنزيل بعد الاختيار</string>
+    <string name="i18n_wallpaperactivity_010" formatted="false">لا توجد صور بعد — امسح رمز QR على اليمين بهاتفك للرفع</string>
+    <string name="i18n_wallpaperactivity_011" formatted="false">لا يوجد رابط بعد — امسح رمز QR على اليمين بهاتفك</string>
+</resources>

@@ -1,0 +1,19 @@
+{
+"i18n_updateactivity_001": "مثبّت %1$s",
+"i18n_updateactivity_002": "غير مثبّت",
+"i18n_updateactivity_003": "التطبيقات والتحديثات",
+"i18n_updateactivity_004": "التطبيقات عندما تريدها",
+"i18n_updateactivity_005": "تحديثات Tigris، مع تطبيقي البث ودراما HGTV القصيرة الاختياريين.",
+"i18n_updateactivity_006": "يفحص التحديثات تلقائيًا. التطبيقات الموجودة فقط تُحدَّث تلقائيًا. التطبيقات الاختيارية الجديدة تتطلب إجراءً منك.",
+"i18n_updateactivity_007": "فحص التحديثات",
+"i18n_updateactivity_008": "التحديث التلقائي",
+"i18n_updateactivity_009": "مفعّل",
+"i18n_updateactivity_010": "متوقف",
+"i18n_updateactivity_011": "السماح لـ Tigris بتثبيت التحديثات",
+"i18n_updateactivity_012": "لا يوفر هذا التلفاز صفحة تفويض التثبيت",
+"i18n_updateactivity_013": "تثبيت / تحديث %1$s",
+"i18n_updateactivity_014": "فتح بث MiracastReceiver",
+"i18n_updateactivity_015": "افحص التحديثات وثبّت مكوّن البث أولًا",
+"i18n_updateactivity_016": "رجوع",
+"i18n_updateactivity_017": "جارٍ العمل، يرجى الانتظار…"
+}
