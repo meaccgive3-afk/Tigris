@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="i18n_controlcenter_001" formatted="false">إيقاف التشغيل</string>
+    <string name="i18n_controlcenter_002" formatted="false">إيقاف التشغيل</string>
+    <string name="i18n_controlcenter_003" formatted="false">سيتم إطفاء التلفاز بالكامل. أعد تشغيله بزر الطاقة في جهاز التحكم.</string>
+    <string name="i18n_controlcenter_004" formatted="false">الشبكة</string>
+    <string name="i18n_controlcenter_005" formatted="false">الاستعداد</string>
+    <string name="i18n_controlcenter_006" formatted="false">تفريغ الذاكرة</string>
+    <string name="i18n_controlcenter_007" formatted="false">شاشة التوقف</string>
+    <string name="i18n_controlcenter_008" formatted="false">إعادة التشغيل</string>
+    <string name="i18n_controlcenter_009" formatted="false">إعادة التشغيل</string>
+    <string name="i18n_controlcenter_010" formatted="false">سيُعاد تشغيل التلفاز. يستغرق ذلك نحو دقيقة.</string>
+    <string name="i18n_controlcenter_011" formatted="false">الإعدادات</string>
+    <string name="i18n_controlcenter_012" formatted="false">السطوع</string>
+    <string name="i18n_controlcenter_013" formatted="false">الصوت</string>
+    <string name="i18n_controlcenter_014" formatted="false">المدخل</string>
+    <string name="i18n_controlcenter_015" formatted="false">السطوع</string>
+    <string name="i18n_controlcenter_016" formatted="false">الصوت</string>
+    <string name="i18n_controlcenter_017" formatted="false">التصحيح المحلي غير مفوَّض: إيقاف التشغيل والاستعداد والتنظيف العميق غير متاحة</string>
+    <string name="i18n_controlcenter_018" formatted="false">شبكة سلكية</string>
+    <string name="i18n_controlcenter_019" formatted="false">غير متصل</string>
+    <string name="i18n_controlcenter_020" formatted="false">متصل</string>
+    <string name="i18n_controlcenter_021" formatted="false">المدخل</string>
+    <string name="i18n_controlcenter_022" formatted="false">إظهار في الشاشة الرئيسية…</string>
+    <string name="i18n_controlcenter_023" formatted="false">إلغاء</string>
+    <string name="i18n_controlcenter_024" formatted="false">إظهار في الشاشة الرئيسية</string>
+    <string name="i18n_controlcenter_025" formatted="false">يتحول المدخل المختار إلى أيقونة في الشاشة الرئيسية. اضغط عليها للتبديل.</string>
+    <string name="i18n_controlcenter_026" formatted="false">تم</string>
+    <string name="i18n_controlcenter_027" formatted="false">جارٍ تحرير الذاكرة…</string>
+    <string name="i18n_controlcenter_028" formatted="false">يجب أولًا السماح بالتصحيح المحلي</string>
+    <string name="i18n_controlcenter_029" formatted="false">اختر «ابدأ»، ثم اختر «السماح دائمًا» عندما يطلب التلفاز إذن التصحيح.</string>
+    <string name="i18n_controlcenter_030" formatted="false">ابدأ</string>
+    <string name="i18n_controlcenter_031" formatted="false">إلغاء</string>
+    <string name="i18n_controlcenter_032" formatted="false">إلغاء</string>
+</resources>

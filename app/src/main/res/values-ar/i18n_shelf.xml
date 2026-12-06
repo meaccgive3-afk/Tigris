@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="i18n_shelf_001" formatted="false">Bilibili · الأكثر رواجًا</string>
+    <string name="i18n_shelf_002" formatted="false">Douyu · بث مباشر الآن</string>
+    <string name="i18n_shelf_003">%1$s · %2$s مشاهدة</string>
+    <string name="i18n_shelf_004">%1$s · %2$s · %3$s شعبية</string>
+    <string name="i18n_shelf_005">%1$.1f مليون</string>
+    <string name="i18n_shelf_006">%1$.1f ألف</string>
+    <string name="shelf_custom_section">الرف العلوي</string>
+    <string name="shelf_custom_url">مصدر مخصص</string>
+    <string name="shelf_custom_url_help">يظهر عند التركيز على التطبيق المرتبط في الصف الأول من الشريط. إذا كان العنوان خاطئًا أو الـ JSON غير صالح أو انتهت المهلة، يبقى الرف المدمج لذلك التطبيق إن وجد.</string>
+    <string name="shelf_custom_unset">غير محدد</string>
+    <string name="shelf_custom_url_dialog">يجب أن يعيد العنوان مصفوفة JSON من العناصر تحتوي على title وmeta وصورة بعنوان http أو https. يتم الاحتفاظ بـ 12 عنصرًا كحد أقصى. لا يعيد Jellyfin وEmby هذا الشكل، فاستخدم وسيطًا صغيرًا أمامهما.</string>
+    <string name="shelf_custom_url_hint">https://</string>
+    <string name="shelf_custom_url_invalid">أدخل عنوان http أو https</string>
+    <string name="shelf_custom_app">التطبيق المرتبط</string>
+    <string name="shelf_custom_app_help">اختر التطبيق في الشريط الذي يعرض هذا الرف. الضغط على OK فوق البطاقة ما زال يفتح التطبيق.</string>
+    <string name="shelf_custom_clear">مسح المصدر المخصص</string>
+    <string name="shelf_custom_clear_help">يزيل العنوان والتطبيق المرتبط.</string>
+    <string name="shelf_custom_source">مخصص</string>
+    <string name="shelf_custom_save">حفظ</string>
+    <string name="shelf_custom_none">لا توجد تطبيقات قابلة للتشغيل</string>
+</resources>

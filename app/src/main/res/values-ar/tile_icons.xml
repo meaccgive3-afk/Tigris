@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="icon_change">تغيير الأيقونة</string>
+    <string name="icon_restore">استعادة الأيقونة الافتراضية</string>
+    <string name="icon_scan_hint">امسح رمز QR بهاتفك وارفع صورة لـ «%1$s» ضمن أيقونات التطبيقات.</string>
+</resources>
