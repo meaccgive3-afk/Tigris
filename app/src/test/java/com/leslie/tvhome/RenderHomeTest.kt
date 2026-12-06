@@ -68,7 +68,7 @@ class RenderHomeTest {
         } else if (screen == "prayer") {
             (act as HomeActivity).showPrayerAlert(Prayer.ASR, java.time.ZonedDateTime.now().plusMinutes(8).plusSeconds(23))
             org.robolectric.shadows.ShadowLooper.idleMainLooper(3, java.util.concurrent.TimeUnit.SECONDS)
-        } else if (screen == "wifi") {
+        } else if (screen == "wifi" || screen == "wifi_list") {
             val app2 = ApplicationProvider.getApplicationContext<android.app.Application>()
             org.robolectric.Shadows.shadowOf(app2).grantPermissions(android.Manifest.permission.ACCESS_FINE_LOCATION)
             val wm = app2.getSystemService(android.content.Context.WIFI_SERVICE) as android.net.wifi.WifiManager
@@ -83,6 +83,8 @@ class RenderHomeTest {
                 org.robolectric.shadows.ShadowScanResult.newInstance("Home-5G", "aa:bb:cc:00:00:01", "[WPA2-PSK-CCMP][ESS]", -52, 5180),
                 org.robolectric.shadows.ShadowScanResult.newInstance("Majlis", "aa:bb:cc:00:00:02", "[WPA2-PSK-CCMP][ESS]", -61, 2437),
                 org.robolectric.shadows.ShadowScanResult.newInstance("Cafe Guest", "aa:bb:cc:00:00:03", "[ESS]", -70, 2462),
+                org.robolectric.shadows.ShadowScanResult.newInstance("Salon", "aa:bb:cc:00:00:05", "[WPA2-PSK-CCMP][ESS]", -75, 2412),
+                org.robolectric.shadows.ShadowScanResult.newInstance("Guest-Open", "aa:bb:cc:00:00:06", "[ESS]", -58, 2412),
                 org.robolectric.shadows.ShadowScanResult.newInstance("Neighbor", "aa:bb:cc:00:00:04", "[WPA2-PSK-CCMP][WPS][ESS]", -84, 2412),
             ))
             val c2 = Robolectric.buildActivity(SettingsActivity::class.java).create().start().resume().visible()
@@ -92,6 +94,10 @@ class RenderHomeTest {
             val wifiPage = pageCls.getField("WIFI").get(null)
             SettingsActivity::class.java.getDeclaredMethod("open", pageCls).apply { isAccessible = true }.invoke(act, wifiPage)
             org.robolectric.shadows.ShadowLooper.idleMainLooper(2, java.util.concurrent.TimeUnit.SECONDS)
+            if (screen == "wifi_list") {
+                val sf = SettingsActivity::class.java.getDeclaredField("scroll").apply { isAccessible = true }
+                
+            }
         } else if (screen == "wifi_password") {
             val app2 = ApplicationProvider.getApplicationContext<android.app.Application>()
             org.robolectric.Shadows.shadowOf(app2).grantPermissions(android.Manifest.permission.ACCESS_FINE_LOCATION)
@@ -129,13 +135,16 @@ class RenderHomeTest {
             act = c2.get()
         }
         val root: View = act.window.decorView
-        root.measure(View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY))
-        root.layout(0, 0, 1920, 1080)
-        val bmp = Bitmap.createBitmap(1920, 1080, Bitmap.Config.ARGB_8888)
+        val hh = if (screen == "wifi_list") 1700 else 1080  // taller virtual screen so the whole list shows
+        root.measure(View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(hh, View.MeasureSpec.EXACTLY))
+        root.layout(0, 0, 1920, hh)
+        val bmp = Bitmap.createBitmap(1920, hh, Bitmap.Config.ARGB_8888)
         root.draw(Canvas(bmp))
         FileOutputStream(File(out, screen + "_" + java.util.Locale.getDefault().language + ".png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
+    @Test fun renderWifiList() = render("wifi_list")
+    @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi") fun renderWifiListAr() = render("wifi_list")
     @Test fun renderWifiPassword() = render("wifi_password")
     @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi") fun renderWifiPasswordAr() = render("wifi_password")
     @Test fun renderControl() = render("control")

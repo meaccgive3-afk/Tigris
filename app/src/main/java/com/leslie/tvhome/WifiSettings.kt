@@ -65,7 +65,7 @@ object WifiSettings {
                 if (ssid.isBlank()) return@mapNotNull null
                 val best = results.maxByOrNull { it.level }!!
                 Network(ssid, best.capabilities.contains("WPA") || best.capabilities.contains("WEP"),
-                    WifiManager.calculateSignalLevel(best.level, 5), ssid == current, ssid in suggested)
+                    bars(best.level), ssid == current, ssid in suggested)
             }
             .sortedWith(compareByDescending<Network> { it.connected }.thenByDescending { it.level })
     }
@@ -117,7 +117,7 @@ object WifiSettings {
 
     /** Signal strength as 0..4 bars for the row icon. */
     fun bars(rssi: Int): Int = when {
-        rssi >= -55 -> 4; rssi >= -66 -> 3; rssi >= -77 -> 2; rssi >= -88 -> 1; else -> 0
+        rssi >= -60 -> 4; rssi >= -70 -> 3; rssi >= -80 -> 2; else -> 1
     }
 
     fun openSystemWifi(ctx: Context) = ctx.startActivity(Intent(Settings.ACTION_WIFI_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

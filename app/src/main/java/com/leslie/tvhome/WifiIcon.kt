@@ -8,14 +8,15 @@ import android.graphics.Path
 import android.graphics.PixelFormat
 import android.graphics.RectF
 import android.graphics.drawable.Drawable
+import android.view.View
 
 /**
- * Wi-Fi row icons in the Tizen style: four ascending signal bars, a padlock badge for secured
- * networks, and a leading check mark for the connected one. Drawn vectorially so it renders
- * identically in tests and mirrors under RTL.
+ * Wi-Fi row icon: the classic fan (dot plus three arcs) with 4 levels (dot only, 1, 2, 3 arcs
+ * lit, the rest dimmed), a padlock for secured networks and a check mark for the connected one.
+ * Slots run start to end; under RTL the slot order mirrors, the shapes themselves do not.
  */
 class WifiIcon(
-    private val level: Int,        // 0..4 bars lit
+    private val level: Int,        // 1..4 (dot only .. all arcs); 0 is treated as 1
     private val secured: Boolean,
     private val connected: Boolean,
 ) : Drawable() {
@@ -24,69 +25,68 @@ class WifiIcon(
     private var rtl = false
 
     override fun onLayoutDirectionChanged(layoutDirection: Int): Boolean {
-        rtl = layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL
+        rtl = layoutDirection == View.LAYOUT_DIRECTION_RTL
         return true
     }
-
-    override fun isAutoMirrored() = true
 
     override fun draw(canvas: Canvas) {
         val b = bounds
         val h = b.height().toFloat()
-        val pad = h * 0.06f
-        var x = b.left + pad
-        val white = Color.WHITE
-
-        if (connected) {
-            // Check mark, roughly a third of the width.
-            val s = h * 0.34f
-            val cy = b.top + h * 0.52f
-            paint.style = Paint.Style.STROKE
-            paint.strokeWidth = h * 0.075f
-            paint.strokeCap = Paint.Cap.ROUND
-            paint.color = white
-            val p = Path()
-            if (!rtl) {
-                p.moveTo(x, cy); p.lineTo(x + s * 0.38f, cy + s * 0.38f); p.lineTo(x + s, cy - s * 0.42f)
-            } else {
-                p.moveTo(x + s, cy); p.lineTo(x + s * 0.62f, cy + s * 0.38f); p.lineTo(x, cy - s * 0.42f)
+        val checkW = if (connected) h * 0.62f else 0f
+        val fanW = h * 1.0f
+        val lockW = if (secured) h * 0.5f else 0f
+        val total = checkW + fanW + lockW
+        var x = if (rtl) b.right - total else b.left.toFloat()
+        // Slot order start -> end: check, fan, lock. Under RTL the whole strip is right-aligned
+        // and the order is reversed so the check sits at the start (right) side.
+        val slots = if (rtl) listOf('L', 'F', 'C') else listOf('C', 'F', 'L')
+        for (sl in slots) {
+            when (sl) {
+                'C' -> if (connected) { drawCheck(canvas, x, b.top.toFloat(), checkW, h); x += checkW }
+                'F' -> { drawFan(canvas, x, b.top.toFloat(), fanW, h); x += fanW }
+                'L' -> if (secured) { drawLock(canvas, x, b.top.toFloat(), lockW, h); x += lockW }
             }
-            canvas.drawPath(p, paint)
-            x += s + h * 0.22f
         }
+    }
 
-        // Signal bars: four ascending bars inside the remaining width (leave room for the lock).
-        val areaW = (b.right - pad) - x - if (secured) h * 0.34f else 0f
-        val barW = areaW / 4 * 0.62f
-        val step = areaW / 4
-        val bottom = b.bottom - pad
+    private fun drawCheck(c: Canvas, x: Float, y: Float, w: Float, h: Float) {
+        paint.style = Paint.Style.STROKE; paint.strokeWidth = h * 0.09f
+        paint.strokeCap = Paint.Cap.ROUND; paint.strokeJoin = Paint.Join.ROUND; paint.color = Color.WHITE
+        val p = Path()
+        val l = x + w * 0.10f; val r = x + w * 0.80f
+        val cy = y + h * 0.52f
+        p.moveTo(l, cy); p.lineTo(l + (r - l) * 0.36f, cy + h * 0.17f); p.lineTo(r, cy - h * 0.20f)
+        c.drawPath(p, paint)
+    }
+
+    private fun drawFan(c: Canvas, x: Float, y: Float, w: Float, h: Float) {
+        val cx = x + w / 2
+        val cy = y + h * 0.86f
+        val arcs = (level.coerceIn(1, 4) - 1)
+        paint.style = Paint.Style.FILL; paint.color = Color.WHITE
+        c.drawCircle(cx, cy, h * 0.075f, paint)
+        paint.style = Paint.Style.STROKE; paint.strokeWidth = h * 0.085f; paint.strokeCap = Paint.Cap.ROUND
+        for (i in 1..3) {
+            val r = h * (0.20f + 0.20f * i)
+            paint.color = if (i <= arcs) Color.WHITE else Color.argb(80, 255, 255, 255)
+            c.drawArc(RectF(cx - r, cy - r, cx + r, cy + r), 225f, 90f, false, paint)
+        }
+    }
+
+    private fun drawLock(c: Canvas, x: Float, y: Float, w: Float, h: Float) {
+        val lw = w * 0.62f; val lh = h * 0.30f
+        val lx = x + (w - lw) / 2 + w * 0.05f
+        val ly = y + h * 0.80f - lh
+        paint.color = Color.WHITE
         paint.style = Paint.Style.FILL
-        for (i in 0 until 4) {
-            val bh = h * 0.22f + h * 0.19f * i
-            val bx = if (!rtl) x + i * step else x + areaW - (i + 1) * step + (step - barW)
-            paint.color = if (i < level) white else Color.argb(70, 255, 255, 255)
-            canvas.drawRoundRect(RectF(bx, bottom - bh, bx + barW, bottom), barW * 0.35f, barW * 0.35f, paint)
-        }
-
-        if (secured) {
-            // Padlock: shackle arc + body, bottom-right of the icon.
-            val lw = h * 0.30f
-            val lh = h * 0.26f
-            val lx = (b.right - pad) - lw
-            val ly = bottom - lh
-            paint.color = white
-            canvas.drawRoundRect(RectF(lx, ly, lx + lw, ly + lh), lw * 0.18f, lw * 0.18f, paint)
-            paint.style = Paint.Style.STROKE
-            paint.strokeWidth = h * 0.055f
-            val sh = RectF(lx + lw * 0.22f, ly - lh * 0.55f, lx + lw * 0.78f, ly + lh * 0.15f)
-            canvas.drawArc(sh, 180f, 180f, false, paint)
-            paint.style = Paint.Style.FILL
-        }
+        c.drawRoundRect(RectF(lx, ly, lx + lw, ly + lh), lw * 0.2f, lw * 0.2f, paint)
+        paint.style = Paint.Style.STROKE; paint.strokeWidth = h * 0.07f
+        c.drawArc(RectF(lx + lw * 0.2f, ly - lh * 0.75f, lx + lw * 0.8f, ly + lh * 0.2f), 180f, 180f, false, paint)
     }
 
     override fun setAlpha(alpha: Int) { paint.alpha = alpha }
     override fun setColorFilter(colorFilter: ColorFilter?) { paint.colorFilter = colorFilter }
-    override fun getOpacity() = PixelFormat.TRANSLUCENT
+    @Deprecated("Deprecated in Java") override fun getOpacity() = PixelFormat.TRANSLUCENT
     override fun getIntrinsicWidth() = -1
     override fun getIntrinsicHeight() = -1
 }

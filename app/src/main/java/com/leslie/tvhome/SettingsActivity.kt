@@ -328,6 +328,9 @@ class SettingsActivity : Activity() {
         clicked = focusIndex
         // The Wi-Fi page is a full-width Tizen-style network screen: no left icon/description column.
         val fullWidth = p == Page.WIFI
+        if (!fullWidth) (heading.layoutParams as? FrameLayout.LayoutParams)?.let { lp ->
+            if (lp.width != dp(350)) { lp.width = dp(350); lp.marginEnd = 0; heading.layoutParams = lp }
+        }
         leftPanel?.visibility = if (fullWidth) View.GONE else View.VISIBLE
         viewportPanel?.let { vp ->
             val lp = vp.layoutParams as FrameLayout.LayoutParams
@@ -719,6 +722,12 @@ class SettingsActivity : Activity() {
     private fun wifiPage() {
         val mode = Privileged.detect(this, prefs)
         heading.text = I18n.text(R.string.wifi_title)
+        heading.gravity = Gravity.START
+        heading.textDirection = View.TEXT_DIRECTION_LOCALE
+        heading.textAlignment = View.TEXT_ALIGNMENT_VIEW_START
+        (heading.layoutParams as FrameLayout.LayoutParams).let { lp ->
+            if (lp.width != -1) { lp.width = -1; lp.marginEnd = dp(56); heading.layoutParams = lp }
+        }
         row(I18n.text(R.string.wifi_mode), null, {
             I18n.text(when (mode) {
                 PrivilegeMode.PRIVILEGED -> R.string.wifi_mode_system
@@ -1386,7 +1395,7 @@ class SettingsActivity : Activity() {
             r.addView(ImageView(this).apply {
                 setImageDrawable(drawable); scaleType = ImageView.ScaleType.FIT_CENTER
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-            }, LinearLayout.LayoutParams(dp(34), dp(34)).apply { marginEnd = dp(14) })
+            }, LinearLayout.LayoutParams(if (drawable is WifiIcon) dp(78) else dp(34), dp(34)).apply { marginEnd = dp(14) })
         }
         val l = text(17f, IDLE_TEXT, weight = 500).apply {
             text = label; maxLines = 2; ellipsize = TextUtils.TruncateAt.END
