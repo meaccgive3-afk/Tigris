@@ -17,6 +17,7 @@ android {
     // standard declares itself a home screen. guard does not: TCL's package verifier refuses any
     // APK that declares HOME unless TCL signed it, so there Tigris is opened as an app and kept in
     // front by the home guard (Guard.kt).
+    testOptions { unitTests.isIncludeAndroidResources = true }
     flavorDimensions += "home"
     productFlavors {
         create("standard") { dimension = "home" }
@@ -55,6 +56,8 @@ android {
 
 dependencies {
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.14.1")
+    testImplementation("androidx.test:core:1.6.1")
     // android.jar stubs org.json in JVM unit tests. This jar is tests only.
     testImplementation("org.json:json:20240303")
     implementation("androidx.recyclerview:recyclerview:1.4.0")
