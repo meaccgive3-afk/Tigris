@@ -68,11 +68,15 @@ class KeeperService : Service() {
         prefs = Prefs(this)
         val nm = getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(NotificationChannel(CH, I18n.text(R.string.i18n_keeperservice_001), NotificationManager.IMPORTANCE_MIN))
-        startForeground(1, Notification.Builder(this, CH)
-            .setSmallIcon(R.drawable.ic_memory)
-            .setContentTitle(I18n.text(R.string.i18n_keeperservice_002))
-            .setContentText(I18n.text(R.string.i18n_keeperservice_003))
-            .build())
+        // A phone or a newer Android can refuse a foreground service; that must never take the app down.
+        val foreground = runCatching {
+            startForeground(1, Notification.Builder(this, CH)
+                .setSmallIcon(R.drawable.ic_memory)
+                .setContentTitle(I18n.text(R.string.i18n_keeperservice_002))
+                .setContentText(I18n.text(R.string.i18n_keeperservice_003))
+                .build())
+        }.isSuccess
+        if (!foreground) { stopSelf(); return }
         registerReceiver(screenOff, IntentFilter().apply {
             addAction(Intent.ACTION_SCREEN_OFF)
             addAction(Intent.ACTION_SCREEN_ON)
@@ -111,8 +115,8 @@ class KeeperService : Service() {
 
     override fun onDestroy() {
         screenEvent++
-        unregisterReceiver(screenOff)
-        contentResolver.unregisterContentObserver(adbObserver)
+        runCatching { unregisterReceiver(screenOff) }
+        runCatching { contentResolver.unregisterContentObserver(adbObserver) }
         main.removeCallbacksAndMessages(null)
         worker.shutdown()
         super.onDestroy()

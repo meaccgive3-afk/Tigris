@@ -406,8 +406,10 @@ class HomeActivity : Activity(), TileAdapter.Listener {
             addAction(Intent.ACTION_SCREEN_ON)
             addAction(Intent.ACTION_SCREEN_OFF)
         })
-        KeeperService.start(this)
-        if (!prefs.adbAuthorized && welcome == null) main.postDelayed({ askAdbAuthorization() }, if (intro != null) 8000L else 1500L)
+        runCatching { KeeperService.start(this) }.onFailure { Log.w("Tigris", "keeper service not started", it) }
+        // Only when Tigris is the home, and not on the very first launch: nothing pops up over a normal-app entry.
+        if (!prefs.adbAuthorized && welcome == null && prefs.welcomeCompleted && runCatching { Guard.isDefaultHome(this) }.getOrDefault(false))
+            main.postDelayed({ askAdbAuthorization() }, if (intro != null) 20000L else 15000L)
     }
 
     // ------------------------------------------------------------------- intro
@@ -1795,7 +1797,10 @@ class HomeActivity : Activity(), TileAdapter.Listener {
                 header.hasFocus() -> focusAt(focusedPos)
                 // When Tigris is opened as a normal app (not the default home), Back exits like any
                 // other app instead of opening the control center, so the user is never trapped.
-                !Guard.isDefaultHome(this) -> finish()
+                // Back only (Menu still opens the control center). moveTaskToBack leaves the task alive,
+                // so there is no relaunch loop; finish() is the fallback if the system refuses.
+                code == KeyEvent.KEYCODE_BACK && runCatching { !Guard.isDefaultHome(this) }.getOrDefault(false) ->
+                    if (!moveTaskToBack(true)) finish()
                 else -> control.open()
             }
             return true

@@ -6,11 +6,19 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.HOME" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <!-- Also list Tigris as a normal app on TVs and phones, so it can be opened and
-                     tested from the apps list without becoming the default home. -->
+            </intent-filter>
+        </activity>
+        <!-- Normal-app entry (apps list on TVs and phones). Separate from the HOME filter so a vendor
+             launcher never treats the app list entry as a home replacement. Same activity and task. -->
+        <activity-alias
+            android:name="com.leslie.tvhome.LauncherEntry"
+            android:targetActivity="com.leslie.tvhome.HomeActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
     </application>
 </manifest>

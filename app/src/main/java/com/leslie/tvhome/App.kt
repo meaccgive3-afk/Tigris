@@ -7,18 +7,18 @@ class App : Application() {
         super.onCreate()
         ScreensaverScope.register(this)
         I18n.initialize(this)
-        Updates.executor.execute { PrayerScheduler.schedule(this) }
+        Updates.executor.execute { runCatching { PrayerScheduler.schedule(this) }.onFailure { android.util.Log.w("Tigris", "prayer schedule failed", it) } }
         Updates.executor.execute {
             val legacyShots = java.io.File(cacheDir, "app_shots")
             if (legacyShots.exists() && !legacyShots.deleteRecursively()) {
                 android.util.Log.w("TigrisCache", "Could not remove legacy app screenshot cache")
             }
         }
-        Updates.schedule(this)
+        runCatching { Updates.schedule(this) }.onFailure { android.util.Log.w("Tigris", "update job failed", it) }
         val sp = Updates.prefs(this)
         if (System.currentTimeMillis() - sp.getLong("lastLaunchCheck", 0) > 6 * 60 * 60 * 1000L) {
             sp.edit().putLong("lastLaunchCheck", System.currentTimeMillis()).apply()
-            Updates.executor.execute { Updates.check(this) }
+            Updates.executor.execute { runCatching { Updates.check(this) } }
         }
     }
 
