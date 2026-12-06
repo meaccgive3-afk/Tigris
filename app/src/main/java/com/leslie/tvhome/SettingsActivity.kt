@@ -220,7 +220,7 @@ class SettingsActivity : Activity() {
         root.addView(pageShade, FrameLayout.LayoutParams(-1, -1))
         heading = text(30f, weight = 600).apply { maxLines = 2 }
         root.addView(heading, FrameLayout.LayoutParams(dp(350), -2).apply {
-            leftMargin = dp(56); topMargin = dp(42)
+            marginStart = dp(56); topMargin = dp(42)
         })
         val left = FrameLayout(this).apply { clipChildren = false; clipToPadding = false }
         icon = ImageView(this).apply {
@@ -255,7 +255,7 @@ class SettingsActivity : Activity() {
         }
         left.addView(back, FrameLayout.LayoutParams(dp(112), dp(44), Gravity.BOTTOM))
         root.addView(left, FrameLayout.LayoutParams(dp(344), -1).apply {
-            leftMargin = dp(56); topMargin = dp(120); bottomMargin = dp(34)
+            marginStart = dp(56); topMargin = dp(120); bottomMargin = dp(34)
         })
         list = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -281,7 +281,7 @@ class SettingsActivity : Activity() {
             v.clipBounds = Rect(0, 0, v.width, v.height)
         }
         root.addView(viewport, FrameLayout.LayoutParams(-1, -1).apply {
-            leftMargin = dp(438); rightMargin = dp(40); topMargin = dp(38); bottomMargin = dp(30)
+            marginStart = dp(438); marginEnd = dp(40); topMargin = dp(38); bottomMargin = dp(30)
         })
         root.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> glass.refresh() }
         setContentView(root)

@@ -78,7 +78,7 @@ class PhotoFrameView(ctx: Context) : FrameLayout(ctx) {
                 intArrayOf(Color.argb(150, 0, 0, 0), Color.TRANSPARENT))
         }, LayoutParams(-1, dp(220), android.view.Gravity.BOTTOM))
         addView(corner, LayoutParams(dp(560), -2, android.view.Gravity.BOTTOM or android.view.Gravity.START).apply {
-            leftMargin = dp(56); bottomMargin = dp(44)
+            marginStart = dp(56); bottomMargin = dp(44)
         })
     }
 

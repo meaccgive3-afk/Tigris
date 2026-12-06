@@ -25,7 +25,7 @@ class RenderHomeTest {
     @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi")
     fun renderHomeAr() = render()
 
-    private fun render() {
+    private fun render(screen: String = "home") {
         val out = File(System.getProperty("render.out") ?: "/tmp/render").also { it.mkdirs() }
         Prefs(ApplicationProvider.getApplicationContext()).apply { welcomeCompleted = true; adbAuthorized = true; intro = Prefs.INTRO_OFF }
         val app = ApplicationProvider.getApplicationContext<android.app.Application>()
@@ -48,12 +48,26 @@ class RenderHomeTest {
         }
         val ctrl = Robolectric.buildActivity(HomeActivity::class.java).create().start().resume().visible()
         org.robolectric.shadows.ShadowLooper.idleMainLooper(2, java.util.concurrent.TimeUnit.SECONDS)
-        val act: Activity = ctrl.get()
+        var act: Activity = ctrl.get()
+        if (screen == "control") {
+            val f = HomeActivity::class.java.getDeclaredField("control").apply { isAccessible = true }
+            (f.get(act) as ControlCenter).open()
+            org.robolectric.shadows.ShadowLooper.idleMainLooper(2, java.util.concurrent.TimeUnit.SECONDS)
+        } else if (screen == "settings") {
+            val c2 = Robolectric.buildActivity(SettingsActivity::class.java).create().start().resume().visible()
+            org.robolectric.shadows.ShadowLooper.idleMainLooper(2, java.util.concurrent.TimeUnit.SECONDS)
+            act = c2.get()
+        }
         val root: View = act.window.decorView
         root.measure(View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY))
         root.layout(0, 0, 1920, 1080)
         val bmp = Bitmap.createBitmap(1920, 1080, Bitmap.Config.ARGB_8888)
         root.draw(Canvas(bmp))
-        FileOutputStream(File(out, "home_" + java.util.Locale.getDefault().language + ".png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        FileOutputStream(File(out, screen + "_" + java.util.Locale.getDefault().language + ".png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
+
+    @Test fun renderControl() = render("control")
+    @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi") fun renderControlAr() = render("control")
+    @Test fun renderSettings() = render("settings")
+    @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi") fun renderSettingsAr() = render("settings")
 }

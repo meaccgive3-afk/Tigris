@@ -4,7 +4,7 @@
     <string name="i18n_settingsactivity_002" formatted="false">التطبيقات المخفية</string>
     <string name="i18n_settingsactivity_003" formatted="false">إعدادات الشاشة الرئيسية</string>
     <string name="i18n_settingsactivity_004" formatted="false">البرنامج</string>
-    <string name="i18n_settingsactivity_005" formatted="false">التطبيقات والبث &amp; التحديثات</string>
+    <string name="i18n_settingsactivity_005" formatted="false">التطبيقات والبث والتحديثات</string>
     <string name="i18n_settingsactivity_006" formatted="false">حدّث Tigris، أو ثبّت بث MiracastReceiver ودراما HGTV القصيرة عند الطلب. لا توجد حزم APK مضمّنة.</string>
     <string name="i18n_settingsactivity_007" formatted="false">فتح</string>
     <string name="i18n_settingsactivity_008" formatted="false">المظهر</string>
@@ -60,7 +60,7 @@
     <string name="i18n_settingsactivity_058" formatted="false">تشغيل صوت فيديو الحركة.</string>
     <string name="i18n_settingsactivity_059" formatted="false">معاينة حركة التشغيل</string>
     <string name="i18n_settingsactivity_060" formatted="false">شغّلها مرة الآن، ثم العودة إلى الشاشة الرئيسية.</string>
-    <string name="i18n_settingsactivity_061" formatted="false">الخلفية &amp; شاشة التوقف</string>
+    <string name="i18n_settingsactivity_061" formatted="false">الخلفية وشاشة التوقف</string>
     <string name="i18n_settingsactivity_062" formatted="false">الخلفية</string>
     <string name="i18n_settingsactivity_063" formatted="false">خلفية الشاشة الرئيسية: سمة أو مصدر خلفيات أو صورك الخاصة.</string>
     <string name="i18n_settingsactivity_064">%1$s · تلقائي</string>
@@ -84,7 +84,7 @@
     <string name="i18n_settingsactivity_084" formatted="false">مدة كل صورة</string>
     <string name="i18n_settingsactivity_085" formatted="false">المدة التي تُعرض فيها كل صورة في الإطار.</string>
     <string name="i18n_settingsactivity_086">%1$s ث</string>
-    <string name="i18n_settingsactivity_087" formatted="false">الذاكرة &amp; الطاقة</string>
+    <string name="i18n_settingsactivity_087" formatted="false">الذاكرة والطاقة</string>
     <string name="i18n_settingsactivity_088" formatted="false">تحرير الذاكرة تلقائيًا في الاستعداد</string>
     <string name="i18n_settingsactivity_089" formatted="false">في الاستعداد تُنظَّف العمليات المخزّنة مؤقتًا فقط؛ ولا يُفرض إيقاف التطبيقات. يُتخطى ذلك إن تعذّر تأكيد التطبيق الأمامي.</string>
     <string name="i18n_settingsactivity_090" formatted="false">تحرير الذاكرة المجدول</string>

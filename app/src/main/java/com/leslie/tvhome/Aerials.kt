@@ -87,7 +87,7 @@ class AerialSaver(private val ctx: Context, private val onFail: () -> Unit) : Sa
         setBackgroundColor(Color.BLACK)
         addView(surface, FrameLayout.LayoutParams(-1, -1))
         addView(corner, FrameLayout.LayoutParams(ctx.dp(600), -2, Gravity.BOTTOM or Gravity.START).apply {
-            leftMargin = ctx.dp(56); bottomMargin = ctx.dp(44)
+            marginStart = ctx.dp(56); bottomMargin = ctx.dp(44)
         })
     }
     private var player: ExoPlayer? = null
