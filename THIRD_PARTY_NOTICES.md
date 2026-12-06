@@ -30,3 +30,5 @@ test. Depicted brands and media retain their respective rights.
 
 The aerial preview records the owner's television playing the Apple-hosted
 screensaver. The app streams aerials and does not bundle the films.
+
+- **IBM Plex Sans Arabic** (`app/src/main/assets/IBMPlexSansArabic-*.ttf`) — Copyright (c) 2017 IBM Corp., SIL Open Font License 1.1. Full text: `app/src/main/assets/ibm-plex-sans-arabic-OFL.txt`.

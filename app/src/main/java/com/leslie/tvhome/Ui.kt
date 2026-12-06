@@ -129,31 +129,90 @@ fun View.tweenScale(s: Float, ms: Long, interp: android.animation.TimeInterpolat
 const val FONT_BOLD = "sans-serif-medium"
 
 /**
- * Inter (variable, OFL) stands in for Apple's SF: Roboto's digits are what
- * make a screen read as "Android" at a glance. Chinese falls back to the system font.
+ * iOS-style typography. Latin uses Inter Variable (OFL, bundled, with its opsz and wght
+ * axes) and Arabic uses IBM Plex Sans Arabic (OFL, bundled), both from assets so no
+ * network is involved. Apple's SF fonts cannot be redistributed, so tracking, line
+ * height and optical size are tuned per text size to approximate SF.
  */
 object Fonts {
-    private val cache = HashMap<Int, Typeface>()
+    private val cache = HashMap<Long, Typeface>()
 
-    fun inter(ctx: Context, weight: Int): Typeface = cache.getOrPut(weight) {
+    private fun plexFile(weight: Int) = when {
+        weight < 250 -> "IBMPlexSansArabic-ExtraLight.ttf"
+        weight < 350 -> "IBMPlexSansArabic-Light.ttf"
+        weight < 500 -> "IBMPlexSansArabic-Regular.ttf"
+        weight < 600 -> "IBMPlexSansArabic-Medium.ttf"
+        weight < 700 -> "IBMPlexSansArabic-SemiBold.ttf"
+        else -> "IBMPlexSansArabic-Bold.ttf"
+    }
+
+    /** Inter's optical size axis runs 14..32; SF switches from Text to Display near 20pt. */
+    fun opticalSize(sizeSp: Float): Float = sizeSp.coerceIn(14f, 32f)
+
+    fun inter(ctx: Context, weight: Int, sizeSp: Float = 17f): Typeface {
+        val opsz = opticalSize(sizeSp).toInt()
+        val key = weight.toLong() * 1000 + opsz
+        return cache.getOrPut(key) { build(ctx, weight, opsz) }
+    }
+
+    private fun build(ctx: Context, weight: Int, opsz: Int): Typeface {
         try {
-            Typeface.Builder(ctx.assets, "inter.ttf")
-                .setFontVariationSettings("'wght' $weight")
-                .setWeight(weight)
-                .setFallback("sans-serif")
-                .build() ?: Typeface.DEFAULT
+            val variation = "'wght' $weight, 'opsz' $opsz"
+            if (android.os.Build.VERSION.SDK_INT >= 29) {
+                val latin = android.graphics.fonts.Font.Builder(ctx.assets, "inter.ttf")
+                    .setFontVariationSettings(variation).setWeight(weight).build()
+                val arabic = android.graphics.fonts.Font.Builder(ctx.assets, plexFile(weight)).build()
+                return Typeface.CustomFallbackBuilder(android.graphics.fonts.FontFamily.Builder(latin).build())
+                    .addCustomFallback(android.graphics.fonts.FontFamily.Builder(arabic).build())
+                    .setSystemFallback("sans-serif")
+                    .build()
+            }
+            val isArabic = ctx.resources.configuration.locales[0].language == "ar"
+            return (if (isArabic) Typeface.createFromAsset(ctx.assets, plexFile(weight))
+            else Typeface.Builder(ctx.assets, "inter.ttf")
+                .setFontVariationSettings(variation).setWeight(weight)
+                .setFallback("sans-serif").build()) ?: Typeface.DEFAULT
         } catch (e: Exception) {
-            Typeface.create(if (weight >= 500) FONT_BOLD else "sans-serif", Typeface.NORMAL)
+            return Typeface.create(if (weight >= 500) FONT_BOLD else "sans-serif", Typeface.NORMAL)
         }
+    }
+
+    /** Tracking in em, from SF's published size-dependent tracking (approximate). */
+    fun trackingEm(sizeSp: Float): Float {
+        val pts = floatArrayOf(11f, 12f, 13f, 14f, 15f, 16f, 17f, 19f, 20f, 28f, 34f, 64f)
+        val px = floatArrayOf(0.07f, 0f, -0.08f, -0.15f, -0.23f, -0.31f, -0.41f, -0.45f, -0.45f, -0.5f, -0.6f, -1.0f)
+        if (sizeSp <= pts.first()) return px.first() / pts.first()
+        if (sizeSp >= pts.last()) return px.last() / pts.last()
+        var i = 0
+        while (sizeSp > pts[i + 1]) i++
+        val t = (sizeSp - pts[i]) / (pts[i + 1] - pts[i])
+        return (px[i] + (px[i + 1] - px[i]) * t) / sizeSp
+    }
+
+    /** Line height as a multiple of font size: iOS 17/22, 15/20, 13/18, 28/34, 34/41. */
+    fun lineHeightFactor(sizeSp: Float, arabic: Boolean): Float {
+        val f = when {
+            sizeSp <= 13f -> 1.38f
+            sizeSp <= 17f -> 1.38f - (sizeSp - 13f) * 0.02f
+            sizeSp <= 28f -> 1.30f - (sizeSp - 17f) * 0.0082f
+            else -> 1.21f - ((sizeSp - 28f) / 36f).coerceAtMost(1f) * 0.08f
+        }
+        return if (arabic) f * 1.12f else f
     }
 }
 
 fun Context.text(sizeSp: Float, color: Int = Color.WHITE, bold: Boolean = false, weight: Int = if (bold) 600 else 400): TextView =
     GlassTextView(this).apply {
-        textSize = sizeSp * Prefs(this@text).textScale
+        val size = sizeSp * Prefs(this@text).textScale
+        textSize = size
         setTextColor(color)
-        typeface = Fonts.inter(this@text, weight)
+        typeface = Fonts.inter(this@text, weight, size)
         includeFontPadding = false
+        letterSpacing = Fonts.trackingEm(size)
+        val arabic = resources.configuration.locales[0].language == "ar"
+        val target = size * resources.displayMetrics.scaledDensity * Fonts.lineHeightFactor(size, arabic)
+        val natural = paint.getFontMetrics().let { it.descent - it.ascent }
+        setLineSpacing((target - natural).coerceAtLeast(0f), 1f)
     }
 
 /**
