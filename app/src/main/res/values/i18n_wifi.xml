@@ -38,5 +38,8 @@
     <string name="kb_space">space</string>
     <string name="wifi_toggle_system_note">Android 10+ lets only system apps switch Wi-Fi; this opens the system Wi-Fi panel.</string>
     <string name="wifi_add_network">Add network</string>
+    <string name="wifi_current">Current network</string>
+    <string name="wifi_available">Available networks</string>
+    <string name="wifi_more">More</string>
     <string name="wifi_ssid_hint">Network name (SSID)</string>
 </resources>

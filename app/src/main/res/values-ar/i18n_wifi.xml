@@ -8,6 +8,9 @@
     <string name="wifi_ip">IP ‏%1$s</string>
     <string name="wifi_permission">اسمح بالموقع لعرض الشبكات</string>
     <string name="wifi_permission_help">لا يعرض أندرويد الشبكات القريبة إلا للتطبيقات الحاصلة على إذن الموقع. لا يُقرأ الموقع نفسه أبدًا.</string>
+    <string name="wifi_current">الشبكة الحالية</string>
+    <string name="wifi_available">الشبكات المتاحة</string>
+    <string name="wifi_more">المزيد</string>
     <string name="wifi_rescan">إعادة البحث</string>
     <string name="wifi_rescan_wait">جارٍ البحث…</string>
     <string name="wifi_scan_limited">يحدّ أندرويد من عدد مرات البحث؛ حاول بعد قليل.</string>

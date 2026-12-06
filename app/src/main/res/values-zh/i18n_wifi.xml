@@ -8,6 +8,9 @@
     <string name="wifi_ip">IP %1$s</string>
     <string name="wifi_permission">允许定位以列出网络</string>
     <string name="wifi_permission_help">Android 只向拥有定位权限的应用显示附近网络。应用从不读取位置本身。</string>
+    <string name="wifi_current">当前网络</string>
+    <string name="wifi_available">可用网络</string>
+    <string name="wifi_more">更多</string>
     <string name="wifi_rescan">重新扫描</string>
     <string name="wifi_rescan_wait">正在扫描…</string>
     <string name="wifi_scan_limited">Android 限制应用扫描频率，请稍后再试。</string>

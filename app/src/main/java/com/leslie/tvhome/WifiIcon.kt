@@ -90,3 +90,31 @@ class WifiIcon(
     override fun getIntrinsicWidth() = -1
     override fun getIntrinsicHeight() = -1
 }
+
+/** Gear button: ring, hub and eight teeth, drawn so it needs no vector asset. Gets a round highlight on focus. */
+class GearView(context: android.content.Context) : View(context) {
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val ring = android.graphics.drawable.GradientDrawable().apply { shape = android.graphics.drawable.GradientDrawable.OVAL; setColor(Color.TRANSPARENT) }
+    init {
+        background = ring
+        setOnFocusChangeListener { _, on -> ring.setColor(if (on) Color.argb(235, 255, 255, 255) else Color.TRANSPARENT); invalidate() }
+    }
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        val s = minOf(width, height).toFloat()
+        val cx = width / 2f; val cy = height / 2f
+        paint.color = if (isFocused) Color.argb(235, 0, 0, 0) else Color.argb(235, 255, 255, 255)
+        paint.style = Paint.Style.STROKE; paint.strokeCap = Paint.Cap.ROUND
+        paint.strokeWidth = s * 0.075f
+        canvas.drawCircle(cx, cy, s * 0.17f, paint)
+        canvas.drawCircle(cx, cy, s * 0.07f, paint)
+        paint.strokeWidth = s * 0.10f
+        for (i in 0 until 8) {
+            val a = Math.toRadians(i * 45.0)
+            val c = Math.cos(a).toFloat(); val sn = Math.sin(a).toFloat()
+            canvas.drawLine(cx + c * s * 0.27f, cy + sn * s * 0.27f, cx + c * s * 0.34f, cy + sn * s * 0.34f, paint)
+        }
+        paint.strokeWidth = s * 0.075f
+        canvas.drawCircle(cx, cy, s * 0.27f, paint)
+    }
+}

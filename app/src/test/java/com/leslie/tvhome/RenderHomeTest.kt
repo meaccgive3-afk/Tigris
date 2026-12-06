@@ -135,7 +135,7 @@ class RenderHomeTest {
             act = c2.get()
         }
         val root: View = act.window.decorView
-        val hh = if (screen == "wifi_list") 1700 else 1080  // taller virtual screen so the whole list shows
+        val hh = if (screen == "wifi_list") 2000 else 1080  // taller virtual screen so the whole list shows
         root.measure(View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(hh, View.MeasureSpec.EXACTLY))
         root.layout(0, 0, 1920, hh)
         val bmp = Bitmap.createBitmap(1920, hh, Bitmap.Config.ARGB_8888)

@@ -22,6 +22,7 @@ import android.text.TextWatcher
 import java.util.concurrent.Executors
 import android.widget.EditText
 import android.widget.FrameLayout
+import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -75,6 +76,8 @@ class SettingsActivity : Activity() {
 
         private val IDLE_TEXT = Color.argb(235, 255, 255, 255)
         private val IDLE_VALUE = Color.argb(195, 255, 255, 255)
+        private val WIFI_ACCENT = Color.rgb(125, 175, 255)
+        private val WIFI_GREEN = Color.rgb(70, 205, 125)
 
         /** Everything the page shows behind its rows, the extreme lens included. Read-only once built. */
         private class Scene(val key: String, val image: Bitmap, val material: Bitmap, val custom: Boolean,
@@ -369,8 +372,13 @@ class SettingsActivity : Activity() {
         }
         list.post {
             val target = list.getChildAt(focusIndex.coerceIn(0, maxOf(list.childCount - 1, 0)))
-            val focus = target?.takeIf { it.isFocusable } ?: (0 until list.childCount)
-                .map { list.getChildAt(it) }.firstOrNull { it.isFocusable }
+            fun firstFocusable(v: View): View? {
+                if (v.isFocusable) return v
+                if (v is ViewGroup) for (i in 0 until v.childCount) firstFocusable(v.getChildAt(i))?.let { return it }
+                return null
+            }
+            val focus = target?.let { firstFocusable(it) } ?: (0 until list.childCount)
+                .mapNotNull { firstFocusable(list.getChildAt(it)) }.firstOrNull()
             (focus ?: back).requestFocus()
             focus?.let { reveal(it, immediate = true) }
         }
@@ -728,18 +736,15 @@ class SettingsActivity : Activity() {
         (heading.layoutParams as FrameLayout.LayoutParams).let { lp ->
             if (lp.width != -1) { lp.width = -1; lp.marginEnd = dp(56); heading.layoutParams = lp }
         }
-        row(I18n.text(R.string.wifi_mode), null, {
-            I18n.text(when (mode) {
-                PrivilegeMode.PRIVILEGED -> R.string.wifi_mode_system
-                PrivilegeMode.ROOT -> R.string.wifi_mode_root
-                PrivilegeMode.USER -> R.string.wifi_mode_standard
-            })
-        }) { }
         val st = WifiSettings.status(this)
-        // The switch row is always visible. Privileged/root toggle directly; a normal install
-        // cannot (Android 10+), so the tap opens the system Wi-Fi panel and the note says so.
-        row(I18n.text(R.string.wifi_title), if (mode == PrivilegeMode.USER) I18n.text(R.string.wifi_toggle_system_note) else null,
-            { onOff(st.enabled) }, checked = { st.enabled }) {
+        // Big On/Off card. Privileged/root toggle directly; a normal install cannot (Android 10+),
+        // so the tap opens the system Wi-Fi panel and the focus note says so.
+        val toggleCard = wifiCard()
+        val sw = UpdateSwitch(this).apply { checked = st.enabled }
+        cardRow(toggleCard, onOff(st.enabled), null, textSize = 21f, minHeight = 78,
+            labelColor = if (st.enabled) WIFI_ACCENT else IDLE_VALUE,
+            about = if (mode == PrivilegeMode.USER) I18n.text(R.string.wifi_toggle_system_note) else null,
+            trailing = sw, trailingWidth = 54, trailingHeight = 32) {
             if (mode == PrivilegeMode.USER) WifiSettings.openSystemWifi(this)
             else {
                 if (!WifiSettings.setEnabled(this, !st.enabled, mode))
@@ -747,74 +752,171 @@ class SettingsActivity : Activity() {
                 list.postDelayed({ if (!isFinishing && !isDestroyed) show(page, 0) }, 1500)
             }
         }
+        var availIdx = 0
         if (!st.enabled) {
             if (mode == PrivilegeMode.USER) information(I18n.text(R.string.wifi_title), I18n.text(R.string.wifi_off))
         } else {
-            row(if (st.ssid.isBlank()) I18n.text(R.string.wifi_not_connected) else st.ssid, null,
-                { if (st.ssid.isBlank()) "" else I18n.text(R.string.wifi_connected_short) },
-                chevron = st.ssid.isNotBlank(),
-                appIcon = if (st.ssid.isBlank()) null else WifiIcon(WifiSettings.bars(st.rssi), true, true),
-                details = if (st.ssid.isBlank()) null else "\u2066" + st.rssi + " dBm\u2069 · \u2066" + st.linkSpeedMbps + " Mb/s\u2069 · IP \u2066" + st.ip + "\u2069") {
-                if (st.ssid.isNotBlank()) dialog(I18n.text(R.string.wifi_forget), st.ssid,
+            wifiSection(I18n.text(R.string.wifi_current))
+            val cur = wifiCard()
+            val forgetCurrent = {
+                dialog(I18n.text(R.string.wifi_forget), st.ssid,
                     primary = I18n.text(R.string.wifi_forget), confirm = {
                         WifiSettings.forget(this, st.ssid, WifiSettings.saved(this).firstOrNull { it.ssid == st.ssid }?.savedId ?: -1)
                         show(page, 0); true
                     })
+                Unit
             }
-        }
-        if (!WifiSettings.hasLocationPermission(this)) {
-            row(I18n.text(R.string.wifi_permission), I18n.text(R.string.wifi_permission_help), { "" }, chevron = true) {
-                requestPermissions(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION), 4077)
+            if (st.ssid.isBlank()) {
+                cardRow(cur, I18n.text(R.string.wifi_not_connected), null) { }
+            } else {
+                val gear = GearView(this).apply {
+                    isFocusable = true; isClickable = true
+                    contentDescription = I18n.text(R.string.wifi_forget)
+                    setOnClickListener { forgetCurrent() }
+                }
+                val tail = LinearLayout(this).apply {
+                    orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+                    addView(View(this@SettingsActivity).apply { setBackgroundColor(Color.argb(70, 255, 255, 255)) },
+                        LinearLayout.LayoutParams(dp(1), dp(30)).apply { marginEnd = dp(10); marginStart = dp(4) })
+                    addView(gear, LinearLayout.LayoutParams(dp(46), dp(46)))
+                }
+                cardRow(cur, st.ssid, I18n.text(R.string.wifi_connected_short),
+                    icon = WifiIcon(WifiSettings.bars(st.rssi), true, true), iconWidth = 78,
+                    labelColor = WIFI_ACCENT, minHeight = 78, trailing = tail,
+                    about = "\u2066" + st.rssi + " dBm\u2069 · \u2066" + st.linkSpeedMbps + " Mb/s\u2069 · IP \u2066" + st.ip + "\u2069") { forgetCurrent() }
             }
-        } else if (st.enabled) {
-            row(I18n.text(R.string.wifi_add_network), null, { "" }, chevron = true) { wifiAddNetwork() }
-            row(I18n.text(R.string.wifi_rescan), null, { "" }) { v ->
-                v.text = I18n.text(R.string.wifi_rescan_wait)
-                if (!WifiSettings.startScan(this)) Toast.makeText(this, I18n.text(R.string.wifi_scan_limited), Toast.LENGTH_LONG).show()
-                list.postDelayed({ if (!isFinishing && !isDestroyed) show(page, 1) }, 2500)
-            }
-            for (net in WifiSettings.networks(this).filter { it.ssid != st.ssid }) {
-                row(net.ssid, null, {
-                    when {
-                        net.connected -> I18n.text(R.string.wifi_connected_short)
-                        net.suggested -> I18n.text(R.string.wifi_added_short)
-                        else -> ""
-                    }
-                }, chevron = !net.connected, appIcon = WifiIcon(net.level, net.secured, net.connected)) {
-                    when {
-                        net.connected && net.suggested -> dialog(I18n.text(R.string.wifi_forget), net.ssid,
-                            primary = I18n.text(R.string.wifi_forget), confirm = { WifiSettings.forget(this, net.ssid, net.savedId); show(page, 0); true })
-                        net.suggested -> dialog(I18n.text(R.string.wifi_forget), net.ssid,
-                            primary = I18n.text(R.string.wifi_forget), confirm = { WifiSettings.forget(this, net.ssid, net.savedId); show(page, 0); true })
-                        net.secured -> wifiPassword(net)
-                        else -> wifiConnect(net.ssid, null, false)
+            wifiSection(I18n.text(R.string.wifi_available))
+            availIdx = list.childCount
+            val avail = wifiCard()
+            if (!WifiSettings.hasLocationPermission(this)) {
+                cardRow(avail, I18n.text(R.string.wifi_permission), null, about = I18n.text(R.string.wifi_permission_help)) {
+                    requestPermissions(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION), 4077)
+                }
+            } else {
+                for (net in WifiSettings.networks(this).filter { it.ssid != st.ssid }) {
+                    cardRow(avail, net.ssid, if (net.suggested) I18n.text(R.string.wifi_added_short) else null,
+                        icon = WifiIcon(net.level, net.secured, net.connected), iconWidth = 78) {
+                        when {
+                            net.suggested -> dialog(I18n.text(R.string.wifi_forget), net.ssid,
+                                primary = I18n.text(R.string.wifi_forget), confirm = { WifiSettings.forget(this, net.ssid, net.savedId); show(page, 0); true })
+                            net.secured -> wifiPassword(net)
+                            else -> wifiConnect(net.ssid, null, false)
+                        }
                     }
                 }
+                val plus = TextView(this).apply {
+                    text = "+"; textSize = 30f; setTextColor(WIFI_GREEN); gravity = Gravity.START or Gravity.CENTER_VERTICAL
+                    includeFontPadding = false
+                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                }
+                cardRow(avail, I18n.text(R.string.wifi_add_network), null, lead = plus, iconWidth = 78) { wifiAddNetwork() }
             }
         }
         if (mode == PrivilegeMode.PRIVILEGED) {
             val saved = WifiSettings.saved(this).filter { it.ssid.isNotBlank() }
             if (saved.isNotEmpty()) {
-                row(I18n.text(R.string.wifi_saved), null, { "" }) { }
+                wifiSection(I18n.text(R.string.wifi_saved))
+                val sc = wifiCard()
                 for (net in saved) {
-                    row(net.ssid, null, { if (net.connected) I18n.text(R.string.wifi_connected_short) else "" }, chevron = true,
-                        appIcon = WifiIcon(0, true, net.connected)) {
+                    cardRow(sc, net.ssid, if (net.connected) I18n.text(R.string.wifi_connected_short) else null,
+                        icon = WifiIcon(0, true, net.connected), iconWidth = 78) {
                         dialog(I18n.text(R.string.wifi_forget), net.ssid,
                             primary = I18n.text(R.string.wifi_forget), confirm = { WifiSettings.forget(this, net.ssid, net.savedId); show(page, 0); true })
                     }
                 }
             }
         }
-        if (mode != PrivilegeMode.PRIVILEGED && (prefs.rootMode || Privileged.suPresent())) {
-            row(I18n.text(R.string.wifi_root_mode), I18n.text(R.string.wifi_root_mode_help),
-                { onOff(prefs.rootMode) }, checked = { prefs.rootMode }) {
-                prefs.rootMode = !prefs.rootMode
-                show(page, clicked)
+        // Subtle bottom group: everything that used to be loose bordered rows stays reachable here.
+        wifiSection(I18n.text(R.string.wifi_more))
+        val more = wifiCard()
+        if (st.enabled && WifiSettings.hasLocationPermission(this)) {
+            cardRow(more, I18n.text(R.string.wifi_rescan), null, textSize = 15f, minHeight = 52, labelColor = IDLE_VALUE) {
+                if (!WifiSettings.startScan(this)) Toast.makeText(this, I18n.text(R.string.wifi_scan_limited), Toast.LENGTH_LONG).show()
+                list.postDelayed({ if (!isFinishing && !isDestroyed) show(page, availIdx) }, 2500)
             }
         }
-        row(I18n.text(R.string.wifi_system), I18n.text(R.string.wifi_system_help), { "" }, chevron = true) {
-            WifiSettings.openSystemWifi(this)
+        val modeName = I18n.text(when (mode) {
+            PrivilegeMode.PRIVILEGED -> R.string.wifi_mode_system
+            PrivilegeMode.ROOT -> R.string.wifi_mode_root
+            PrivilegeMode.USER -> R.string.wifi_mode_standard
+        })
+        cardRow(more, I18n.text(R.string.wifi_mode), modeName, textSize = 15f, minHeight = 52, labelColor = IDLE_VALUE) { }
+        if (mode != PrivilegeMode.PRIVILEGED && (prefs.rootMode || Privileged.suPresent())) {
+            val rootSw = UpdateSwitch(this).apply { checked = prefs.rootMode }
+            cardRow(more, I18n.text(R.string.wifi_root_mode), null, textSize = 15f, minHeight = 52, labelColor = IDLE_VALUE,
+                about = I18n.text(R.string.wifi_root_mode_help), trailing = rootSw, trailingWidth = 42, trailingHeight = 26) {
+                prefs.rootMode = !prefs.rootMode
+                show(page, 0)
+            }
         }
+        cardRow(more, I18n.text(R.string.wifi_system), null, textSize = 15f, minHeight = 52, labelColor = IDLE_VALUE,
+            about = I18n.text(R.string.wifi_system_help)) { WifiSettings.openSystemWifi(this) }
+    }
+
+    private fun wifiSection(title: String) {
+        list.addView(text(14f, Color.argb(185, 255, 255, 255), weight = 500).apply { text = title },
+            LinearLayout.LayoutParams(-1, -2).apply { marginStart = dp(10); topMargin = dp(22); bottomMargin = dp(10) })
+    }
+
+    /** One rounded glass card that groups rows; rows inside are separated by thin dividers. */
+    private fun wifiCard(): LinearLayout {
+        val c = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; clipChildren = false; clipToPadding = false
+            setPadding(dp(6), dp(6), dp(6), dp(6)) }
+        glass.control(c, 28)
+        list.addView(c, LinearLayout.LayoutParams(-1, -2))
+        return c
+    }
+
+    private fun cardRow(card: LinearLayout, label: String, sub: String?, icon: Drawable? = null, iconWidth: Int = 0,
+                        lead: View? = null, textSize: Float = 18f, minHeight: Int = 66, labelColor: Int = IDLE_TEXT,
+                        about: String? = null, trailing: View? = null, trailingWidth: Int = -2, trailingHeight: Int = -2,
+                        onClick: () -> Unit) {
+        if (card.childCount > 0) {
+            card.addView(View(this).apply { setBackgroundColor(Color.argb(38, 255, 255, 255)) },
+                LinearLayout.LayoutParams(-1, 1).apply { marginStart = dp(20); marginEnd = dp(20) })
+        }
+        val r = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+            isFocusable = true; isClickable = true
+            setPadding(dp(16), dp(10), dp(16), dp(10)); minimumHeight = dp(minHeight)
+            contentDescription = if (sub != null) "$label, $sub" else label
+        }
+        val bg = android.graphics.drawable.GradientDrawable().apply { cornerRadius = dp(22).toFloat(); setColor(Color.TRANSPARENT) }
+        r.background = bg
+        val iconView: View? = lead ?: icon?.let { d ->
+            ImageView(this).apply { setImageDrawable(d); scaleType = ImageView.ScaleType.FIT_CENTER
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }
+        }
+        iconView?.let { r.addView(it, LinearLayout.LayoutParams(dp(iconWidth), dp(34)).apply { marginEnd = dp(14) }) }
+        val l = text(textSize, labelColor, weight = 500).apply { text = label; maxLines = 2; ellipsize = TextUtils.TruncateAt.END }
+        val s = if (sub != null) text(14f, IDLE_VALUE).apply { text = sub } else null
+        listOfNotNull(l, s).forEach {
+            it.textDirection = View.TEXT_DIRECTION_LOCALE; it.textAlignment = View.TEXT_ALIGNMENT_VIEW_START
+            it.gravity = Gravity.START
+        }
+        val stack = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            addView(l, LinearLayout.LayoutParams(-1, -2))
+            s?.let { addView(it, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(2) }) }
+        }
+        r.addView(stack, LinearLayout.LayoutParams(0, -2, 1f))
+        trailing?.let { r.addView(it, LinearLayout.LayoutParams(if (trailingWidth > 0) dp(trailingWidth) else trailingWidth,
+            if (trailingHeight > 0) dp(trailingHeight) else trailingHeight).apply { marginStart = dp(12) }) }
+        r.setOnFocusChangeListener { _, on ->
+            bg.setColor(if (on) Color.argb(235, 255, 255, 255) else Color.TRANSPARENT)
+            l.setTextColor(if (on) Color.argb(235, 0, 0, 0) else labelColor)
+            s?.setTextColor(if (on) Color.argb(180, 0, 0, 0) else IDLE_VALUE)
+            if (on) {
+                focusedTitle.text = label
+                if (about != null) this.about.text = about
+                reveal(r)
+            }
+        }
+        r.setOnClickListener {
+            onClick()
+            (trailing as? UpdateSwitch)?.let { it.checked = !it.checked }
+        }
+        card.addView(r, LinearLayout.LayoutParams(-1, -2))
     }
 
     private fun wifiAddNetwork() {
@@ -1358,7 +1460,7 @@ class SettingsActivity : Activity() {
     /** Reveal the entire scaled row with a safety inset on all four sides. */
     private fun reveal(row: View, immediate: Boolean = false) {
         scroll.post {
-            if (isFinishing || isDestroyed || row.parent !== list) return@post
+            if (isFinishing || isDestroyed || row.parent == null) return@post
             val rect = Rect(0, 0, row.width, row.height)
             list.offsetDescendantRectToMyCoords(row, rect)
             val edge = dp(16)
