@@ -182,6 +182,7 @@ object Updates {
             prefs(c).edit().putString(p.pkg + ".status", status).putBoolean(p.pkg + ".available", update)
                 .putString(p.pkg + ".url", url).putString(p.pkg + ".version", version)
                 .putString(p.pkg + ".digest", asset.optString("digest"))
+                .putString(p.pkg + ".notes", cleanNotes(release.optString("body")))
                 .putLong(p.pkg + ".size", asset.getLong("size")).apply()
             if (update && current != null) {
                 val key = p.pkg + ".notified"
@@ -200,6 +201,15 @@ object Updates {
             "${p.name}：$shown"
         }
     }
+    /** Release notes for the card: markdown marks stripped, trimmed to a short readable block. */
+    internal fun cleanNotes(raw: String): String =
+        raw.replace("\r", "").lines().map { it.trim().trimStart('#', '*', '-', '>', ' ').replace("`", "").replace("**", "") }
+            .filter { it.isNotBlank() }.joinToString("\n").take(600)
+
+    /** Installed as a priv-app with INSTALL_PACKAGES: PackageInstaller installs with no confirmation page. */
+    internal fun silentInstallAllowed(c: Context): Boolean =
+        runCatching { c.checkSelfPermission("android.permission.INSTALL_PACKAGES") == PackageManager.PERMISSION_GRANTED }.getOrDefault(false)
+
     private fun hex(bytes: ByteArray) = bytes.joinToString("") { "%02x".format(it) }
     fun install(c: Context, p: Product) {
         check(transferring.add(p.pkg)) { I18n.text(R.string.update_transfer_busy) }
@@ -218,7 +228,8 @@ object Updates {
         val sp = prefs(c)
         // Synthetic resolver probes can return false while the OS can open its confirmation.
         // Always let PackageInstaller return the real system confirmation Intent.
-        check(c.packageManager.canRequestPackageInstalls()) { I18n.text(R.string.i18n_updates_008) }
+        val silent = silentInstallAllowed(c)
+        check(silent || c.packageManager.canRequestPackageInstalls() || (Prefs(c).rootMode && Privileged.suPresent())) { I18n.text(R.string.i18n_updates_008) }
         if (pending(c, p)) {
             if (UpdateActivity.visible && confirm(c, p)) return
             error(I18n.text(R.string.update_pending_recovery))
@@ -294,6 +305,16 @@ object Updates {
                 }
             }
             verified = true
+            // Root mode, no privileged install permission: install through the root shell, no dialog.
+            if (!silent && Prefs(c).rootMode && Privileged.suPresent()) {
+                stage(c, p, "stage", I18n.text(R.string.update_staging))
+                val out = Privileged.shell("pm install -r " + "'" + file.path + "'")
+                if (out != null && out.contains("Success")) {
+                    sp.edit().putString(p.pkg + ".phase", "done").putBoolean(p.pkg + ".available", false).apply()
+                    return
+                }
+                Log.w(TAG, "root install failed, falling back to PackageInstaller")
+            }
             val installer = pm.packageInstaller
             val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
                 setAppPackageName(p.pkg)

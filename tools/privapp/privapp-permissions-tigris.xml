@@ -8,5 +8,7 @@
         <permission name="android.permission.NETWORK_SETTINGS"/>
         <!-- Tigris already requests this for the home-guard setup. -->
         <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+        <!-- Silent self-update: the Updates page installs a new release without the confirmation page. -->
+        <permission name="android.permission.INSTALL_PACKAGES"/>
     </privapp-permissions>
 </permissions>

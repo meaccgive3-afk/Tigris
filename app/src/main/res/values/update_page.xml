@@ -8,4 +8,5 @@
     <string name="update_working">Working…</string>
     <string name="update_app_version">Tigris %1$s</string>
     <string name="update_available_version">Update to %1$s</string>
+    <string name="update_whats_new">What\'s new</string>
 </resources>

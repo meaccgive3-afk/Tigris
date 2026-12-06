@@ -32,7 +32,7 @@ class WifiIcon(
     override fun draw(canvas: Canvas) {
         val b = bounds
         val h = b.height().toFloat()
-        val checkW = if (connected) h * 0.70f else 0f
+        val checkW = 0f  // connected state is shown by text and accent colour, no check mark
         val fanW = h
         val total = checkW + fanW
         // Strip is start-aligned: left under LTR, right under RTL. The check sits at the start side.
@@ -40,7 +40,7 @@ class WifiIcon(
         val top = b.top.toFloat()
         val order = if (rtl) listOf('F', 'C') else listOf('C', 'F')
         for (sl in order) {
-            if (sl == 'C') { if (connected) drawCheck(canvas, x, top, checkW, h); x += checkW }
+            if (sl == 'C') { if (connected && checkW > 0f) drawCheck(canvas, x, top, checkW, h); x += checkW }
             else { drawFan(canvas, x, top, fanW, h); x += fanW }
         }
     }
@@ -79,16 +79,23 @@ class WifiIcon(
             c.drawArc(RectF(cx - r, cy - r, cx + r, cy + r), 225f, 90f, false, paint)
         }
         if (secured) {
-            // Outlined padlock badge at the end-bottom corner, clear of the arcs.
-            val bw = h * 0.30f; val bh = h * 0.22f; val st = h * 0.065f
+            // Padlock badge (user-supplied SVG Repo outline padlock, per-icon licence not verified, 24 unit box, stroke 2), bottom-end corner, clear of the arcs.
+            val u = h * 0.40f / 20f
+            val gw = 18f * u
             val bottom = cy + 2.3f * sw
-            val lx = if (rtl) cx - 3.1f * sw - bw else cx + 3.1f * sw
-            val ly = bottom - bh
-            paint.color = Color.WHITE; paint.strokeWidth = st; paint.strokeCap = Paint.Cap.ROUND
-            c.drawRoundRect(RectF(lx + st / 2, ly + st / 2, lx + bw - st / 2, bottom - st / 2), bw * 0.22f, bw * 0.22f, paint)
-            val sx0 = lx + bw * 0.28f; val sx1 = lx + bw * 0.72f
-            c.drawArc(RectF(sx0, ly - bh * 0.62f, sx1, ly + bh * 0.2f), 180f, 180f, false, paint)
+            val gx = if (rtl) cx - 3.1f * sw - gw else cx + 3.1f * sw
+            val gy = bottom - 20f * u
+            val m = android.graphics.Matrix().apply { postScale(u, u); postTranslate(gx - 3f * u, gy - 2f * u) }
+            val lp = Path(LOCK_PATH); lp.transform(m)
+            paint.color = Color.WHITE; paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 2f * u * 1.0f; paint.strokeCap = Paint.Cap.ROUND; paint.strokeJoin = Paint.Join.ROUND
+            c.drawPath(lp, paint)
         }
+    }
+
+    private companion object {
+        val LOCK_PATH: Path = androidx.core.graphics.PathParser.createPathFromPathData(
+            "M7 10.0288C7.47142 10 8.05259 10 8.8 10H15.2C15.9474 10 16.5286 10 17 10.0288M7 10.0288C6.41168 10.0647 5.99429 10.1455 5.63803 10.327C5.07354 10.6146 4.6146 11.0735 4.32698 11.638C4 12.2798 4 13.1198 4 14.8V16.2C4 17.8802 4 18.7202 4.32698 19.362C4.6146 19.9265 5.07354 20.3854 5.63803 20.673C6.27976 21 7.11984 21 8.8 21H15.2C16.8802 21 17.7202 21 18.362 20.673C18.9265 20.3854 19.3854 19.9265 19.673 19.362C20 18.7202 20 17.8802 20 16.2V14.8C20 13.1198 20 12.2798 19.673 11.638C19.3854 11.0735 18.9265 10.6146 18.362 10.327C18.0057 10.1455 17.5883 10.0647 17 10.0288M7 10.0288V8C7 5.23858 9.23858 3 12 3C14.7614 3 17 5.23858 17 8V10.0288")
     }
 
     override fun setAlpha(alpha: Int) { paint.alpha = alpha }

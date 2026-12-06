@@ -781,7 +781,7 @@ class SettingsActivity : Activity() {
                     addView(gear, LinearLayout.LayoutParams(dp(46), dp(46)))
                 }
                 cardRow(cur, st.ssid, I18n.text(R.string.wifi_connected_short),
-                    icon = WifiIcon(WifiSettings.bars(st.rssi), true, true), iconWidth = 78,
+                    icon = WifiIcon(WifiSettings.bars(st.rssi), true, true), iconWidth = 62,
                     labelColor = WIFI_ACCENT, minHeight = 78, trailing = tail,
                     about = "\u2066" + st.rssi + " dBm\u2069 · \u2066" + st.linkSpeedMbps + " Mb/s\u2069 · IP \u2066" + st.ip + "\u2069") { forgetCurrent() }
             }
@@ -795,7 +795,7 @@ class SettingsActivity : Activity() {
             } else {
                 for (net in WifiSettings.networks(this).filter { it.ssid != st.ssid }) {
                     cardRow(avail, net.ssid, if (net.suggested) I18n.text(R.string.wifi_added_short) else null,
-                        icon = WifiIcon(net.level, net.secured, net.connected), iconWidth = 78) {
+                        icon = WifiIcon(net.level, net.secured, net.connected), iconWidth = 62) {
                         when {
                             net.suggested -> dialog(I18n.text(R.string.wifi_forget), net.ssid,
                                 primary = I18n.text(R.string.wifi_forget), confirm = { WifiSettings.forget(this, net.ssid, net.savedId); show(page, 0); true })
@@ -809,7 +809,7 @@ class SettingsActivity : Activity() {
                     includeFontPadding = false
                     importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
                 }
-                cardRow(avail, I18n.text(R.string.wifi_add_network), null, lead = plus, iconWidth = 78) { wifiAddNetwork() }
+                cardRow(avail, I18n.text(R.string.wifi_add_network), null, lead = plus, iconWidth = 62) { wifiAddNetwork() }
             }
         }
         if (mode == PrivilegeMode.PRIVILEGED) {
@@ -819,7 +819,7 @@ class SettingsActivity : Activity() {
                 val sc = wifiCard()
                 for (net in saved) {
                     cardRow(sc, net.ssid, if (net.connected) I18n.text(R.string.wifi_connected_short) else null,
-                        icon = WifiIcon(0, true, net.connected), iconWidth = 78) {
+                        icon = WifiIcon(0, true, net.connected), iconWidth = 62) {
                         dialog(I18n.text(R.string.wifi_forget), net.ssid,
                             primary = I18n.text(R.string.wifi_forget), confirm = { WifiSettings.forget(this, net.ssid, net.savedId); show(page, 0); true })
                     }

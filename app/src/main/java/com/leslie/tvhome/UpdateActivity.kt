@@ -286,9 +286,13 @@ class UpdateActivity : Activity() {
                 !status.isNullOrBlank() -> status
                 else -> I18n.text(R.string.optional_status_not_installed)
             }
+            // Release notes show while an update is on offer.
+            val notes = sp.getString(pkg + ".notes", "").orEmpty()
+            val withNotes = if (sp.getBoolean(pkg + ".available", false) && notes.isNotBlank())
+                shown + "\n\n" + I18n.text(R.string.update_whats_new) + "\n" + notes else shown
             // Sideload instructions include a full path and must stay on the card after any toast is gone.
-            item.detail.maxLines = if (shown.length > 80) 16 else 2
-            item.detail.text = shown
+            item.detail.maxLines = if (withNotes.length > 80) 16 else 2
+            item.detail.text = withNotes
             val inProgress = phase in listOf("download", "verify", "stage")
             val canRestart = phase == "pending"
             if (!canRestart && item.restart.hasFocus()) checkButton.requestFocus()

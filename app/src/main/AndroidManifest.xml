@@ -39,6 +39,8 @@
         tools:ignore="ProtectedPermissions" />
 
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Only granted when installed as a priv-app (see tools/privapp); lets updates install silently. -->
+    <uses-permission android:name="android.permission.INSTALL_PACKAGES" tools:ignore="ProtectedPermissions" />
     <application
         android:name=".App"
         android:allowBackup="false"

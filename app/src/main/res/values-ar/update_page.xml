@@ -9,4 +9,5 @@
     <string name="update_working">جارٍ العمل…</string>
     <string name="update_app_version">Tigris %1$s</string>
     <string name="update_available_version">التحديث إلى %1$s</string>
+    <string name="update_whats_new">الجديد في هذا الإصدار</string>
 </resources>
