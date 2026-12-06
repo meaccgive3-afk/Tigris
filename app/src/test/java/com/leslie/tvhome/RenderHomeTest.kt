@@ -143,6 +143,23 @@ class RenderHomeTest {
         FileOutputStream(File(out, screen + "_" + java.util.Locale.getDefault().language + ".png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
+    /** Big zoomed sheet of the Wi-Fi icon at all four levels (open, locked, connected) plus the gear. */
+    @Test fun renderIcons() {
+        val ctx = ApplicationProvider.getApplicationContext<android.app.Application>()
+        val cell = 420
+        val bmp = Bitmap.createBitmap(cell * 5, cell * 3, Bitmap.Config.ARGB_8888)
+        val cv = Canvas(bmp); cv.drawColor(android.graphics.Color.rgb(40, 56, 82))
+        for (row in 0..2) for (lv in 1..4) {
+            val d = WifiIcon(lv, secured = row >= 1, connected = row == 2)
+            d.setBounds(lv * 0 + (lv - 1) * cell + 20, row * cell + 120, (lv - 1) * cell + 20 + cell - 40, row * cell + 120 + 170)
+            d.draw(cv)
+        }
+        val g = GearView(ctx); g.measure(View.MeasureSpec.makeMeasureSpec(300, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(300, View.MeasureSpec.EXACTLY))
+        g.layout(0, 0, 300, 300); cv.translate(4f * cell + 60, 60f); g.draw(cv)
+        FileOutputStream(File(File("/tmp/render").also { it.mkdirs() }, "icons_" + java.util.Locale.getDefault().language + ".png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+    @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi") fun renderIconsAr() = renderIcons()
+
     @Test fun renderWifiList() = render("wifi_list")
     @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi") fun renderWifiListAr() = render("wifi_list")
     @Test fun renderWifiPassword() = render("wifi_password")
