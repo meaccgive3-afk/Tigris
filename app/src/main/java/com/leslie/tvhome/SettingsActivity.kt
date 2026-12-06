@@ -193,7 +193,7 @@ class SettingsActivity : Activity() {
      * rebuilt on return; the others are app lists.
      */
     private enum class Page(val settings: Boolean) {
-        MAIN(true), HOME(true), APPEARANCE(true), WALLPAPER(true), SAVER(true), WIDGETS(true), PRAYER(true),
+        MAIN(true), HOME(true), APPEARANCE(true), WALLPAPER(true), SAVER(true), WIDGETS(true), PRAYER(true), WIFI(true),
         INTRO(true), APPS(true), POWER(true), SYSTEM(true), CLOCK(true),
         KEEP(false), HIDDEN(false), REMOVED(false), SHELF_APP(false)
     }
@@ -333,6 +333,7 @@ class SettingsActivity : Activity() {
             Page.SAVER -> saverPage()
             Page.WIDGETS -> widgetsPage()
             Page.PRAYER -> prayerPage()
+            Page.WIFI -> wifiPage()
             Page.INTRO -> introPage()
             Page.APPS -> appsPage()
             Page.POWER -> powerPage()
@@ -476,6 +477,7 @@ class SettingsActivity : Activity() {
         group(Page.SAVER, I18n.text(R.string.settings_saver_title), I18n.text(R.string.settings_saver_desc)) { onOff(prefs.frameScreensaver) }
         group(Page.WIDGETS, I18n.text(R.string.settings_widgets_title), I18n.text(R.string.settings_widgets_desc))
         group(Page.PRAYER, I18n.text(R.string.prayer_settings), I18n.text(R.string.prayer_enabled_help))
+        group(Page.WIFI, I18n.text(R.string.wifi_title), I18n.text(R.string.wifi_desc))
         group(Page.INTRO, I18n.text(R.string.i18n_settingsactivity_040), I18n.text(R.string.settings_intro_desc)) { introLabel() }
 
         section(I18n.text(R.string.settings_group_manage))
@@ -696,6 +698,128 @@ class SettingsActivity : Activity() {
                 value.text = city.name
             }
         }
+    }
+
+    private fun wifiPage() {
+        val mode = Privileged.detect(this, prefs)
+        groupHeading(I18n.text(R.string.wifi_title), I18n.text(R.string.wifi_desc))
+        row(I18n.text(R.string.wifi_mode), null, {
+            I18n.text(when (mode) {
+                PrivilegeMode.PRIVILEGED -> R.string.wifi_mode_system
+                PrivilegeMode.ROOT -> R.string.wifi_mode_root
+                PrivilegeMode.USER -> R.string.wifi_mode_standard
+            })
+        }) { }
+        val st = WifiSettings.status(this)
+        if (mode != PrivilegeMode.USER) {
+            row(I18n.text(R.string.wifi_title), null, { onOff(st.enabled) }, checked = { st.enabled }) {
+                if (!WifiSettings.setEnabled(this, !st.enabled, mode))
+                    Toast.makeText(this, I18n.text(R.string.wifi_toggle_failed), Toast.LENGTH_LONG).show()
+                list.postDelayed({ if (!isFinishing && !isDestroyed) show(page, 0) }, 1500)
+            }
+        }
+        if (!st.enabled) {
+            if (mode == PrivilegeMode.USER) information(I18n.text(R.string.wifi_title), I18n.text(R.string.wifi_off))
+        } else {
+            row(if (st.ssid.isBlank()) I18n.text(R.string.wifi_not_connected) else st.ssid, null,
+                { if (st.ssid.isBlank()) "" else I18n.text(R.string.wifi_connected, st.rssi, st.linkSpeedMbps) + "  " + I18n.text(R.string.wifi_ip, st.ip) }) { }
+        }
+        if (!WifiSettings.hasLocationPermission(this)) {
+            row(I18n.text(R.string.wifi_permission), I18n.text(R.string.wifi_permission_help), { "" }, chevron = true) {
+                requestPermissions(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION), 4077)
+            }
+        } else if (st.enabled) {
+            row(I18n.text(R.string.wifi_rescan), null, { "" }) { v ->
+                v.text = I18n.text(R.string.wifi_rescan_wait)
+                if (!WifiSettings.startScan(this)) Toast.makeText(this, I18n.text(R.string.wifi_scan_limited), Toast.LENGTH_LONG).show()
+                list.postDelayed({ if (!isFinishing && !isDestroyed) show(page, 1) }, 2500)
+            }
+            for (net in WifiSettings.networks(this)) {
+                row(net.ssid, null, {
+                    when {
+                        net.connected -> I18n.text(R.string.wifi_connected_short)
+                        net.suggested -> I18n.text(R.string.wifi_added_short)
+                        else -> (if (net.secured) I18n.text(R.string.wifi_secured) else I18n.text(R.string.wifi_open)) + " \u00b7 " + (net.level * 25) + "%"
+                    }
+                }, chevron = !net.connected) {
+                    when {
+                        net.connected && net.suggested -> dialog(I18n.text(R.string.wifi_forget), net.ssid,
+                            primary = I18n.text(R.string.wifi_forget), confirm = { WifiSettings.forget(this, net.ssid, net.savedId); show(page, 0); true })
+                        net.suggested -> dialog(I18n.text(R.string.wifi_forget), net.ssid,
+                            primary = I18n.text(R.string.wifi_forget), confirm = { WifiSettings.forget(this, net.ssid, net.savedId); show(page, 0); true })
+                        net.secured -> wifiPassword(net)
+                        else -> wifiConnect(net.ssid, null, false)
+                    }
+                }
+            }
+        }
+        if (mode == PrivilegeMode.PRIVILEGED) {
+            val saved = WifiSettings.saved(this).filter { it.ssid.isNotBlank() }
+            if (saved.isNotEmpty()) {
+                row(I18n.text(R.string.wifi_saved), null, { "" }) { }
+                for (net in saved) {
+                    row(net.ssid, null, { if (net.connected) I18n.text(R.string.wifi_connected_short) else "" }, chevron = true) {
+                        dialog(I18n.text(R.string.wifi_forget), net.ssid,
+                            primary = I18n.text(R.string.wifi_forget), confirm = { WifiSettings.forget(this, net.ssid, net.savedId); show(page, 0); true })
+                    }
+                }
+            }
+        }
+        if (mode != PrivilegeMode.PRIVILEGED && (prefs.rootMode || Privileged.suPresent())) {
+            row(I18n.text(R.string.wifi_root_mode), I18n.text(R.string.wifi_root_mode_help),
+                { onOff(prefs.rootMode) }, checked = { prefs.rootMode }) {
+                prefs.rootMode = !prefs.rootMode
+                show(page, clicked)
+            }
+        }
+        row(I18n.text(R.string.wifi_system), I18n.text(R.string.wifi_system_help), { "" }, chevron = true) {
+            WifiSettings.openSystemWifi(this)
+        }
+    }
+
+    private fun wifiPassword(net: WifiSettings.Network) {
+        val input = EditText(this).apply {
+            isSingleLine = true
+            hint = I18n.text(R.string.wifi_password_hint)
+            textSize = 18f
+            setTextColor(Color.WHITE)
+            setHintTextColor(IDLE_VALUE)
+            background = rounded(Color.argb(45,255,255,255), dp(12).toFloat())
+            setPadding(dp(16), dp(12), dp(16), dp(12))
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+            showSoftInputOnFocus = false
+        }
+        val kb = OnScreenKeyboard(this).apply {
+            target = input
+            syncShow(true)
+        }
+        input.setOnKeyListener { _, code, ev ->
+            if (code == KeyEvent.KEYCODE_DPAD_DOWN && ev.action == KeyEvent.ACTION_DOWN) { kb.requestFocus(); true } else false
+        }
+        val connect = {
+            val pw = input.text.toString()
+            if (pw.length < 8) { input.error = "8+"; input.requestFocus(); false }
+            else { wifiConnect(net.ssid, pw, false); true }
+        }
+        kb.onDone = { if (connect()) activeDialog?.dismiss() }
+        val column = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            addView(input, android.widget.LinearLayout.LayoutParams(-1, -2))
+            addView(kb, android.widget.LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(16) })
+        }
+        dialog(I18n.text(R.string.wifi_password_title, net.ssid), body = column,
+            primary = I18n.text(R.string.wifi_connect), confirm = connect)
+    }
+
+    private fun wifiConnect(ssid: String, passphrase: String?, wpa3: Boolean) {
+        val ok = WifiSettings.connect(this, ssid, passphrase, wpa3, Privileged.detect(this, prefs))
+        Toast.makeText(this, I18n.text(if (ok) R.string.wifi_connecting else R.string.wifi_connect_failed), Toast.LENGTH_LONG).show()
+        list.postDelayed({ if (!isFinishing && !isDestroyed) show(page, 0) }, 4000)
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 4077) show(Page.WIFI, 0)
     }
 
     private fun introPage() {

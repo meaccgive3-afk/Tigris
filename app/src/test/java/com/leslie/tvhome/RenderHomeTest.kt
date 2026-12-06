@@ -50,6 +50,14 @@ class RenderHomeTest {
         return ctrl.get()
     }
 
+    private fun <T : View> findFirst(v: View, cls: Class<T>): T? {
+        if (cls.isInstance(v)) return cls.cast(v)
+        if (v is android.view.ViewGroup) for (i in 0 until v.childCount) {
+            val r = findFirst(v.getChildAt(i), cls); if (r != null) return r
+        }
+        return null
+    }
+
     private fun render(screen: String = "home") {
         val out = File(System.getProperty("render.out") ?: "/tmp/render").also { it.mkdirs() }
         var act: Activity = setupHome()
@@ -60,6 +68,56 @@ class RenderHomeTest {
         } else if (screen == "prayer") {
             (act as HomeActivity).showPrayerAlert(Prayer.ASR, java.time.ZonedDateTime.now().plusMinutes(8).plusSeconds(23))
             org.robolectric.shadows.ShadowLooper.idleMainLooper(3, java.util.concurrent.TimeUnit.SECONDS)
+        } else if (screen == "wifi") {
+            val app2 = ApplicationProvider.getApplicationContext<android.app.Application>()
+            org.robolectric.Shadows.shadowOf(app2).grantPermissions(android.Manifest.permission.ACCESS_FINE_LOCATION)
+            val wm = app2.getSystemService(android.content.Context.WIFI_SERVICE) as android.net.wifi.WifiManager
+            val swm = org.robolectric.Shadows.shadowOf(wm)
+            @Suppress("DEPRECATION") wm.setWifiEnabled(true)
+            val info = org.robolectric.shadow.api.Shadow.newInstanceOf(android.net.wifi.WifiInfo::class.java)
+            org.robolectric.Shadows.shadowOf(info).apply {
+                setSSID("\"Home-5G\""); setRssi(-52); setLinkSpeed(866)
+            }
+            swm.setConnectionInfo(info)
+            swm.setScanResults(listOf(
+                org.robolectric.shadows.ShadowScanResult.newInstance("Home-5G", "aa:bb:cc:00:00:01", "[WPA2-PSK-CCMP][ESS]", -52, 5180),
+                org.robolectric.shadows.ShadowScanResult.newInstance("Majlis", "aa:bb:cc:00:00:02", "[WPA2-PSK-CCMP][ESS]", -61, 2437),
+                org.robolectric.shadows.ShadowScanResult.newInstance("Cafe Guest", "aa:bb:cc:00:00:03", "[ESS]", -70, 2462),
+                org.robolectric.shadows.ShadowScanResult.newInstance("Neighbor", "aa:bb:cc:00:00:04", "[WPA2-PSK-CCMP][WPS][ESS]", -84, 2412),
+            ))
+            val c2 = Robolectric.buildActivity(SettingsActivity::class.java).create().start().resume().visible()
+            org.robolectric.shadows.ShadowLooper.idleMainLooper(2, java.util.concurrent.TimeUnit.SECONDS)
+            act = c2.get()
+            val pageCls = Class.forName("com.leslie.tvhome.SettingsActivity\$Page")
+            val wifiPage = pageCls.getField("WIFI").get(null)
+            SettingsActivity::class.java.getDeclaredMethod("open", pageCls).apply { isAccessible = true }.invoke(act, wifiPage)
+            org.robolectric.shadows.ShadowLooper.idleMainLooper(2, java.util.concurrent.TimeUnit.SECONDS)
+        } else if (screen == "wifi_password") {
+            val app2 = ApplicationProvider.getApplicationContext<android.app.Application>()
+            org.robolectric.Shadows.shadowOf(app2).grantPermissions(android.Manifest.permission.ACCESS_FINE_LOCATION)
+            val wm = app2.getSystemService(android.content.Context.WIFI_SERVICE) as android.net.wifi.WifiManager
+            @Suppress("DEPRECATION") wm.setWifiEnabled(true)
+            val c2 = Robolectric.buildActivity(SettingsActivity::class.java).create().start().resume().visible()
+            org.robolectric.shadows.ShadowLooper.idleMainLooper(2, java.util.concurrent.TimeUnit.SECONDS)
+            act = c2.get()
+            val net = WifiSettings.Network("Majlis", true, 3, false, false)
+            SettingsActivity::class.java.getDeclaredMethod("wifiPassword", WifiSettings.Network::class.java).apply { isAccessible = true }.invoke(act, net)
+            org.robolectric.shadows.ShadowLooper.idleMainLooper(2, java.util.concurrent.TimeUnit.SECONDS)
+            // Render the dialog window (it is a separate window from the activity).
+            val dlgField = SettingsActivity::class.java.getDeclaredField("activeDialog").apply { isAccessible = true }
+            val dlg = dlgField.get(act) as android.app.Dialog
+            // Type a partial password and focus the keyboard so the render shows both states.
+            val dv = dlg.window!!.decorView
+            findFirst(dv, android.widget.EditText::class.java)?.setText("maj1")
+            findFirst(dv, OnScreenKeyboard::class.java)?.requestFocus()
+            org.robolectric.shadows.ShadowLooper.idleMainLooper(2, java.util.concurrent.TimeUnit.SECONDS)
+            val root2: View = dlg.window!!.decorView
+            root2.measure(View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY))
+            root2.layout(0, 0, 1920, 1080)
+            val bmp2 = Bitmap.createBitmap(1920, 1080, Bitmap.Config.ARGB_8888)
+            root2.draw(Canvas(bmp2))
+            FileOutputStream(File(out, screen + "_" + java.util.Locale.getDefault().language + ".png")).use { bmp2.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            return
         } else if (screen == "settings") {
             val c2 = Robolectric.buildActivity(SettingsActivity::class.java).create().start().resume().visible()
             org.robolectric.shadows.ShadowLooper.idleMainLooper(2, java.util.concurrent.TimeUnit.SECONDS)
@@ -73,10 +131,14 @@ class RenderHomeTest {
         FileOutputStream(File(out, screen + "_" + java.util.Locale.getDefault().language + ".png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
+    @Test fun renderWifiPassword() = render("wifi_password")
+    @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi") fun renderWifiPasswordAr() = render("wifi_password")
     @Test fun renderControl() = render("control")
     @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi") fun renderControlAr() = render("control")
     @Test fun renderPrayer() = render("prayer")
     @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi") fun renderPrayerAr() = render("prayer")
+    @Test fun renderWifi() = render("wifi")
+    @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi") fun renderWifiAr() = render("wifi")
     @Test fun renderSettings() = render("settings")
     @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi") fun renderSettingsAr() = render("settings")
 

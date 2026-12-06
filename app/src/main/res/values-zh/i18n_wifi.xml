@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wifi_title">Wi-Fi</string>
+    <string name="wifi_desc">在这里查看网络、连接并输入密码。</string>
+    <string name="wifi_off">Wi-Fi 已关闭。请在下方电视的 Wi-Fi 设置中打开。</string>
+    <string name="wifi_not_connected">未连接</string>
+    <string name="wifi_connected">已连接 · %1$s dBm · %2$s Mb/s</string>
+    <string name="wifi_ip">IP %1$s</string>
+    <string name="wifi_permission">允许定位以列出网络</string>
+    <string name="wifi_permission_help">Android 只向拥有定位权限的应用显示附近网络。应用从不读取位置本身。</string>
+    <string name="wifi_rescan">重新扫描</string>
+    <string name="wifi_rescan_wait">正在扫描…</string>
+    <string name="wifi_scan_limited">Android 限制应用扫描频率，请稍后再试。</string>
+    <string name="wifi_secured">加密</string>
+    <string name="wifi_open">开放</string>
+    <string name="wifi_connected_short">已连接</string>
+    <string name="wifi_added_short">由 Tigris 添加</string>
+    <string name="wifi_password_title">%1$s 的密码</string>
+    <string name="wifi_password_hint">Wi-Fi 密码</string>
+    <string name="wifi_connect">连接</string>
+    <string name="wifi_connecting">已发送给 Android。如被询问，批准一次即可。</string>
+    <string name="wifi_connect_failed">无法将网络发送给 Android。请使用下方系统 Wi-Fi 设置。</string>
+    <string name="wifi_forget">忘记</string>
+    <string name="wifi_forget_help">移除由 Tigris 添加的网络。系统保存的网络只能在 Android 的 Wi-Fi 设置中删除。</string>
+    <string name="wifi_system">打开 Android Wi-Fi 设置</string>
+    <string name="wifi_system_help">用于开关、已保存网络以及 Android 不允许应用执行的操作。</string>
+    <string name="wifi_mode">连接模式</string>
+    <string name="wifi_mode_system">系统应用</string>
+    <string name="wifi_mode_root">Root</string>
+    <string name="wifi_mode_standard">标准</string>
+    <string name="wifi_toggle_failed">无法更改 Wi-Fi 状态,请使用下方的系统 Wi-Fi 设置。</string>
+    <string name="wifi_saved">已保存的网络</string>
+    <string name="wifi_root_mode">Root 模式</string>
+    <string name="wifi_root_mode_help">在已 Root 的电视上使用 Root 权限完全控制 Wi-Fi。</string>
+    <string name="kb_show">显示</string>
+    <string name="kb_hide">隐藏</string>
+    <string name="kb_done">完成</string>
+</resources>

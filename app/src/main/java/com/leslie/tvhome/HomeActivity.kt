@@ -1793,6 +1793,9 @@ class HomeActivity : Activity(), TileAdapter.Listener {
                 control.isOpen -> control.close()
                 moving >= 0 -> endMove()
                 header.hasFocus() -> focusAt(focusedPos)
+                // When Tigris is opened as a normal app (not the default home), Back exits like any
+                // other app instead of opening the control center, so the user is never trapped.
+                !Guard.isDefaultHome(this) -> finish()
                 else -> control.open()
             }
             return true

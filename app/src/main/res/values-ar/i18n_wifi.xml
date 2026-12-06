@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wifi_title">Wi-Fi</string>
+    <string name="wifi_desc">شاهد الشبكات واتصل واكتب كلمة المرور من هنا.</string>
+    <string name="wifi_off">الواي فاي متوقف. فعّله من إعدادات Wi-Fi في التلفاز أدناه.</string>
+    <string name="wifi_not_connected">غير متصل</string>
+    <string name="wifi_connected">متصل · %1$s dBm · %2$s ميغابت/ث</string>
+    <string name="wifi_ip">IP ‏%1$s</string>
+    <string name="wifi_permission">اسمح بالموقع لعرض الشبكات</string>
+    <string name="wifi_permission_help">لا يعرض أندرويد الشبكات القريبة إلا للتطبيقات الحاصلة على إذن الموقع. لا يُقرأ الموقع نفسه أبدًا.</string>
+    <string name="wifi_rescan">إعادة البحث</string>
+    <string name="wifi_rescan_wait">جارٍ البحث…</string>
+    <string name="wifi_scan_limited">يحدّ أندرويد من عدد مرات البحث؛ حاول بعد قليل.</string>
+    <string name="wifi_secured">محمية</string>
+    <string name="wifi_open">مفتوحة</string>
+    <string name="wifi_connected_short">متصل</string>
+    <string name="wifi_added_short">أضافها Tigris</string>
+    <string name="wifi_password_title">كلمة مرور %1$s</string>
+    <string name="wifi_password_hint">كلمة مرور الواي فاي</string>
+    <string name="wifi_connect">اتصال</string>
+    <string name="wifi_connecting">أُرسلت إلى أندرويد. وافق على الاتصال إن طُلب منك، مرة واحدة.</string>
+    <string name="wifi_connect_failed">تعذّر إرسال الشبكة إلى أندرويد. استخدم إعدادات Wi-Fi في النظام أدناه.</string>
+    <string name="wifi_forget">نسيان</string>
+    <string name="wifi_forget_help">يزيل شبكة أضافها Tigris. الشبكات المحفوظة في النظام لا تُزال إلا من إعدادات Wi-Fi في أندرويد.</string>
+    <string name="wifi_system">فتح إعدادات Wi-Fi في أندرويد</string>
+    <string name="wifi_system_help">لمفتاح التشغيل والشبكات المحفوظة وما لا يسمح أندرويد للتطبيقات بفعله.</string>
+    <string name="wifi_mode">وضع الاتصال</string>
+    <string name="wifi_mode_system">تطبيق نظام</string>
+    <string name="wifi_mode_root">روت</string>
+    <string name="wifi_mode_standard">قياسي</string>
+    <string name="wifi_toggle_failed">تعذر تغيير حالة Wi-Fi. استخدم إعدادات Wi-Fi في النظام أدناه.</string>
+    <string name="wifi_saved">الشبكات المحفوظة</string>
+    <string name="wifi_root_mode">وضع الروت</string>
+    <string name="wifi_root_mode_help">استخدام صلاحيات الروت للتحكم الكامل في Wi-Fi على تلفزيون مروّت.</string>
+    <string name="kb_show">إظهار</string>
+    <string name="kb_hide">إخفاء</string>
+    <string name="kb_done">تم</string>
+</resources>

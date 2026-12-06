@@ -278,6 +278,11 @@ class Prefs(ctx: Context) {
         get() = sp.getString("weather_longitude", "0")!!.toDoubleOrNull() ?: 0.0
         set(v) = sp.edit().putString("weather_longitude", v.toString()).apply()
 
+    /** User-confirmed "this TV is rooted"; lets Wi-Fi use the root shell path. Off by default. */
+    var rootMode: Boolean
+        get() = sp.getBoolean("root_mode", false)
+        set(v) = sp.edit().putBoolean("root_mode", v).apply()
+
     /** Prayer reminders: 10 minutes before each prayer. Offline, fixed location (default: Riyadh city center). */
     var prayerEnabled: Boolean
         get() = sp.getBoolean("prayer_enabled", true)

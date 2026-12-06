@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Privileged-permission allowlist for Tigris installed as a priv-app.
+     Path on the device: /system/etc/permissions/privapp-permissions-tigris.xml
+     Without this file a priv-app is denied privileged permissions at boot. -->
+<permissions>
+    <privapp-permissions package="com.leslie.tvhome">
+        <!-- Full Wi-Fi control from the in-app Wi-Fi page (toggle, saved networks, connect, forget). -->
+        <permission name="android.permission.NETWORK_SETTINGS"/>
+        <!-- Tigris already requests this for the home-guard setup. -->
+        <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+    </privapp-permissions>
+</permissions>
