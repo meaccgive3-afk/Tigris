@@ -589,7 +589,7 @@ class HomeActivity : Activity(), TileAdapter.Listener {
         scene.addView(frost, match())
         dock = ImageView(this).apply { scaleType = ImageView.ScaleType.FIT_XY }
         scrollGlass = FrostGlass(dock, dockRadius)
-        scene.addView(dock, FrameLayout.LayoutParams(dockRect.width(), dockRect.height()).apply {
+        scene.addView(dock, FrameLayout.LayoutParams(dockRect.width(), dockRect.height(), Gravity.TOP or Gravity.LEFT).apply {
             leftMargin = dockRect.left; topMargin = dockRect.top
         })
         updateDockShadow(prefs.extremeGlass)
@@ -612,7 +612,7 @@ class HomeActivity : Activity(), TileAdapter.Listener {
             addView(bigTime, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(10) })
         }
         header.addView(bigClock, FrameLayout.LayoutParams(-2, -2).apply {
-            leftMargin = side - dp(4); topMargin = (sh * 0.197f).toInt()
+            marginStart = side - dp(4); topMargin = (sh * 0.197f).toInt()
         })
         clockText = text(14f, weight = 600).apply {
             setShadowLayer(dp(5).toFloat(), 0f, dp(1).toFloat(), Color.argb(140, 0, 0, 0))
@@ -1044,7 +1044,7 @@ class HomeActivity : Activity(), TileAdapter.Listener {
             translationY = dock.translationY
         }
         scene.addView(shadow, scene.indexOfChild(dock), FrameLayout.LayoutParams(
-            dockRect.width() + pad * 2, dockRect.height() + pad * 2,
+            dockRect.width() + pad * 2, dockRect.height() + pad * 2, Gravity.TOP or Gravity.LEFT,
         ).apply {
             leftMargin = dockRect.left - pad
             topMargin = dockRect.top - pad + offset
@@ -1078,7 +1078,7 @@ class HomeActivity : Activity(), TileAdapter.Listener {
         }
         val above = sh - dockRect.top + dp(30)
         shelf.addView(shelfInfo, FrameLayout.LayoutParams((sw * 0.56f).toInt(), -2, Gravity.BOTTOM or Gravity.START).apply {
-            leftMargin = side; bottomMargin = above
+            marginStart = side; bottomMargin = above
         })
         shelfDots = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         shelf.addView(shelfDots, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.END).apply {
