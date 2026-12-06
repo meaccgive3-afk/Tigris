@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="i18n_settingsactivity_001" formatted="false">الإبقاء عند تحرير الذاكرة</string>
+    <string name="i18n_settingsactivity_002" formatted="false">التطبيقات المخفية</string>
+    <string name="i18n_settingsactivity_003" formatted="false">إعدادات الشاشة الرئيسية</string>
+    <string name="i18n_settingsactivity_004" formatted="false">البرنامج</string>
+    <string name="i18n_settingsactivity_005" formatted="false">التطبيقات والبث &amp; التحديثات</string>
+    <string name="i18n_settingsactivity_006" formatted="false">حدّث Tigris، أو ثبّت بث MiracastReceiver ودراما HGTV القصيرة عند الطلب. لا توجد حزم APK مضمّنة.</string>
+    <string name="i18n_settingsactivity_007" formatted="false">فتح</string>
+    <string name="i18n_settingsactivity_008" formatted="false">المظهر</string>
+    <string name="i18n_settingsactivity_009" formatted="false">تنسيق الوقت</string>
+    <string name="i18n_settingsactivity_010" formatted="false">هل تستخدم الساعة في الشاشة الرئيسية ومركز التحكم نظام 12 ساعة (11:49 ص) أم 24 ساعة (23:49).</string>
+    <string name="i18n_settingsactivity_011" formatted="false">24 ساعة</string>
+    <string name="i18n_settingsactivity_012" formatted="false">12 ساعة</string>
+    <string name="i18n_settingsactivity_013" formatted="false">موضع الساعة</string>
+    <string name="i18n_settingsactivity_014" formatted="false">ساعة صغيرة في الزاوية العلوية اليمنى، أو ساعة كبيرة مع التاريخ في أعلى اليسار (النمط السابق)، أو بدون ساعة.</string>
+    <string name="i18n_settingsactivity_015" formatted="false">ساعة كبيرة، أعلى اليسار</string>
+    <string name="i18n_settingsactivity_016" formatted="false">عدم الإظهار</string>
+    <string name="i18n_settingsactivity_017" formatted="false">أعلى اليمين</string>
+    <string name="i18n_settingsactivity_018" formatted="false">خلفية الإعدادات</string>
+    <string name="i18n_settingsactivity_019" formatted="false">استخدم صورتك المرفوعة كخلفية للإعدادات، أو خلفية داكنة سادة.</string>
+    <string name="i18n_settingsactivity_020" formatted="false">صورة</string>
+    <string name="i18n_settingsactivity_021" formatted="false">سادة</string>
+    <string name="i18n_settingsactivity_022" formatted="false">أيقونة الإعدادات</string>
+    <string name="i18n_settingsactivity_023" formatted="false">أيقونة هذا الإدخال: صورتك المرفوعة أو الترس المدمج.</string>
+    <string name="i18n_settingsactivity_024" formatted="false">صورة مرفوعة</string>
+    <string name="i18n_settingsactivity_025" formatted="false">ترس</string>
+    <string name="i18n_settingsactivity_026" formatted="false">رفع صورة شخصية</string>
+    <string name="i18n_settingsactivity_027" formatted="false">امسح رمز QR بهاتفك، وارفع صورة تحت «الصورة الشخصية» في صفحة الويب، ثم ارجع إلى الشاشة الرئيسية.</string>
+    <string name="i18n_settingsactivity_028" formatted="false">الرفع من الهاتف</string>
+    <string name="i18n_settingsactivity_029" formatted="false">إظهار الصورة الشخصية في الزاوية العلوية اليمنى</string>
+    <string name="i18n_settingsactivity_030" formatted="false">اضغط على الصورة الشخصية في الزاوية العلوية اليمنى لفتح إعدادات الشاشة الرئيسية.</string>
+    <string name="i18n_settingsactivity_031" formatted="false">حركة التركيز</string>
+    <string name="i18n_settingsactivity_032" formatted="false">tvOS: يكبر التطبيق المحدد ويميل باتجاه الحركة ويلتقط لمعة. بسيط: يكبر فقط.</string>
+    <string name="i18n_settingsactivity_033" formatted="false">\n«تلقائي» يستخدم البسيط على التلفازات الأضعف.</string>
+    <string name="i18n_settingsactivity_034" formatted="false">بسيط</string>
+    <string name="i18n_settingsactivity_035" formatted="false">نمط مركز التحكم</string>
+    <string name="i18n_settingsactivity_036" formatted="false">زجاجي: زجاج مصنفر يُظهر الصورة خلفه، ويضيء الزر المحدد جيرانه. لوحة: اللوحة الداكنة السابقة، وأخف على الأداء.</string>
+    <string name="i18n_settingsactivity_037" formatted="false">\n«تلقائي» يستخدم اللوحة على التلفازات الأضعف.</string>
+    <string name="i18n_settingsactivity_038" formatted="false">زجاجي</string>
+    <string name="i18n_settingsactivity_039" formatted="false">لوحة</string>
+    <string name="i18n_settingsactivity_040" formatted="false">حركة التشغيل</string>
+    <string name="i18n_settingsactivity_041" formatted="false">حركة التشغيل</string>
+    <string name="i18n_settingsactivity_042" formatted="false">تُعرض عند أول ظهور للشاشة الرئيسية بعد التشغيل؛ ويقترب الشعار من سطح المكتب في النهاية. اضغط أي زر للتخطي.</string>
+    <string name="i18n_settingsactivity_043" formatted="false">\nنزّل الفيديو الافتراضي أو ارفع فيديو خاصًا بك؛ وإلا فيُعرض شعار Tigris النصي.</string>
+    <string name="i18n_settingsactivity_044" formatted="false">عند التشغيل</string>
+    <string name="i18n_settingsactivity_045" formatted="false">عند التشغيل والاستيقاظ</string>
+    <string name="i18n_settingsactivity_046" formatted="false">متوقف</string>
+    <string name="i18n_settingsactivity_047" formatted="false">محتوى الحركة</string>
+    <string name="i18n_settingsactivity_048" formatted="false">فيديو مرفوع: مثل حركة تشغيل Apple TV، مع اقتراب الشعار في النهاية. شعار Tigris النصي: يظهر الشعار تدريجيًا ثم يقترب.</string>
+    <string name="i18n_settingsactivity_049" formatted="false">\nبدون فيديو منزّل أو مرفوع، استخدم شعار Tigris النصي.</string>
+    <string name="i18n_settingsactivity_050" formatted="false">شعار Tigris النصي</string>
+    <string name="i18n_settingsactivity_051" formatted="false">فيديو منزّل / مرفوع</string>
+    <string name="i18n_settingsactivity_052" formatted="false">بدون فيديو · شعار Tigris النصي</string>
+    <string name="i18n_settingsactivity_053" formatted="false">الانتظار بعد الاستيقاظ</string>
+    <string name="i18n_settingsactivity_054" formatted="false">عند الاستيقاظ من الاستعداد، تبقى الشاشة سوداء هذه المدة قبل تشغيل الحركة. تحتاج كثير من التلفازات (خاصة OLED) إلى ثوانٍ لتضيء فعليًا؛ زد المدة إن فاتك بدء الحركة، وقلّلها إن طال السواد.</string>
+    <string name="i18n_settingsactivity_055" formatted="false">بدون انتظار</string>
+    <string name="i18n_settingsactivity_056">%1$s ث</string>
+    <string name="i18n_settingsactivity_057" formatted="false">صوت حركة التشغيل</string>
+    <string name="i18n_settingsactivity_058" formatted="false">تشغيل صوت فيديو الحركة.</string>
+    <string name="i18n_settingsactivity_059" formatted="false">معاينة حركة التشغيل</string>
+    <string name="i18n_settingsactivity_060" formatted="false">شغّلها مرة الآن، ثم العودة إلى الشاشة الرئيسية.</string>
+    <string name="i18n_settingsactivity_061" formatted="false">الخلفية &amp; شاشة التوقف</string>
+    <string name="i18n_settingsactivity_062" formatted="false">الخلفية</string>
+    <string name="i18n_settingsactivity_063" formatted="false">خلفية الشاشة الرئيسية: سمة أو مصدر خلفيات أو صورك الخاصة.</string>
+    <string name="i18n_settingsactivity_064">%1$s · تلقائي</string>
+    <string name="i18n_settingsactivity_065" formatted="false">تغيير الخلفية كل</string>
+    <string name="i18n_settingsactivity_066" formatted="false">عدد مرات تغيّر الخلفية المتناوبة.</string>
+    <string name="i18n_settingsactivity_067" formatted="false">تغيير الآن</string>
+    <string name="i18n_settingsactivity_068" formatted="false">اجلب صورة جديدة من مصدر الخلفيات الآن. تُنزَّل الصور عند عرضها، وتُنظَّف القديمة بعد أيام.</string>
+    <string name="i18n_settingsactivity_069">%1$s صور</string>
+    <string name="i18n_settingsactivity_070" formatted="false">جارٍ التنزيل…</string>
+    <string name="i18n_settingsactivity_071">%1$s صور</string>
+    <string name="i18n_settingsactivity_072" formatted="false">تشغيل شاشة التوقف عند الخمول</string>
+    <string name="i18n_settingsactivity_073" formatted="false">اعرض الصور أو المناظر الجوية عندما تكون الرئيسية خاملة. تستخدم صفحات إعدادات Tigris والتحديث أيضًا مهلة شاشة التوقف في النظام. التطبيقات الأخرى في المقدمة والتشغيل النشط غير مشمولة.</string>
+    <string name="i18n_settingsactivity_074" formatted="false">جارٍ الإعداد…</string>
+    <string name="i18n_settingsactivity_075" formatted="false">يجب أولًا السماح بالتصحيح المحلي</string>
+    <string name="i18n_settingsactivity_076" formatted="false">محتوى شاشة التوقف</string>
+    <string name="i18n_settingsactivity_077" formatted="false">اعرض صور الخلفية أو أفلام Apple TV الجوية أو ساعة بملء الشاشة.</string>
+    <string name="i18n_settingsactivity_078" formatted="false">مناظر جوية</string>
+    <string name="i18n_settingsactivity_079" formatted="false">صور</string>
+    <string name="i18n_settingsactivity_080" formatted="false">البدء بعد</string>
+    <string name="i18n_settingsactivity_081" formatted="false">المدة التي تُنتظر قبل عرض الإطار. يطبّق الوضع الموحد هذه المدة أيضًا على شاشة توقف النظام بعد الاستيلاء الموثّق. قد يدخل الفيديو الموقوف المؤكد في الإطار؛ ويُستثنى التشغيل النشط والبث. بدون الاستيلاء تتحكم هذه المدة في رئيسية Tigris فقط.</string>
+    <string name="i18n_settingsactivity_084" formatted="false">مدة كل صورة</string>
+    <string name="i18n_settingsactivity_085" formatted="false">المدة التي تُعرض فيها كل صورة في الإطار.</string>
+    <string name="i18n_settingsactivity_086">%1$s ث</string>
+    <string name="i18n_settingsactivity_087" formatted="false">الذاكرة &amp; الطاقة</string>
+    <string name="i18n_settingsactivity_088" formatted="false">تحرير الذاكرة تلقائيًا في الاستعداد</string>
+    <string name="i18n_settingsactivity_089" formatted="false">في الاستعداد تُنظَّف العمليات المخزّنة مؤقتًا فقط؛ ولا يُفرض إيقاف التطبيقات. يُتخطى ذلك إن تعذّر تأكيد التطبيق الأمامي.</string>
+    <string name="i18n_settingsactivity_090" formatted="false">تحرير الذاكرة المجدول</string>
+    <string name="i18n_settingsactivity_091" formatted="false">تنظيف دوري للعمليات المخزّنة مؤقتًا دون فرض إيقاف التطبيقات. متوقف افتراضيًا في التثبيتات الجديدة.</string>
+    <string name="i18n_settingsactivity_092" formatted="false">متوقف</string>
+    <string name="i18n_settingsactivity_093">كل %1$s ساعة</string>
+    <string name="i18n_settingsactivity_094" formatted="false">تحرير الذاكرة الآن</string>
+    <string name="i18n_settingsactivity_095" formatted="false">أغلق تطبيقات الخلفية الآن.</string>
+    <string name="i18n_settingsactivity_096">%1$s ميغابايت متاحة</string>
+    <string name="i18n_settingsactivity_097" formatted="false">جارٍ التحرير…</string>
+    <string name="i18n_settingsactivity_098" formatted="false">التطبيقات المُبقاة عند تحرير الذاكرة</string>
+    <string name="i18n_settingsactivity_099" formatted="false">تطبيقات لن تُغلق عند تحرير الذاكرة، مثل البث والموسيقى.</string>
+    <string name="i18n_settingsactivity_100">%1$s</string>
+    <string name="i18n_settingsactivity_101" formatted="false">عند الضغط على زر الطاقة في جهاز التحكم</string>
+    <string name="i18n_settingsactivity_102" formatted="false">الإطفاء الكامل يتطلب إجراء زر طاقة مؤكدًا من النظام ويطيل وقت التشغيل. لا يؤدي الاستعداد التلقائي ولا شاشة التوقف إلى إطفاء كامل أبدًا.</string>
+    <string name="i18n_settingsactivity_103" formatted="false">إطفاء كامل</string>
+    <string name="i18n_settingsactivity_104" formatted="false">استعداد</string>
+    <string name="i18n_settingsactivity_105" formatted="false">يتطلب تفويض التصحيح المحلي ليعمل</string>
+    <string name="i18n_settingsactivity_106" formatted="false">نقل التطبيقات المفتوحة حديثًا إلى المقدمة</string>
+    <string name="i18n_settingsactivity_107" formatted="false">عند التفعيل، ينتقل التطبيق أو المجلد الذي يُفتح بنجاح إلى المقدمة. وعند الإيقاف يبقى الترتيب الحالي ولا يغيّره إلا الضغط المطوّل على «تعديل الشاشة الرئيسية»؛ فتشغيل التطبيقات لا يعيد ترتيبها.</string>
+    <string name="i18n_settingsactivity_108" formatted="false">التطبيقات المخفية</string>
+    <string name="i18n_settingsactivity_109" formatted="false">تطبيقات لا تظهر في الشاشة الرئيسية.</string>
+    <string name="i18n_settingsactivity_110">%1$s</string>
+    <string name="i18n_settingsactivity_111" formatted="false">التطبيقات المثبّتة مسبقًا المُزالة</string>
+    <string name="i18n_settingsactivity_112" formatted="false">يمكن هنا استعادة التطبيقات المثبّتة مسبقًا التي أُزيلت من قائمة الضغط المطوّل.</string>
+    <string name="i18n_settingsactivity_113">%1$s</string>
+    <string name="i18n_settingsactivity_114" formatted="false">النظام</string>
+    <string name="i18n_settingsactivity_115" formatted="false">تفويض التصحيح المحلي</string>
+    <string name="i18n_settingsactivity_116" formatted="false">اسمح للشاشة الرئيسية باستخدام التصحيح المحلي لإجراءات مثل الإطفاء وتحرير الذاكرة. اختر «السماح دائمًا» في النافذة.</string>
+    <string name="i18n_settingsactivity_117" formatted="false">مفوَّض</string>
+    <string name="i18n_settingsactivity_118" formatted="false">غير مفوَّض — اضغط OK للتفويض</string>
+    <string name="i18n_settingsactivity_119" formatted="false">اختر «السماح دائمًا» في النافذة</string>
+    <string name="i18n_settingsactivity_120" formatted="false">مفوَّض</string>
+    <string name="i18n_settingsactivity_121" formatted="false">غير مفوَّض — اضغط OK لإعادة المحاولة</string>
+    <string name="i18n_settingsactivity_122" formatted="false">حارس الشاشة الرئيسية</string>
+    <string name="i18n_settingsactivity_123" formatted="false">عندما يأخذك زر الرئيسية إلى المشغّل الأصلي، عُد إلى هنا تلقائيًا.</string>
+    <string name="i18n_settingsactivity_124" formatted="false">متوقف</string>
+    <string name="i18n_settingsactivity_125" formatted="false">مفعّل</string>
+    <string name="i18n_settingsactivity_126" formatted="false">مفعّل (لا يعمل)</string>
+    <string name="i18n_settingsactivity_127" formatted="false">جارٍ الإعداد…</string>
+    <string name="i18n_settingsactivity_128" formatted="false">يجب أولًا السماح بالتصحيح المحلي</string>
+    <string name="i18n_settingsactivity_129" formatted="false">مفعّل</string>
+    <string name="i18n_settingsactivity_130" formatted="false">متوقف</string>
+    <string name="i18n_settingsactivity_131" formatted="false">سيعيدك زر الرئيسية إلى هنا</string>
+    <string name="i18n_settingsactivity_132" formatted="false">إبقاء تصحيح ADB مفعّلًا</string>
+    <string name="i18n_settingsactivity_133" formatted="false">منع النظام من إيقاف تصحيح ADB.</string>
+    <string name="i18n_settingsactivity_134" formatted="false">جارٍ الإعداد…</string>
+    <string name="i18n_settingsactivity_135" formatted="false">يجب أولًا السماح بالتصحيح المحلي</string>
+    <string name="i18n_settingsactivity_136" formatted="false">إعدادات التلفاز</string>
+    <string name="i18n_settingsactivity_137" formatted="false">افتح الإعدادات المدمجة في التلفاز.</string>
+    <string name="i18n_settingsactivity_138" formatted="false">حول</string>
+    <string name="i18n_settingsactivity_139" formatted="false">شاشة رئيسية مستوحاة من tvOS لـ Android TV.</string>
+    <string name="i18n_settingsactivity_140" formatted="false">الإصدار </string>
+    <string name="i18n_settingsactivity_141" formatted="false">لن تُغلق التطبيقات المحددة عند تحرير الذاكرة.</string>
+    <string name="i18n_settingsactivity_142" formatted="false">لن تظهر التطبيقات المحددة في الشاشة الرئيسية.</string>
+    <string name="i18n_settingsactivity_143" formatted="false">التطبيقات المثبّتة مسبقًا المُزالة</string>
+    <string name="i18n_settingsactivity_144" formatted="false">اختر تطبيقًا لإعادة تثبيته من قسم النظام.</string>
+    <string name="i18n_settingsactivity_145" formatted="false">لا توجد تطبيقات مُزالة</string>
+    <string name="i18n_settingsactivity_146" formatted="false">استعادة</string>
+    <string name="i18n_settingsactivity_147" formatted="false">جارٍ الاستعادة…</string>
+    <string name="i18n_settingsactivity_148" formatted="false">تمت الاستعادة</string>
+    <string name="i18n_settingsactivity_149" formatted="false">فشلت الاستعادة</string>
+    <string name="i18n_settingsactivity_150" formatted="false">قيد التنفيذ</string>
+    <string name="i18n_settingsactivity_151" formatted="false">يرجى التحقق</string>
+    <string name="i18n_settingsactivity_152" formatted="false">مفعّل</string>
+    <string name="i18n_settingsactivity_153" formatted="false">متوقف</string>
+    <string name="i18n_settingsactivity_154" formatted="false">تلقائي (…)</string>
+    <string name="i18n_settingsactivity_155">تلقائي (%1$s)</string>
+    <string name="i18n_settingsactivity_156" formatted="false">يوميًا</string>
+    <string name="i18n_settingsactivity_157">%1$s ساعة</string>
+    <string name="i18n_settingsactivity_158">%1$s دقيقة</string>
+    <string name="i18n_settingsactivity_159" formatted="false">Liquid Glass المتطرف</string>
+    <string name="i18n_settingsactivity_160" formatted="false">انكسار وتشتت فوق الخلفيات الثابتة؛ ويمر الفيديو مباشرة عبر الزجاج الشفاف مع إضاءة الحواف. موصى به للتلفازات عالية الأداء.</string>
+    <string name="glass_light_tint">صبغة الزجاج · الوضع الفاتح</string>
+    <string name="glass_dark_tint">صبغة الزجاج · الوضع الداكن</string>
+    <string name="glass_tint_help">اضبط الصبغة من 0% إلى 150%. 100% هي المادة المرجعية؛ و0% تُبقي التمويه والعدسة وإضاءة الحواف.</string>
+    <string name="glass_reduce_transparency">تقليل شفافية الزجاج</string>
+    <string name="glass_reduce_transparency_help">استخدم أسطحًا صلبة لنص أوضح. يفعّل نص التباين العالي في النظام هذا البديل أيضًا.</string>
+    <string name="unified_idle_title" formatted="false">مؤقت الخمول الموحد</string>
+    <string name="unified_idle_desc" formatted="false">بعد الاستيلاء الموثّق على الرئيسية والتفويض، استخدم مدة إطار الصور لخمول شاشة التوقف في أندرويد. عطّل مهل النوم القياسية المنفصلة في أندرويد. يبقى التشغيل والبث محميين. إيقاف هذا الخيار يعيد الإعدادات المحفوظة؛ ومؤقتات الشركات المصنّعة لا تتغير.</string>
+    <string name="unified_idle_pending" formatted="false">بانتظار الاستيلاء / الأذونات</string>
+</resources>
