@@ -11,7 +11,7 @@ android {
         minSdk = 28
         targetSdk = 31
         versionCode = 49
-        versionName = "2.0.30"
+        versionName = "2.1.0"
     }
 
     // standard declares itself a home screen. guard does not: TCL's package verifier refuses any
