@@ -80,10 +80,10 @@ class WifiIcon(
         }
         if (secured) {
             // Padlock badge (user-supplied SVG Repo outline padlock, per-icon licence not verified, 24 unit box, stroke 2), bottom-end corner, clear of the arcs.
-            val u = h * 0.40f / 20f
+            val u = h * 0.36f / 20f
             val gw = 18f * u
-            val bottom = cy + 2.3f * sw
-            val gx = if (rtl) cx - 3.1f * sw - gw else cx + 3.1f * sw
+            val bottom = cy + 1.9f * sw
+            val gx = if (rtl) cx - 2.2f * sw - gw else cx + 2.2f * sw
             val gy = bottom - 20f * u
             val m = android.graphics.Matrix().apply { postScale(u, u); postTranslate(gx - 3f * u, gy - 2f * u) }
             val lp = Path(LOCK_PATH); lp.transform(m)
