@@ -182,14 +182,14 @@ class OnScreenKeyboard(context: Context) : View(context) {
                 c.drawOval(RectF(cx - rad * 0.45f, cy - rad, cx + rad * 0.45f, cy + rad), line)
             }
             "eye" -> {
-                val p = Path().apply {
-                    moveTo(cx - 10 * s, cy)
-                    quadTo(cx, cy - 10 * s, cx + 10 * s, cy)
-                    quadTo(cx, cy + 10 * s, cx - 10 * s, cy)
+                // User-supplied SVG Repo vectors bundled as drawables; tinted to the key colour.
+                val d = androidx.core.content.ContextCompat.getDrawable(context, if (showPassword) R.drawable.ic_kb_eye else R.drawable.ic_kb_eye_off)?.mutate()
+                if (d != null) {
+                    val h = (13 * s).toInt()
+                    d.setTint(col)
+                    d.setBounds((cx - h).toInt(), (cy - h).toInt(), (cx + h).toInt(), (cy + h).toInt())
+                    d.draw(c)
                 }
-                c.drawPath(p, line)
-                c.drawCircle(cx, cy, 3f * s, line)
-                if (!showPassword) c.drawLine(cx - 8 * s, cy + 8 * s, cx + 8 * s, cy - 8 * s, line)
             }
             else -> {
                 val fnText = k.id != null

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="optional_apps_subtitle">ثبّت ما تختاره فقط. تطبيقاتك وشريطك.</string>
-    <string name="optional_category_home">الشاشة الرئيسية · Tigris</string>
+    <string name="optional_category_home">الشاشة الرئيسية · SalOS</string>
     <string name="optional_category_cast">بث الشاشة · اختياري</string>
     <string name="optional_category_drama">دراما قصيرة · اختياري</string>
     <string name="optional_status_not_installed">غير مثبّت · احصل عليه وقت ما تريد</string>

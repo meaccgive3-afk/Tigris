@@ -6,7 +6,7 @@
     <string name="update_section_optional">可选应用</string>
     <string name="update_version_status">%1$s · %2$s</string>
     <string name="update_working">正在处理…</string>
-    <string name="update_app_version">Tigris %1$s</string>
+    <string name="update_app_version">SalOS %1$s</string>
     <string name="update_available_version">可更新至 %1$s</string>
     <string name="update_whats_new">更新内容</string>
 </resources>

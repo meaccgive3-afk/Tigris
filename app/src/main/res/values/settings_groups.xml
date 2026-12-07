@@ -17,7 +17,7 @@
     <string name="settings_apps_desc">App order, the App Switcher, hidden and deleted apps.</string>
     <string name="settings_power_desc">Memory cleanup, apps kept running and the power key.</string>
     <string name="settings_system_title">Home Guard &amp; System</string>
-    <string name="settings_system_desc">Local debugging, keeping Tigris as the home screen, and the TV\'s own settings.</string>
+    <string name="settings_system_desc">Local debugging, keeping SalOS as the home screen, and the TV\'s own settings.</string>
     <string name="settings_home_guard_section">Home screen &amp; debugging</string>
     <string name="settings_tv_section">TV</string>
     <string name="saver_content_clock">Clock</string>

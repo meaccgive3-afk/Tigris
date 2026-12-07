@@ -17,7 +17,7 @@
     <string name="settings_apps_desc">应用排序、应用切换器、隐藏和已删除的应用。</string>
     <string name="settings_power_desc">内存清理、保持运行的应用和电源键。</string>
     <string name="settings_system_title">桌面守护与系统</string>
-    <string name="settings_system_desc">本机调试、让 Tigris 保持为主屏幕，以及电视自带的设置。</string>
+    <string name="settings_system_desc">本机调试、让 SalOS 保持为主屏幕，以及电视自带的设置。</string>
     <string name="settings_home_guard_section">主屏幕与调试</string>
     <string name="settings_tv_section">电视</string>
     <string name="saver_content_clock">时钟</string>

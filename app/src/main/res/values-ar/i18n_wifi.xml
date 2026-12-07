@@ -17,14 +17,14 @@
     <string name="wifi_secured">محمية</string>
     <string name="wifi_open">مفتوحة</string>
     <string name="wifi_connected_short">متصل</string>
-    <string name="wifi_added_short">أضافها Tigris</string>
+    <string name="wifi_added_short">أضافها SalOS</string>
     <string name="wifi_password_title">كلمة مرور %1$s</string>
     <string name="wifi_password_hint">كلمة مرور الواي فاي</string>
     <string name="wifi_connect">اتصال</string>
     <string name="wifi_connecting">أُرسلت إلى أندرويد. وافق على الاتصال إن طُلب منك، مرة واحدة.</string>
     <string name="wifi_connect_failed">تعذّر إرسال الشبكة إلى أندرويد. استخدم إعدادات Wi-Fi في النظام أدناه.</string>
     <string name="wifi_forget">نسيان</string>
-    <string name="wifi_forget_help">يزيل شبكة أضافها Tigris. الشبكات المحفوظة في النظام لا تُزال إلا من إعدادات Wi-Fi في أندرويد.</string>
+    <string name="wifi_forget_help">يزيل شبكة أضافها SalOS. الشبكات المحفوظة في النظام لا تُزال إلا من إعدادات Wi-Fi في أندرويد.</string>
     <string name="wifi_system">فتح إعدادات Wi-Fi في أندرويد</string>
     <string name="wifi_system_help">لمفتاح التشغيل والشبكات المحفوظة وما لا يسمح أندرويد للتطبيقات بفعله.</string>
     <string name="wifi_mode">وضع الاتصال</string>

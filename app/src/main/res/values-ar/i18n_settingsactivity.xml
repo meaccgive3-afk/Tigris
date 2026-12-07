@@ -5,7 +5,7 @@
     <string name="i18n_settingsactivity_003" formatted="false">إعدادات الشاشة الرئيسية</string>
     <string name="i18n_settingsactivity_004" formatted="false">البرنامج</string>
     <string name="i18n_settingsactivity_005" formatted="false">التطبيقات والبث والتحديثات</string>
-    <string name="i18n_settingsactivity_006" formatted="false">حدّث Tigris، أو ثبّت بث MiracastReceiver ودراما HGTV القصيرة عند الطلب. لا توجد حزم APK مضمّنة.</string>
+    <string name="i18n_settingsactivity_006" formatted="false">حدّث SalOS، أو ثبّت بث MiracastReceiver ودراما HGTV القصيرة عند الطلب. لا توجد حزم APK مضمّنة.</string>
     <string name="i18n_settingsactivity_007" formatted="false">فتح</string>
     <string name="i18n_settingsactivity_008" formatted="false">المظهر</string>
     <string name="i18n_settingsactivity_009" formatted="false">تنسيق الوقت</string>
@@ -42,16 +42,16 @@
     <string name="i18n_settingsactivity_040" formatted="false">حركة التشغيل</string>
     <string name="i18n_settingsactivity_041" formatted="false">حركة التشغيل</string>
     <string name="i18n_settingsactivity_042" formatted="false">تُعرض عند أول ظهور للشاشة الرئيسية بعد التشغيل؛ ويقترب الشعار من سطح المكتب في النهاية. اضغط أي زر للتخطي.</string>
-    <string name="i18n_settingsactivity_043" formatted="false">\nنزّل الفيديو الافتراضي أو ارفع فيديو خاصًا بك؛ وإلا فيُعرض شعار Tigris النصي.</string>
+    <string name="i18n_settingsactivity_043" formatted="false">\nنزّل الفيديو الافتراضي أو ارفع فيديو خاصًا بك؛ وإلا فيُعرض شعار SalOS النصي.</string>
     <string name="i18n_settingsactivity_044" formatted="false">عند التشغيل</string>
     <string name="i18n_settingsactivity_045" formatted="false">عند التشغيل والاستيقاظ</string>
     <string name="i18n_settingsactivity_046" formatted="false">متوقف</string>
     <string name="i18n_settingsactivity_047" formatted="false">محتوى الحركة</string>
-    <string name="i18n_settingsactivity_048" formatted="false">فيديو مرفوع: مثل حركة تشغيل Apple TV، مع اقتراب الشعار في النهاية. شعار Tigris النصي: يظهر الشعار تدريجيًا ثم يقترب.</string>
-    <string name="i18n_settingsactivity_049" formatted="false">\nبدون فيديو منزّل أو مرفوع، استخدم شعار Tigris النصي.</string>
-    <string name="i18n_settingsactivity_050" formatted="false">شعار Tigris النصي</string>
+    <string name="i18n_settingsactivity_048" formatted="false">فيديو مرفوع: مثل حركة تشغيل Apple TV، مع اقتراب الشعار في النهاية. شعار SalOS النصي: يظهر الشعار تدريجيًا ثم يقترب.</string>
+    <string name="i18n_settingsactivity_049" formatted="false">\nبدون فيديو منزّل أو مرفوع، استخدم شعار SalOS النصي.</string>
+    <string name="i18n_settingsactivity_050" formatted="false">شعار SalOS النصي</string>
     <string name="i18n_settingsactivity_051" formatted="false">فيديو منزّل / مرفوع</string>
-    <string name="i18n_settingsactivity_052" formatted="false">بدون فيديو · شعار Tigris النصي</string>
+    <string name="i18n_settingsactivity_052" formatted="false">بدون فيديو · شعار SalOS النصي</string>
     <string name="i18n_settingsactivity_053" formatted="false">الانتظار بعد الاستيقاظ</string>
     <string name="i18n_settingsactivity_054" formatted="false">عند الاستيقاظ من الاستعداد، تبقى الشاشة سوداء هذه المدة قبل تشغيل الحركة. تحتاج كثير من التلفازات (خاصة OLED) إلى ثوانٍ لتضيء فعليًا؛ زد المدة إن فاتك بدء الحركة، وقلّلها إن طال السواد.</string>
     <string name="i18n_settingsactivity_055" formatted="false">بدون انتظار</string>
@@ -72,7 +72,7 @@
     <string name="i18n_settingsactivity_070" formatted="false">جارٍ التنزيل…</string>
     <string name="i18n_settingsactivity_071">%1$s صور</string>
     <string name="i18n_settingsactivity_072" formatted="false">تشغيل شاشة التوقف عند الخمول</string>
-    <string name="i18n_settingsactivity_073" formatted="false">اعرض الصور أو المناظر الجوية عندما تكون الرئيسية خاملة. تستخدم صفحات إعدادات Tigris والتحديث أيضًا مهلة شاشة التوقف في النظام. التطبيقات الأخرى في المقدمة والتشغيل النشط غير مشمولة.</string>
+    <string name="i18n_settingsactivity_073" formatted="false">اعرض الصور أو المناظر الجوية عندما تكون الرئيسية خاملة. تستخدم صفحات إعدادات SalOS والتحديث أيضًا مهلة شاشة التوقف في النظام. التطبيقات الأخرى في المقدمة والتشغيل النشط غير مشمولة.</string>
     <string name="i18n_settingsactivity_074" formatted="false">جارٍ الإعداد…</string>
     <string name="i18n_settingsactivity_075" formatted="false">يجب أولًا السماح بالتصحيح المحلي</string>
     <string name="i18n_settingsactivity_076" formatted="false">محتوى شاشة التوقف</string>
@@ -80,7 +80,7 @@
     <string name="i18n_settingsactivity_078" formatted="false">مناظر جوية</string>
     <string name="i18n_settingsactivity_079" formatted="false">صور</string>
     <string name="i18n_settingsactivity_080" formatted="false">البدء بعد</string>
-    <string name="i18n_settingsactivity_081" formatted="false">المدة التي تُنتظر قبل عرض الإطار. يطبّق الوضع الموحد هذه المدة أيضًا على شاشة توقف النظام بعد الاستيلاء الموثّق. قد يدخل الفيديو الموقوف المؤكد في الإطار؛ ويُستثنى التشغيل النشط والبث. بدون الاستيلاء تتحكم هذه المدة في رئيسية Tigris فقط.</string>
+    <string name="i18n_settingsactivity_081" formatted="false">المدة التي تُنتظر قبل عرض الإطار. يطبّق الوضع الموحد هذه المدة أيضًا على شاشة توقف النظام بعد الاستيلاء الموثّق. قد يدخل الفيديو الموقوف المؤكد في الإطار؛ ويُستثنى التشغيل النشط والبث. بدون الاستيلاء تتحكم هذه المدة في رئيسية SalOS فقط.</string>
     <string name="i18n_settingsactivity_084" formatted="false">مدة كل صورة</string>
     <string name="i18n_settingsactivity_085" formatted="false">المدة التي تُعرض فيها كل صورة في الإطار.</string>
     <string name="i18n_settingsactivity_086">%1$s ث</string>

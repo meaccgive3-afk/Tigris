@@ -16,7 +16,7 @@
     <string name="settings_apps_desc">ترتيب التطبيقات، مبدّل التطبيقات، والتطبيقات المخفية والمحذوفة.</string>
     <string name="settings_power_desc">تنظيف الذاكرة والتطبيقات المُبقاة قيد التشغيل وزر الطاقة.</string>
     <string name="settings_system_title">حارس الرئيسية والنظام</string>
-    <string name="settings_system_desc">التصحيح المحلي، وإبقاء Tigris شاشة رئيسية، وإعدادات التلفاز نفسه.</string>
+    <string name="settings_system_desc">التصحيح المحلي، وإبقاء SalOS شاشة رئيسية، وإعدادات التلفاز نفسه.</string>
     <string name="settings_home_guard_section">الشاشة الرئيسية والتصحيح</string>
     <string name="settings_tv_section">التلفاز</string>
     <string name="saver_content_clock">الساعة</string>

@@ -4,13 +4,13 @@
     <string name="i18n_updateactivity_002" formatted="false">غير مثبّت</string>
     <string name="i18n_updateactivity_003" formatted="false">التطبيقات والتحديثات</string>
     <string name="i18n_updateactivity_004" formatted="false">التطبيقات عندما تريدها</string>
-    <string name="i18n_updateactivity_005" formatted="false">تحديثات Tigris، مع تطبيقي البث ودراما HGTV القصيرة الاختياريين.</string>
+    <string name="i18n_updateactivity_005" formatted="false">تحديثات SalOS، مع تطبيقي البث ودراما HGTV القصيرة الاختياريين.</string>
     <string name="i18n_updateactivity_006" formatted="false">يفحص التحديثات تلقائيًا. التطبيقات الموجودة فقط تُحدَّث تلقائيًا. التطبيقات الاختيارية الجديدة تتطلب إجراءً منك.</string>
     <string name="i18n_updateactivity_007" formatted="false">فحص التحديثات</string>
     <string name="i18n_updateactivity_008" formatted="false">التحديث التلقائي</string>
     <string name="i18n_updateactivity_009" formatted="false">مفعّل</string>
     <string name="i18n_updateactivity_010" formatted="false">متوقف</string>
-    <string name="i18n_updateactivity_011" formatted="false">السماح لـ Tigris بتثبيت التحديثات</string>
+    <string name="i18n_updateactivity_011" formatted="false">السماح لـ SalOS بتثبيت التحديثات</string>
     <string name="i18n_updateactivity_012" formatted="false">لا يوفر هذا التلفاز صفحة تفويض التثبيت</string>
     <string name="i18n_updateactivity_013">تثبيت / تحديث %1$s</string>
     <string name="i18n_updateactivity_014" formatted="false">فتح بث MiracastReceiver</string>

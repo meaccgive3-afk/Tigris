@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="i18n_updates_001" formatted="false">الشاشة الرئيسية Tigris</string>
+    <string name="i18n_updates_001" formatted="false">الشاشة الرئيسية SalOS</string>
     <string name="i18n_updates_002" formatted="false">بث MiracastReceiver</string>
     <string name="i18n_updates_003" formatted="false">لا توجد حزمة متوافقة في هذا الإصدار</string>
     <string name="i18n_updates_004">غير مثبّت · متاح %1$s</string>
     <string name="i18n_updates_005">%1$s · محدّث (المستقر %2$s)</string>
     <string name="i18n_updates_006">يتوفر إصدار جديد %1$s — افتح مركز التحديث</string>
     <string name="i18n_updates_007">فشل الفحص: %1$s، حاول لاحقًا</string>
-    <string name="i18n_updates_008" formatted="false">اسمح أولًا لـ Tigris بتثبيت التطبيقات غير المعروفة</string>
+    <string name="i18n_updates_008" formatted="false">اسمح أولًا لـ SalOS بتثبيت التطبيقات غير المعروفة</string>
     <string name="i18n_updates_009" formatted="false">هناك تثبيت معلّق بالفعل؛ تحقق من إشعار تحديث البرنامج وأكّده</string>
     <string name="i18n_updates_010" formatted="false">افحص التحديثات أولًا</string>
     <string name="i18n_updates_011" formatted="false">حجم الحزمة غير متوقع</string>

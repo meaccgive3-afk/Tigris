@@ -6,5 +6,5 @@
     <string name="settings_search">搜索</string>
     <string name="settings_city_short">输入城市名称</string>
     <string name="settings_city_minimum">请至少输入两个字符。</string>
-    <string name="settings_about">Tigris %1$s\n\n你的电视主屏幕。应用、壁纸和控制，以液态玻璃呈现。</string>
+    <string name="settings_about">SalOS %1$s\n\n你的电视主屏幕。应用、壁纸和控制，以液态玻璃呈现。</string>
 </resources>

@@ -14,14 +14,14 @@
     <string name="wifi_secured">Secured</string>
     <string name="wifi_open">Open</string>
     <string name="wifi_connected_short">Connected</string>
-    <string name="wifi_added_short">Added by Tigris</string>
+    <string name="wifi_added_short">Added by SalOS</string>
     <string name="wifi_password_title">Password for %1$s</string>
     <string name="wifi_password_hint">Wi-Fi password</string>
     <string name="wifi_connect">Connect</string>
     <string name="wifi_connecting">Sent to Android. Approve the connection if asked, once.</string>
     <string name="wifi_connect_failed">Could not send the network to Android. Use the system Wi-Fi settings below.</string>
     <string name="wifi_forget">Forget</string>
-    <string name="wifi_forget_help">Removes a network added by Tigris. Networks saved by the system can only be removed in Android\'s Wi-Fi settings.</string>
+    <string name="wifi_forget_help">Removes a network added by SalOS. Networks saved by the system can only be removed in Android\'s Wi-Fi settings.</string>
     <string name="wifi_system">Open Android Wi-Fi settings</string>
     <string name="wifi_system_help">For the Wi-Fi switch, saved networks and anything Android does not allow apps to do.</string>
     <string name="wifi_mode">Connection mode</string>

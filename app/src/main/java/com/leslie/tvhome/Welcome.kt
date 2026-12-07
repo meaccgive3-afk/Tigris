@@ -28,13 +28,13 @@ internal class Welcome(
     private val next = context.text(17f, weight = 500).apply {
         text = I18n.text(R.string.welcome_continue)
         gravity = Gravity.CENTER
-        setTextColor(0xff315576.toInt())
+        setTextColor(0xffB8BCC4.toInt())
         setPadding(context.dp(24), context.dp(12), context.dp(24), context.dp(12))
         visibility = View.INVISIBLE
         isFocusable = true; isClickable = true
         setOnClickListener { complete() }
         setOnFocusChangeListener { _, focused ->
-            setTextColor(if (focused) 0xff254563.toInt() else 0xff315576.toInt())
+            setTextColor(if (focused) Color.WHITE else 0xffB8BCC4.toInt())
             tweenScale(if (focused) 1.035f else 1f, 220)
         }
         accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
@@ -47,7 +47,7 @@ internal class Welcome(
     private var startTime = 0L
 
     init {
-        setBackgroundColor(0xff3687ce.toInt())
+        setBackgroundColor(Color.BLACK)
         translationZ = context.dp(402).toFloat()
         isFocusable = true
         // While writing, one confirmation finishes the ink; another confirmation continues.
@@ -153,7 +153,7 @@ internal class Welcome(
             val length = measure.length
         }
         data class Letter(val x: Float, val outline: Path, val strokes: List<Stroke>)
-        data class Assets(val sky: Bitmap, val letters: List<Letter>, val length: Float)
+        data class Assets(val sky: Bitmap, val letters: List<Letter>, val length: Float, val logo: Bitmap? = null)
         var assets: Assets? = null
             set(value) { field = value; invalidate() }
         var progress = 0f
@@ -185,6 +185,18 @@ internal class Welcome(
             val unit = sceneScale * .3f
             val left = width * .5f - width * .43f / 2 + (1024 - 2550 * .3f) / 2 * sceneScale
             val baseline = height * .5f + (315 - 256) * sceneScale
+            val logo = data.logo
+            if (logo != null) {
+                // SalOS wordmark (user-supplied): fades in and settles with a slight scale.
+                val e = (progress * 1.6f).coerceIn(0f, 1f)
+                val w = width * .42f * (0.94f + 0.06f * e)
+                val h = w * logo.height / logo.width
+                paint.style = Paint.Style.FILL; paint.alpha = (255 * e).toInt()
+                bounds.set(width * .5f - w / 2, height * .5f - h / 2, width * .5f + w / 2, height * .5f + h / 2)
+                canvas.drawBitmap(logo, null, bounds, paint)
+                paint.alpha = 255
+                return
+            }
             val distance = progress * data.length
             for (letter in data.letters) {
                 val saved = canvas.save()
@@ -228,7 +240,9 @@ internal class Welcome(
                     }
                     Letter(item.getDouble("x").toFloat(), path(item.getString("path")), strokes)
                 }
-                return Assets(sky(), result, distance)
+                val black = Bitmap.createBitmap(2, 2, Bitmap.Config.ARGB_8888).also { it.eraseColor(Color.BLACK) }
+                val logo = runCatching { context.assets.open("brand/salos_wordmark.png").use { android.graphics.BitmapFactory.decodeStream(it) } }.getOrNull()
+                return Assets(black, result, distance, logo)
             }
 
             /** This small asset uses only absolute M/L/Q/C/Z commands and implicit line segments. */

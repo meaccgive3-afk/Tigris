@@ -5,7 +5,7 @@
     <string name="i18n_settingsactivity_003" formatted="false">Home Screen Settings</string>
     <string name="i18n_settingsactivity_004" formatted="false">Software</string>
     <string name="i18n_settingsactivity_005" formatted="false">Apps, casting &amp; updates</string>
-    <string name="i18n_settingsactivity_006" formatted="false">Update Tigris, or install MiracastReceiver casting and HGTV short dramas on demand. No bundled APKs.</string>
+    <string name="i18n_settingsactivity_006" formatted="false">Update SalOS, or install MiracastReceiver casting and HGTV short dramas on demand. No bundled APKs.</string>
     <string name="i18n_settingsactivity_007" formatted="false">Open</string>
     <string name="i18n_settingsactivity_008" formatted="false">Appearance</string>
     <string name="i18n_settingsactivity_009" formatted="false">Time format</string>
@@ -42,16 +42,16 @@
     <string name="i18n_settingsactivity_040" formatted="false">Boot animation</string>
     <string name="i18n_settingsactivity_041" formatted="false">Boot animation</string>
     <string name="i18n_settingsactivity_042" formatted="false">Plays the first time the home screen appears after boot; the logo zooms into the desktop at the end. Press any key to skip.</string>
-    <string name="i18n_settingsactivity_043" formatted="false">\nDownload the default video or upload your own; otherwise the Tigris wordmark plays.</string>
+    <string name="i18n_settingsactivity_043" formatted="false">\nDownload the default video or upload your own; otherwise the SalOS wordmark plays.</string>
     <string name="i18n_settingsactivity_044" formatted="false">On boot</string>
     <string name="i18n_settingsactivity_045" formatted="false">On boot and wake</string>
     <string name="i18n_settingsactivity_046" formatted="false">Off</string>
     <string name="i18n_settingsactivity_047" formatted="false">Animation content</string>
-    <string name="i18n_settingsactivity_048" formatted="false">Uploaded video: for example Apple TV\'s boot animation, with the logo zooming in at the end. Tigris wordmark: the wordmark fades in and then zooms.</string>
-    <string name="i18n_settingsactivity_049" formatted="false">\nWithout a downloaded or uploaded video, use the Tigris wordmark.</string>
-    <string name="i18n_settingsactivity_050" formatted="false">Tigris wordmark</string>
+    <string name="i18n_settingsactivity_048" formatted="false">Uploaded video: for example Apple TV\'s boot animation, with the logo zooming in at the end. SalOS wordmark: the wordmark fades in and then zooms.</string>
+    <string name="i18n_settingsactivity_049" formatted="false">\nWithout a downloaded or uploaded video, use the SalOS wordmark.</string>
+    <string name="i18n_settingsactivity_050" formatted="false">SalOS wordmark</string>
     <string name="i18n_settingsactivity_051" formatted="false">Downloaded / uploaded video</string>
-    <string name="i18n_settingsactivity_052" formatted="false">No video · Tigris wordmark</string>
+    <string name="i18n_settingsactivity_052" formatted="false">No video · SalOS wordmark</string>
     <string name="i18n_settingsactivity_053" formatted="false">Wait after wake</string>
     <string name="i18n_settingsactivity_054" formatted="false">When waking from standby, stay black for this long before playing the animation. Many TVs (especially OLED) take a few seconds to actually light up; increase it if you miss the start of the animation, decrease it if the black screen lasts too long.</string>
     <string name="i18n_settingsactivity_055" formatted="false">No wait</string>
@@ -72,7 +72,7 @@
     <string name="i18n_settingsactivity_070" formatted="false">Downloading…</string>
     <string name="i18n_settingsactivity_071">%1$s photos</string>
     <string name="i18n_settingsactivity_072" formatted="false">Start Screen Saver When Idle</string>
-    <string name="i18n_settingsactivity_073" formatted="false">Show photos or Aerials when Home is idle. Tigris settings and update pages also use the TV system screensaver timeout. Other foreground apps and active playback are not covered.</string>
+    <string name="i18n_settingsactivity_073" formatted="false">Show photos or Aerials when Home is idle. SalOS settings and update pages also use the TV system screensaver timeout. Other foreground apps and active playback are not covered.</string>
     <string name="i18n_settingsactivity_074" formatted="false">Setting up…</string>
     <string name="i18n_settingsactivity_075" formatted="false">Local debugging must be authorized first</string>
     <string name="i18n_settingsactivity_076" formatted="false">Screen Saver Content</string>
@@ -80,7 +80,7 @@
     <string name="i18n_settingsactivity_078" formatted="false">Aerials</string>
     <string name="i18n_settingsactivity_079" formatted="false">Photos</string>
     <string name="i18n_settingsactivity_080" formatted="false">Start After</string>
-    <string name="i18n_settingsactivity_081" formatted="false">How long to wait before showing the frame. Unified mode also applies this time to the system screensaver after verified takeover. Confirmed paused video may enter the frame; active playback and casting are excluded. Without takeover this only controls Tigris Home.</string>
+    <string name="i18n_settingsactivity_081" formatted="false">How long to wait before showing the frame. Unified mode also applies this time to the system screensaver after verified takeover. Confirmed paused video may enter the frame; active playback and casting are excluded. Without takeover this only controls SalOS Home.</string>
     <string name="i18n_settingsactivity_084" formatted="false">Time per Photo</string>
     <string name="i18n_settingsactivity_085" formatted="false">How long each photo is shown in the frame.</string>
     <string name="i18n_settingsactivity_086">%1$s s</string>

@@ -1379,9 +1379,17 @@ class SettingsActivity : Activity() {
             setSelection(text.length)
             setPadding(dp(16), dp(12), dp(16), dp(12))
             minHeight = dp(48)
+            showSoftInputOnFocus = false
+        }
+        val urlKb = OnScreenKeyboard(this).apply { target = input; syncShow(true) }
+        input.setOnKeyListener { _, code, ev -> if (code == KeyEvent.KEYCODE_DPAD_DOWN && ev.action == KeyEvent.ACTION_DOWN) { urlKb.requestFocus(); true } else false }
+        val urlBody = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            addView(input, android.widget.LinearLayout.LayoutParams(-1, -2))
+            addView(urlKb, android.widget.LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
         }
         dialog(I18n.text(R.string.shelf_custom_url), I18n.text(R.string.shelf_custom_url_dialog),
-            body = input, primary = I18n.text(R.string.shelf_custom_save), confirm = {
+            tall = true, body = urlBody, primary = I18n.text(R.string.shelf_custom_save), confirm = {
                 val raw = input.text.toString().trim()
                 if (!ShelfLimits.isHttpUrl(raw)) {
                     input.error = I18n.text(R.string.shelf_custom_url_invalid)
@@ -1462,8 +1470,16 @@ class SettingsActivity : Activity() {
             setText(prefs.weatherCity)
             setSelection(text.length)
             setPadding(dp(16), dp(12), dp(16), dp(12))
+            showSoftInputOnFocus = false
         }
-        dialog(I18n.text(R.string.weather_choose_city), body = input, compact = true,
+        val cityKb = OnScreenKeyboard(this).apply { target = input; syncShow(true) }
+        input.setOnKeyListener { _, code, ev -> if (code == KeyEvent.KEYCODE_DPAD_DOWN && ev.action == KeyEvent.ACTION_DOWN) { cityKb.requestFocus(); true } else false }
+        val cityBody = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            addView(input, android.widget.LinearLayout.LayoutParams(-1, -2))
+            addView(cityKb, android.widget.LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+        }
+        dialog(I18n.text(R.string.weather_choose_city), body = cityBody, tall = true,
             primary = I18n.text(R.string.settings_search), confirm = {
                 val query = input.text.toString().trim()
                 if (query.length < 2) {

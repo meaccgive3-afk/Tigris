@@ -10,12 +10,12 @@
     <string name="home_filter_warning">أندرويد 12 وما بعده، متوقف افتراضيًا، ويحتاج إلى حارس الشاشة الرئيسية. تمر كل الأزرار عندها عبر الحارس، فقد تنتقل بعض التطبيقات مرتين لضغطة واحدة. لا يعمل مع شاومي. أوقفه للعودة إلى التصفية المعتادة.</string>
     <string name="dock_columns_title">عدد أيقونات الشريط في الصف</string>
     <string name="dock_columns_description">اختر 5 أو 6 أيقونات في الشريط. تستخدم شبكة التطبيقات نفس عدد الأعمدة. يُطبَّق عند العودة إلى الرئيسية.</string>
-    <string name="install_home_next_native">يبلّغ أندرويد أن Tigris هو الشاشة الرئيسية. افتح تطبيقًا آخر ثم اضغط زر الرئيسية الفعلي، ثم جرّب إعادة التشغيل والاستعداد. لا يتم التحقق من هذه الفحوص تلقائيًا.</string>
+    <string name="install_home_next_native">يبلّغ أندرويد أن SalOS هو الشاشة الرئيسية. افتح تطبيقًا آخر ثم اضغط زر الرئيسية الفعلي، ثم جرّب إعادة التشغيل والاستعداد. لا يتم التحقق من هذه الفحوص تلقائيًا.</string>
     <string name="install_home_next_guard">يبدو أن حارس الشاشة الرئيسية متصل، لكنه ليس HOME الأصلي. جرّب زر الرئيسية الفعلي وإعادة التشغيل والاستيقاظ وتنظيف الذاكرة. إذا فشل ذلك، استخدم الدليل الخاص بالطراز.</string>
-    <string name="install_home_next_xiaomi">Xiaomi / Redmi: قد يفرض MIUI أو HyperOS تشغيل PatchWall ويوقف Tigris عند الاستعداد. لا تعطّل PatchWall أو الإعدادات. اتبع تشخيص HOME الخاص بالبرنامج الثابت وإعداد الحارس المفوَّض.</string>
+    <string name="install_home_next_xiaomi">Xiaomi / Redmi: قد يفرض MIUI أو HyperOS تشغيل PatchWall ويوقف SalOS عند الاستعداد. لا تعطّل PatchWall أو الإعدادات. اتبع تشخيص HOME الخاص بالبرنامج الثابت وإعداد الحارس المفوَّض.</string>
     <string name="install_home_next_tcl">TCL / FFalcon: بعض البرامج الثابتة ترفض APK القياسي أو تمنع التشغيل التلقائي للحارس. تحقق من نتيجة المدقق وتفويض ADB. قد يتطلب تثبيت الحارس عبر T-Cast تأكيدًا على التلفاز.</string>
-    <string name="install_home_next_permission">Tigris ليس HOME المكتشف وإذن الحارس المطلوب مفقود. اتبع تعليمات ADB المفوَّض أو الإعداد اليدوي لطراز تلفازك.</string>
-    <string name="install_home_next_generic">لا يبلّغ هذا البرنامج الثابت حاليًا عن Tigris كـ HOME أصلي أو حارس متصل. استخدم دليل التثبيت الرسمي وتشخيص الجهاز للقراءة فقط أولًا.</string>
+    <string name="install_home_next_permission">SalOS ليس HOME المكتشف وإذن الحارس المطلوب مفقود. اتبع تعليمات ADB المفوَّض أو الإعداد اليدوي لطراز تلفازك.</string>
+    <string name="install_home_next_generic">لا يبلّغ هذا البرنامج الثابت حاليًا عن SalOS كـ HOME أصلي أو حارس متصل. استخدم دليل التثبيت الرسمي وتشخيص الجهاز للقراءة فقط أولًا.</string>
     <string name="install_home_guide_open">دليل التثبيت</string>
     <string name="tile_style_title">مظهر بطاقات التطبيقات</string>
     <string name="tile_style_detail">أيقونات العلامات التجارية كما هي، والتطبيقات التي لا أيقونة لها تحصل على بطاقة بيضاء موحدة. يُطبَّق عند العودة إلى الرئيسية</string>
@@ -33,7 +33,7 @@
     <string name="tvos_device_settings_unavailable">غير متاح على هذا التلفاز</string>
     <string name="tvos_controls">عناصر التحكم</string>
     <string name="tvos_dynamic_text_title">نص أكبر</string>
-    <string name="tvos_dynamic_text_help">غيّر حجم نص واجهة Tigris. لا يؤثر على تطبيقات التلفاز الأخرى.</string>
+    <string name="tvos_dynamic_text_help">غيّر حجم نص واجهة SalOS. لا يؤثر على تطبيقات التلفاز الأخرى.</string>
     <string name="tvos_media_previous">السابق</string>
     <string name="tvos_media_play_pause">تشغيل أو إيقاف مؤقت</string>
     <string name="tvos_media_next">التالي</string>

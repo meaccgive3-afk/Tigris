@@ -160,6 +160,22 @@ class RenderHomeTest {
     }
     @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi") fun renderIconsAr() = renderIcons()
 
+    @Test fun renderSplash() {
+        val out = File(System.getProperty("render.out") ?: "/tmp/render").also { it.mkdirs() }
+        val act = Robolectric.buildActivity(Activity::class.java).create().start().resume().visible().get()
+        val w = Welcome(act, {}, {})
+        act.setContentView(w)
+        w.resume()
+        Thread.sleep(1500)
+        org.robolectric.shadows.ShadowLooper.idleMainLooper(1, java.util.concurrent.TimeUnit.SECONDS)
+        w.key(android.view.KeyEvent(android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.KEYCODE_DPAD_CENTER))
+        org.robolectric.shadows.ShadowLooper.idleMainLooper(1, java.util.concurrent.TimeUnit.SECONDS)
+        val bmp = Bitmap.createBitmap(1920, 1080, Bitmap.Config.ARGB_8888)
+        w.measure(View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY))
+        w.layout(0, 0, 1920, 1080); w.draw(Canvas(bmp))
+        FileOutputStream(File(out, "splash.png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
     @Test fun renderWifiList() = render("wifi_list")
     @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi") fun renderWifiListAr() = render("wifi_list")
     @Test fun renderWifiPassword() = render("wifi_password")

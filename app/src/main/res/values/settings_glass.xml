@@ -6,5 +6,5 @@
     <string name="settings_search">Search</string>
     <string name="settings_city_short">Enter a city name</string>
     <string name="settings_city_minimum">Enter at least two characters.</string>
-    <string name="settings_about">Tigris %1$s\n\nA home for your TV. Apps, wallpapers and controls with Liquid Glass.</string>
+    <string name="settings_about">SalOS %1$s\n\nA home for your TV. Apps, wallpapers and controls with Liquid Glass.</string>
 </resources>

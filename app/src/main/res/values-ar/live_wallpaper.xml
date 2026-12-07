@@ -7,7 +7,7 @@
     <string name="live_wallpaper_failed">الفيديو غير متاح. تُعرض خلفية ثابتة؛ تحقق من الصيغة أو الشبكة.</string>
     <string name="download_default_backdrop">خلفية الإعدادات الافتراضية</string>
     <string name="download_default_intro">فيديو الترحيب الافتراضي</string>
-    <string name="optional_asset_help">تنزيل اختياري. للملفات المرفوعة الأولوية. احذفه لتوفير المساحة؛ وبدون وسائط تُستخدم الخلفية العادية أو شعار Tigris.</string>
+    <string name="optional_asset_help">تنزيل اختياري. للملفات المرفوعة الأولوية. احذفه لتوفير المساحة؛ وبدون وسائط تُستخدم الخلفية العادية أو شعار SalOS.</string>
     <string name="asset_downloading">جارٍ العمل…</string>
     <string name="asset_download">تنزيل</string>
     <string name="asset_remove">تم التنزيل · إزالة</string>

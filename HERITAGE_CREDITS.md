@@ -18,3 +18,6 @@ All photos are from Wikimedia Commons, resized to 1920 px wide and recompressed.
 - `art2.jpg`: Arabic prayer - Thuluth script.jpg | Sultan Mahmud II (Google Art Project) | Public domain | https://commons.wikimedia.org/wiki/File:Arabic_prayer_-_Thuluth_script.jpg | Used as is (Quran 11:88).
 - `art1.jpg`: Mashallah Masjid an-Nabawi Calligraphy.png | OatCookies | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mashallah_Masjid_an-Nabawi_Calligraphy.png | Cropped to the circle and placed on a green background (derivative; CC BY-SA 4.0).
 - `art0.jpg`: Allah Kufic Calligraphy.png | Mariam Abu Talib, Hala Al-Hiyari (College of Islamic Arts and Architecture) | CC0 | https://commons.wikimedia.org/wiki/File:Allah_Kufic_Calligraphy.png | Placed on a cream background.
+
+## Keyboard icons
+- `ic_kb_eye.xml` and `ic_kb_eye_off.xml`: show/hide password eye icons, supplied by the user from SVG Repo (www.svgrepo.com), 24x24. The per-icon licence is NOT verified. Fills are tinted at runtime.

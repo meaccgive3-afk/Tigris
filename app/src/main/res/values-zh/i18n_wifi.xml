@@ -17,14 +17,14 @@
     <string name="wifi_secured">加密</string>
     <string name="wifi_open">开放</string>
     <string name="wifi_connected_short">已连接</string>
-    <string name="wifi_added_short">由 Tigris 添加</string>
+    <string name="wifi_added_short">由 SalOS 添加</string>
     <string name="wifi_password_title">%1$s 的密码</string>
     <string name="wifi_password_hint">Wi-Fi 密码</string>
     <string name="wifi_connect">连接</string>
     <string name="wifi_connecting">已发送给 Android。如被询问，批准一次即可。</string>
     <string name="wifi_connect_failed">无法将网络发送给 Android。请使用下方系统 Wi-Fi 设置。</string>
     <string name="wifi_forget">忘记</string>
-    <string name="wifi_forget_help">移除由 Tigris 添加的网络。系统保存的网络只能在 Android 的 Wi-Fi 设置中删除。</string>
+    <string name="wifi_forget_help">移除由 SalOS 添加的网络。系统保存的网络只能在 Android 的 Wi-Fi 设置中删除。</string>
     <string name="wifi_system">打开 Android Wi-Fi 设置</string>
     <string name="wifi_system_help">用于开关、已保存网络以及 Android 不允许应用执行的操作。</string>
     <string name="wifi_mode">连接模式</string>
