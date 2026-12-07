@@ -1,0 +1,30 @@
+name = "lingering-wood-93ce"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+workers_dev = true
+
+# Durable Object that already exists in production. Keep the class name and binding.
+# Do NOT change the migration tag history: the production object was created with the
+# class below as a SQLite-backed class, and redeploying with the same class keeps its data.
+[[durable_objects.bindings]]
+name = "TV_CONNECTION"
+class_name = "TVConnection"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TVConnection"]
+
+[observability]
+enabled = true
+
+# Secrets (set with `wrangler secret put NAME`, never in this file or in Git):
+#   TV_SECRET               server pepper for hashing device and OAuth tokens (existing)
+#   OAUTH_CLIENT_SECRET     secret of the "salos-smartthings" OAuth client (existing, must match Samsung Developer Center)
+#   OWNER_PASSWORD          owner password for the OAuth login page, TV pairing and /tv/status (existing)
+#   ST_CALLBACK_CLIENT_SECRET  SmartThings Schema client secret, used to get callback tokens (new, optional until set)
+# Plain vars:
+[vars]
+OAUTH_CLIENT_ID = "salos-smartthings"
+DEVICE_ID = "salos-tv"
+DEVICE_PROFILE_ID = "9b5b5759-d68e-4b2a-a3ba-173690a579a6"
+ST_SCHEMA_APP_ID = "viper_9f18d000-f1c9-11f1-a043-b56dca6042ae"
