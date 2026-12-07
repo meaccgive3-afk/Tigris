@@ -966,7 +966,7 @@ class SettingsActivity : Activity() {
             setPadding(dp(4), dp(4), dp(4), 0)
             addView(ssid, android.widget.LinearLayout.LayoutParams(-1, dp(56)))
             addView(pass, android.widget.LinearLayout.LayoutParams(-1, dp(56)).apply { topMargin = dp(12) })
-            addView(kb, android.widget.LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(18) })
+            addView(kb, android.widget.LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
         }
         dialog(I18n.text(R.string.wifi_add_network), body = column, tall = true,
             primary = I18n.text(R.string.wifi_connect), confirm = connect)
@@ -1004,7 +1004,7 @@ class SettingsActivity : Activity() {
             orientation = android.widget.LinearLayout.VERTICAL
             setPadding(dp(4), dp(4), dp(4), 0)
             addView(input, android.widget.LinearLayout.LayoutParams(-1, dp(56)))
-            addView(kb, android.widget.LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(18) })
+            addView(kb, android.widget.LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
         }
         dialog(I18n.text(R.string.wifi_password_title, net.ssid), body = column, tall = true,
             primary = I18n.text(R.string.wifi_connect), confirm = connect)

@@ -10,8 +10,8 @@ android {
         applicationId = "com.leslie.tvhome"
         minSdk = 28
         targetSdk = 31
-        versionCode = 49
-        versionName = "2.1.6"
+        versionCode = 50
+        versionName = "2.1.7"
     }
 
     // standard declares itself a home screen. guard does not: TCL's package verifier refuses any
