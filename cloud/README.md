@@ -28,3 +28,6 @@ Real: power on (wake), volume, mute, HDMI input, media keys (play/pause/stop/ff/
 Needs root/system rights (reported as unsupported otherwise): remote keys (keypadInput), power off (also needs the owner switch in settings).
 Not offered on this build: tvChannel, audioNotification, mediaPlaybackRepeat, mediaPlaybackShuffle.
 A fully powered-off TV cannot be woken from the cloud unless the hardware supports wake over network.
+
+## CI
+`cloud/ci/salos-cloud-worker.yml` is the GitHub Actions workflow (tests on every change; deploy from main with the `production` environment and secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`). Copy it to `.github/workflows/` to enable it: the push token used so far has no `workflow` scope, so it could not be added from here.
