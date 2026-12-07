@@ -906,7 +906,7 @@ class SettingsActivity : Activity() {
             setPadding(dp(22), dp(8), dp(22), dp(8)); minimumHeight = dp(minHeight)
             contentDescription = if (sub != null) "$label, $sub" else label
         }
-        val bg = android.graphics.drawable.GradientDrawable().apply { cornerRadius = dp(12).toFloat(); setColor(Color.TRANSPARENT) }
+        val bg = android.graphics.drawable.GradientDrawable().apply { cornerRadius = dp(40).toFloat(); setColor(Color.TRANSPARENT); setStroke(0, Color.TRANSPARENT) }
         r.background = bg
         val l = text(textSize, labelColor, weight = 500).apply { text = label; maxLines = 1; ellipsize = TextUtils.TruncateAt.END }
         l.textDirection = View.TEXT_DIRECTION_LOCALE; l.textAlignment = View.TEXT_ALIGNMENT_VIEW_START; l.gravity = Gravity.START
@@ -926,7 +926,8 @@ class SettingsActivity : Activity() {
         trailing?.let { r.addView(it, LinearLayout.LayoutParams(if (trailingWidth > 0) dp(trailingWidth) else trailingWidth,
             if (trailingHeight > 0) dp(trailingHeight) else trailingHeight).apply { marginStart = dp(12) }) }
         r.setOnFocusChangeListener { _, on ->
-            bg.setColor(if (on) Color.argb(245, 255, 255, 255) else Color.TRANSPARENT)
+            bg.setColor(if (on) Color.argb(236, 255, 255, 255) else Color.TRANSPARENT)
+            bg.setStroke(if (on) dp(1) else 0, if (on) Color.argb(200, 255, 255, 255) else Color.TRANSPARENT)
             l.setTextColor(if (on) Color.argb(235, 0, 0, 0) else labelColor)
             v?.setTextColor(if (on) (if (error) Color.rgb(190, 40, 30) else Color.argb(150, 0, 0, 0)) else if (error) failRed else Color.argb(160, 255, 255, 255))
             spin?.color = if (on) Color.BLACK else Color.WHITE
