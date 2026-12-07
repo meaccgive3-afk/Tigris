@@ -404,7 +404,7 @@ export class TVConnection {
       if (typeof m.appVersion === "string") this.#setMeta("tv_app_version", m.appVersion.slice(0, 40));
       if (Array.isArray(m.supported)) this.#setMeta("tv_supported", JSON.stringify(m.supported.filter((x) => typeof x === "string").slice(0, 80)));
       this.#storeStates(m.states);
-      ws.send(JSON.stringify({ t: "hello_ack", serverTime: Date.now() }));
+      ws.send(JSON.stringify({ t: "hello_ack", serverTime: Date.now(), stLinked: !!this.#meta("cb_refresh") || this.sql.exec("SELECT COUNT(*) c FROM tokens WHERE kind='refresh'").one().c > 0 }));
       await this.#pushStates([{ capability: "healthCheck", attribute: "healthStatus", value: "online" }, ...(m.states || [])]);
     } else if (m.t === "state") {
       this.#storeStates(m.states);
