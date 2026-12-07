@@ -32,6 +32,8 @@ internal class SettingsDialog(
     private val glass = UpdateGlass(root)
     private val opener = activity.currentFocus
     private val firstButton: TextView
+    private lateinit var card: FrameLayout
+    private var closing = false
 
     init {
         requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -44,6 +46,7 @@ internal class SettingsDialog(
             background = rounded(Color.argb(230, 12, 22, 36), activity.dp(28).toFloat())
             clipChildren = false
         }
+        card = frame
         root.addView(frame, FrameLayout.LayoutParams(width, height, Gravity.CENTER))
         val panel = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
@@ -129,6 +132,18 @@ internal class SettingsDialog(
     override fun show() {
         super.show()
         window?.setLayout(-1, -1)
+        // tvOS-style entrance: the dim fades in while the card rises and settles with a soft spring.
+        root.alpha = 0f; card.scaleX = 0.92f; card.scaleY = 0.92f; card.translationY = activity.dp(18).toFloat()
+        root.animate().alpha(1f).setDuration(260).start()
+        card.animate().scaleX(1f).scaleY(1f).translationY(0f).setDuration(380)
+            .setInterpolator(android.view.animation.OvershootInterpolator(1.1f)).start()
         firstButton.requestFocus()
+    }
+
+    override fun dismiss() {
+        if (closing || !isShowing) { if (!isShowing) super.dismiss(); return }
+        closing = true
+        card.animate().scaleX(0.96f).scaleY(0.96f).setDuration(180).start()
+        root.animate().alpha(0f).setDuration(180).withEndAction { super.dismiss() }.start()
     }
 }
