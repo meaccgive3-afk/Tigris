@@ -347,18 +347,19 @@ class RenderHomeTest {
         var now = 0L
         val v = HeritageView(ctx)
         v.timeSource = { now }
-        v.slideMillis = 6000
-        v.measure(View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY))
-        v.layout(0, 0, 1920, 1080)
+        v.slideMillis = 8000
+        v.measure(View.MeasureSpec.makeMeasureSpec(1280, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY))
+        v.layout(0, 0, 1280, 720)
         v.start()
-        val bmp = Bitmap.createBitmap(1920, 1080, Bitmap.Config.ARGB_8888)
+        val bmp = Bitmap.createBitmap(1280, 720, Bitmap.Config.ARGB_8888)
         val cv = Canvas(bmp)
         var n = 0
-        val total = 6000L * v.slideCount()
+        val total = 8000L * v.slideCount()
         while (now < total) {
             v.draw(cv)
             FileOutputStream(File(dir, "f%04d.jpg".format(java.util.Locale.US, n++))).use { bmp.compress(Bitmap.CompressFormat.JPEG, 90, it) }
-            now += 125
+            now += 84
+            if (n % 15 == 0) System.gc()
         }
         println("HFRAMES " + n)
     }
