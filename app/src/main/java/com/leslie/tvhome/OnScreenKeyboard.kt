@@ -39,8 +39,8 @@ class OnScreenKeyboard(context: Context) : View(context) {
 
     private fun dp(v: Float) = v * resources.displayMetrics.density
 
-    private val keyH get() = dp(31f)
-    private val gap get() = dp(4f)
+    private val keyH get() = dp(34f)
+    private val gap get() = dp(6f)
 
     private fun fn(label: String, id: String, span: Float) = K(label, null, span, id)
 
@@ -76,12 +76,10 @@ class OnScreenKeyboard(context: Context) : View(context) {
 
     /** Samsung bottom row: symbols key, comma, space with the language name, period, enter. */
     private fun bottomRow(pageKey: String, langName: String) = listOf(
-        fn(pageKey, if (pageKey == "ABC") "abc" else "num", 1.5f),
-        fn("lang", "lang", 1.1f),
-        K(",", ",", 1f),
-        K(langName, " ", 4.6f),
-        K(".", ".", 1f),
-        fn("eye", "eye", 1.1f),
+        fn(if (pageKey == "ABC") "ABC" else "123", if (pageKey == "ABC") "abc" else "num", 1.5f),
+        fn("lang", "lang", 1.3f),
+        K(I18n.text(R.string.kb_space), " ", 5.4f),
+        fn("eye", "eye", 1.3f),
         fn(I18n.text(R.string.kb_done), "done", 2.0f),
     )
 
@@ -98,34 +96,30 @@ class OnScreenKeyboard(context: Context) : View(context) {
         style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND
     }
 
-    private val barH get() = dp(26f)
+    private val barH get() = 0f
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val w = MeasureSpec.getSize(widthMeasureSpec)
-        val h = (pad * 2 + barH + gap + keyH * 5 + gap * 4).toInt()
+        val h = (pad * 2 + keyH * 5 + gap * 4).toInt()
         setMeasuredDimension(w, resolveSize(h, heightMeasureSpec))
     }
 
-    private val pad get() = dp(5f)
+    private val pad get() = dp(8f)
 
+    /** tvOS style: frosted translucent keys, the focused key turns white, grows and lifts. */
     override fun onDraw(canvas: Canvas) {
         val d = dark
-        val panel = if (d) Color.rgb(28, 29, 32) else Color.rgb(236, 237, 241)
-        val keyC = if (d) Color.rgb(60, 62, 68) else Color.WHITE
-        val fnC = if (d) Color.rgb(43, 45, 50) else Color.rgb(212, 214, 221)
-        val inkC = if (d) Color.rgb(240, 241, 245) else Color.rgb(28, 29, 33)
+        val keyC = if (d) Color.argb(46, 255, 255, 255) else Color.argb(34, 20, 24, 40)
+        val fnC = if (d) Color.argb(28, 255, 255, 255) else Color.argb(24, 20, 24, 40)
+        val inkC = if (d) Color.WHITE else Color.rgb(24, 26, 32)
         val w = width.toFloat()
-        val radius = dp(9f)
-        fill.color = panel
-        canvas.drawRoundRect(RectF(0f, 0f, w, height.toFloat()), dp(16f), dp(16f), fill)
-
-        // Suggestion / toolbar strip: emoji, clipboard, settings, and the typed-text suggestion.
-        drawToolbar(canvas, w, inkC, d)
-
+        val radius = dp(12f)
         val rows = rows()
         val inner = w - pad * 2
         val unit = rows.minOf { r -> (inner - gap * (r.size - 1)) / r.sumOf { it.span.toDouble() }.toFloat() }
-        var y = pad + barH + gap
+        var y = pad + barH
+        var focusRect: RectF? = null
+        var focusKey: K? = null
         for ((ri, row) in rows.withIndex()) {
             val rowW = unit * row.sumOf { it.span.toDouble() }.toFloat() + gap * (row.size - 1)
             var x = (w - rowW) / 2f
@@ -133,60 +127,26 @@ class OnScreenKeyboard(context: Context) : View(context) {
                 val k = row[ci]
                 val kw = unit * k.span
                 val r = RectF(x, y, x + kw, y + keyH)
-                val focused = ri == focusRow && ci == focusCol && hasFocus()
-                val action = k.id == "done"
-                fill.color = when {
-                    focused -> FOCUS
-                    action -> ACCENT_DARK
-                    k.id != null && k.id != "lang" && k.id != "eye" -> fnC
-                    k.id != null -> fnC
-                    else -> keyC
+                if (ri == focusRow && ci == focusCol && hasFocus()) { focusRect = r; focusKey = k }
+                else {
+                    fill.color = if (k.id != null && k.id != "done") fnC else keyC
+                    canvas.drawRoundRect(r, radius, radius, fill)
+                    drawKey(canvas, k, r, inkC)
                 }
-                canvas.drawRoundRect(r, radius, radius, fill)
-                val white = focused || action
-                drawKey(canvas, k, r, if (white) Color.WHITE else inkC)
                 x += kw + gap
             }
             y += keyH + gap
         }
-    }
-
-    private fun drawToolbar(c: Canvas, w: Float, inkC: Int, d: Boolean) {
-        val s = dp(1f)
-        val cy = pad + barH / 2
-        line.color = if (d) Color.rgb(170, 173, 182) else Color.rgb(104, 107, 116)
-        line.style = Paint.Style.STROKE; line.strokeWidth = 1.6f * s
-        var cx = pad + dp(26f)
-        // smiley
-        c.drawCircle(cx, cy, 8 * s, line)
-        c.drawCircle(cx - 3 * s, cy - 2 * s, 0.6f * s, line); c.drawCircle(cx + 3 * s, cy - 2 * s, 0.6f * s, line)
-        c.drawArc(RectF(cx - 4.5f * s, cy - 3 * s, cx + 4.5f * s, cy + 5 * s), 20f, 140f, false, line)
-        // clipboard
-        cx += dp(44f)
-        c.drawRoundRect(RectF(cx - 6 * s, cy - 8 * s, cx + 6 * s, cy + 8 * s), 2 * s, 2 * s, line)
-        c.drawLine(cx - 2.5f * s, cy - 8 * s, cx + 2.5f * s, cy - 8 * s, line)
-        c.drawLine(cx - 3 * s, cy - 2 * s, cx + 3 * s, cy - 2 * s, line)
-        c.drawLine(cx - 3 * s, cy + 2 * s, cx + 3 * s, cy + 2 * s, line)
-        // gear
-        cx += dp(44f)
-        c.drawCircle(cx, cy, 3 * s, line)
-        for (a in 0 until 8) {
-            val r = Math.toRadians(a * 45.0)
-            c.drawLine(cx + (6 * Math.cos(r)).toFloat() * s, cy + (6 * Math.sin(r)).toFloat() * s,
-                cx + (9 * Math.cos(r)).toFloat() * s, cy + (9 * Math.sin(r)).toFloat() * s, line)
+        val fr = focusRect
+        val fk = focusKey
+        if (fr != null && fk != null) {
+            val g = RectF(fr); g.inset(-dp(5f), -dp(3.5f))
+            fill.color = Color.WHITE
+            fill.setShadowLayer(dp(14f), 0f, dp(6f), Color.argb(110, 0, 0, 0))
+            canvas.drawRoundRect(g, radius + dp(3f), radius + dp(3f), fill)
+            fill.clearShadowLayer()
+            drawKey(canvas, fk, g, Color.rgb(20, 22, 28))
         }
-        c.drawCircle(cx, cy, 6.5f * s, line)
-        // Suggestions: the word being typed, centred, with separators.
-        val word = target?.text?.toString()?.takeLast(12).orEmpty()
-        ink.typeface = Fonts.inter(context, 400, 15f); ink.textSize = dp(14f); ink.color = inkC
-        val sx = w / 2f
-        line.color = if (d) Color.argb(70, 255, 255, 255) else Color.argb(60, 0, 0, 0)
-        c.drawLine(sx - dp(70f), cy - dp(8f), sx - dp(70f), cy + dp(8f), line)
-        c.drawLine(sx + dp(70f), cy - dp(8f), sx + dp(70f), cy + dp(8f), line)
-        if (showPassword && word.isNotEmpty()) c.drawText(word, sx, cy - (ink.descent() + ink.ascent()) / 2, ink)
-        // "..." at the end
-        ink.textSize = dp(18f)
-        c.drawText("···", w - pad - dp(26f), cy - (ink.descent() + ink.ascent()) / 2 - dp(1f), ink)
     }
 
     private fun drawKey(c: Canvas, k: K, r: RectF, col: Int) {
@@ -233,10 +193,10 @@ class OnScreenKeyboard(context: Context) : View(context) {
             }
             else -> {
                 val fnText = k.id != null
-                val sp = if (k.span > 3f) 13f else if (fnText) 14f else 19f
+                val sp = if (k.span > 3f) 16f else if (fnText) 15f else 22f
                 ink.textSize = dp(sp)
-                ink.typeface = Fonts.inter(context, if (fnText) 500 else 400, sp)
-                ink.color = if (k.span > 3f) Color.argb(170, Color.red(col), Color.green(col), Color.blue(col)) else col
+                ink.typeface = Fonts.inter(context, if (fnText) 600 else 500, sp)
+                ink.color = col
                 val ty = cy - (ink.descent() + ink.ascent()) / 2
                 c.drawText(k.label, cx, ty, ink)
             }
@@ -324,6 +284,7 @@ class OnScreenKeyboard(context: Context) : View(context) {
 
     init {
         isFocusable = true
+        setLayerType(LAYER_TYPE_SOFTWARE, null)
         isFocusableInTouchMode = true
     }
 }
