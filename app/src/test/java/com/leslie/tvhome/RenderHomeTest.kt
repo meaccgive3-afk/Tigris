@@ -115,7 +115,7 @@ class RenderHomeTest {
             // Type a partial password and focus the keyboard so the render shows both states.
             val dv = dlg.window!!.decorView
             findFirst(dv, android.widget.EditText::class.java)?.setText("maj1")
-            findFirst(dv, OnScreenKeyboard::class.java)?.requestFocus()
+            findFirst(dv, OnScreenKeyboard::class.java)?.apply { if (java.util.Locale.getDefault().language == "ar") showArabic(); requestFocus() }
             org.robolectric.shadows.ShadowLooper.idleMainLooper(2, java.util.concurrent.TimeUnit.SECONDS)
             val behind: View = act.window.decorView
             behind.measure(View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY))
@@ -127,7 +127,7 @@ class RenderHomeTest {
             val cv = Canvas(bmp2)
             behind.draw(cv)
             root2.draw(cv)
-            FileOutputStream(File(out, screen + "_" + java.util.Locale.getDefault().language + ".png")).use { bmp2.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            FileOutputStream(File(out, screen + "_" + java.util.Locale.getDefault().language + (if (act.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK == android.content.res.Configuration.UI_MODE_NIGHT_YES) "_night" else "") + ".png")).use { bmp2.compress(Bitmap.CompressFormat.PNG, 100, it) }
             return
         } else if (screen == "settings") {
             val c2 = Robolectric.buildActivity(SettingsActivity::class.java).create().start().resume().visible()
@@ -163,6 +163,8 @@ class RenderHomeTest {
     @Test fun renderWifiList() = render("wifi_list")
     @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi") fun renderWifiListAr() = render("wifi_list")
     @Test fun renderWifiPassword() = render("wifi_password")
+    @Test @Config(sdk = [34], qualifiers = "w960dp-h540dp-land-night-xhdpi") fun renderWifiPasswordNight() = render("wifi_password")
+    @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-night-xhdpi") fun renderWifiPasswordArNight() = render("wifi_password")
     @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi") fun renderWifiPasswordAr() = render("wifi_password")
     @Test fun renderControl() = render("control")
     @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi") fun renderControlAr() = render("control")
