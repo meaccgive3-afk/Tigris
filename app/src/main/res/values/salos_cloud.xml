@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_title">salOS Cloud</string>
+    <string name="cloud_desc">Control this TV from SmartThings over the internet.</string>
+    <string name="cloud_enable">Cloud connection</string>
+    <string name="cloud_status">Server connection</string>
+    <string name="cloud_st">SmartThings link</string>
+    <string name="cloud_linked">Linked</string>
+    <string name="cloud_not_linked">Not linked</string>
+    <string name="cloud_name">Device name</string>
+    <string name="cloud_id">Device ID</string>
+    <string name="cloud_code">Pairing code</string>
+    <string name="cloud_pair_help">On your phone open %1$s and enter code %2$s with the owner password.</string>
+    <string name="cloud_pair">Pair this TV</string>
+    <string name="cloud_reconnect">Reconnect</string>
+    <string name="cloud_unlink">Unlink this TV</string>
+    <string name="cloud_poweroff">Allow SmartThings to turn the TV off</string>
+    <string name="cloud_poweroff_desc">Needs root or system rights. Off by default.</string>
+    <string name="cloud_s_disabled">Off</string>
+    <string name="cloud_s_unpaired">Not paired</string>
+    <string name="cloud_s_pairing">Waiting for approval</string>
+    <string name="cloud_s_connecting">Connecting</string>
+    <string name="cloud_s_connected">Connected</string>
+    <string name="cloud_s_waiting">Retrying in %1$d s</string>
+</resources>

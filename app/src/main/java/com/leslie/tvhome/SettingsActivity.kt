@@ -200,7 +200,7 @@ class SettingsActivity : Activity() {
      */
     private enum class Page(val settings: Boolean) {
         MAIN(true), HOME(true), APPEARANCE(true), WALLPAPER(true), SAVER(true), WIDGETS(true), PRAYER(true), WIFI(true),
-        INTRO(true), APPS(true), POWER(true), SYSTEM(true), CLOCK(true),
+        INTRO(true), APPS(true), POWER(true), SYSTEM(true), CLOCK(true), CLOUD(true),
         KEEP(false), HIDDEN(false), REMOVED(false), SHELF_APP(false)
     }
 
@@ -328,6 +328,7 @@ class SettingsActivity : Activity() {
     }
 
     private fun show(p: Page, focusIndex: Int = 0) {
+        if (p != Page.CLOUD) com.leslie.tvhome.cloud.CloudHub.get(this).uiListener = null
         page = p
         clicked = focusIndex
         // The Wi-Fi page is a full-width Tizen-style network screen: no left icon/description column.
@@ -365,6 +366,7 @@ class SettingsActivity : Activity() {
             Page.APPS -> appsPage()
             Page.POWER -> powerPage()
             Page.SYSTEM -> systemPage()
+            Page.CLOUD -> cloudPage()
             Page.CLOCK -> clockPage()
             Page.KEEP -> appPicker(I18n.text(R.string.i18n_settingsactivity_001), prefs.keep) { pkg, on ->
                 prefs.keep = if (on) prefs.keep + pkg else prefs.keep - pkg
@@ -516,6 +518,7 @@ class SettingsActivity : Activity() {
         group(Page.APPS, I18n.text(R.string.settings_apps_group), I18n.text(R.string.settings_apps_desc))
         group(Page.POWER, I18n.text(R.string.i18n_settingsactivity_087), I18n.text(R.string.settings_power_desc))
         group(Page.SYSTEM, I18n.text(R.string.settings_system_title), I18n.text(R.string.settings_system_desc))
+        group(Page.CLOUD, I18n.text(R.string.cloud_title), I18n.text(R.string.cloud_desc)) { cloudSummary() }
         row(I18n.text(R.string.i18n_settingsactivity_138), I18n.text(R.string.i18n_settingsactivity_139),
             { packageManager.getPackageInfo(packageName, 0).versionName ?: "" }, chevron = true) {
             dialog(I18n.text(R.string.i18n_settingsactivity_138),
@@ -1245,6 +1248,47 @@ class SettingsActivity : Activity() {
                 Toast.makeText(this, I18n.text(R.string.i18n_settingsactivity_105), Toast.LENGTH_LONG).show()
         }
     }
+
+    // ---- salOS Cloud (SmartThings) ----
+
+    private fun cloudStateLabel(c: com.leslie.tvhome.cloud.CloudClient): String = when (c.state) {
+        com.leslie.tvhome.cloud.CloudClient.State.DISABLED -> I18n.text(R.string.cloud_s_disabled)
+        com.leslie.tvhome.cloud.CloudClient.State.UNPAIRED -> I18n.text(R.string.cloud_s_unpaired)
+        com.leslie.tvhome.cloud.CloudClient.State.PAIRING -> I18n.text(R.string.cloud_s_pairing)
+        com.leslie.tvhome.cloud.CloudClient.State.CONNECTING -> I18n.text(R.string.cloud_s_connecting)
+        com.leslie.tvhome.cloud.CloudClient.State.CONNECTED -> I18n.text(R.string.cloud_s_connected)
+        com.leslie.tvhome.cloud.CloudClient.State.WAITING -> I18n.text(R.string.cloud_s_waiting, (c.retryInMs / 1000).toInt())
+    }
+
+    private fun cloudSummary(): String =
+        com.leslie.tvhome.cloud.CloudHub.get(this).let { cloudStateLabel(it) }
+
+    private fun cloudPage() {
+        val store = com.leslie.tvhome.cloud.CloudStore(this)
+        val c = com.leslie.tvhome.cloud.CloudHub.get(this)
+        groupHeading(I18n.text(R.string.cloud_title), I18n.text(R.string.cloud_desc))
+        // The connection runs on its own thread; rebuild this page when its state changes.
+        c.uiListener = { runOnUiThread { if (!isFinishing && !isDestroyed && page == Page.CLOUD && !activeDialogShown()) show(Page.CLOUD, clicked) } }
+        row(I18n.text(R.string.cloud_enable), null, { onOff(store.enabled) }, checked = { store.enabled }) {
+            store.enabled = !store.enabled
+            if (store.enabled) { if (store.hasToken()) c.start() else c.beginPairing() } else c.stop()
+        }
+        row(I18n.text(R.string.cloud_status), c.lastError?.takeIf { c.state != com.leslie.tvhome.cloud.CloudClient.State.CONNECTED }, { cloudStateLabel(c) }) {}
+        row(I18n.text(R.string.cloud_st), null, { if (store.hasToken() && store.linkedToSmartThings) I18n.text(R.string.cloud_linked) else I18n.text(R.string.cloud_not_linked) }) {}
+        row(I18n.text(R.string.cloud_name), null, { "salOS TV" }) {}
+        row(I18n.text(R.string.cloud_id), null, { store.deviceId }) {}
+        c.pairCode?.let { code ->
+            row(I18n.text(R.string.cloud_code), I18n.text(R.string.cloud_pair_help, (c.pairUrl ?: ""), code), { code }) {}
+        }
+        if (!store.hasToken()) row(I18n.text(R.string.cloud_pair), null, { "" }) { c.beginPairing() }
+        row(I18n.text(R.string.cloud_reconnect), null, { "" }) { c.reconnectNow() }
+        row(I18n.text(R.string.cloud_poweroff), I18n.text(R.string.cloud_poweroff_desc), { onOff(store.allowPowerOff) }, checked = { store.allowPowerOff }) {
+            store.allowPowerOff = !store.allowPowerOff
+        }
+        row(I18n.text(R.string.cloud_unlink), null, { "" }) { c.unlink() }
+    }
+
+    private fun activeDialogShown(): Boolean = activeDialog != null
 
     private fun appsPage() {
         groupHeading(I18n.text(R.string.settings_apps_group), I18n.text(R.string.settings_apps_desc))

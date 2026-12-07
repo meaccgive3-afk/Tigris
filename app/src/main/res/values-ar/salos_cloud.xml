@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cloud_title">salOS Cloud</string>
+    <string name="cloud_desc">تحكم بهذا التلفزيون من SmartThings عبر الإنترنت.</string>
+    <string name="cloud_enable">الاتصال السحابي</string>
+    <string name="cloud_status">حالة الاتصال بالسيرفر</string>
+    <string name="cloud_st">الربط مع SmartThings</string>
+    <string name="cloud_linked">مربوط</string>
+    <string name="cloud_not_linked">غير مربوط</string>
+    <string name="cloud_name">اسم الجهاز</string>
+    <string name="cloud_id">معرّف الجهاز</string>
+    <string name="cloud_code">رمز الربط</string>
+    <string name="cloud_pair_help">من جوالك افتح %1$s وأدخل الرمز %2$s مع كلمة مرور المالك.</string>
+    <string name="cloud_pair">ربط هذا التلفزيون</string>
+    <string name="cloud_reconnect">إعادة الاتصال</string>
+    <string name="cloud_unlink">إلغاء ربط هذا التلفزيون</string>
+    <string name="cloud_poweroff">السماح لـ SmartThings بإطفاء التلفزيون</string>
+    <string name="cloud_poweroff_desc">يحتاج روت أو صلاحيات النظام. مغلق افتراضياً.</string>
+    <string name="cloud_s_disabled">متوقف</string>
+    <string name="cloud_s_unpaired">غير مربوط</string>
+    <string name="cloud_s_pairing">بانتظار الموافقة</string>
+    <string name="cloud_s_connecting">جارٍ الاتصال</string>
+    <string name="cloud_s_connected">متصل</string>
+    <string name="cloud_s_waiting">إعادة المحاولة بعد %1$d ث</string>
+</resources>

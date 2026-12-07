@@ -59,7 +59,6 @@ dependencies {
     testImplementation("org.robolectric:robolectric:4.14.1")
     testImplementation("androidx.test:core:1.6.1")
     // android.jar stubs org.json in JVM unit tests. This jar is tests only.
-    testImplementation("org.json:json:20240303")
     implementation("androidx.recyclerview:recyclerview:1.4.0")
     implementation("dev.mobile:dadb:2.0.0")
     // Apple TV aerial screensaver.
@@ -67,4 +66,7 @@ dependencies {
     // The page a phone opens from the QR code (wallpapers, uploads).
     implementation("org.nanohttpd:nanohttpd:2.3.1")
     implementation("com.google.zxing:core:3.5.3")
+    // salOS Cloud: secure WebSocket (pure Java, runs on API 28 / armeabi-v7a).
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    testImplementation("org.json:json:20240303")
 }

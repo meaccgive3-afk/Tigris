@@ -77,6 +77,7 @@ class KeeperService : Service() {
                 .build())
         }.isSuccess
         if (!foreground) { stopSelf(); return }
+        runCatching { com.leslie.tvhome.cloud.CloudHub.ensure(applicationContext) }
         registerReceiver(screenOff, IntentFilter().apply {
             addAction(Intent.ACTION_SCREEN_OFF)
             addAction(Intent.ACTION_SCREEN_ON)
