@@ -42,4 +42,9 @@
     <string name="wifi_available">Available networks</string>
     <string name="wifi_more">More</string>
     <string name="wifi_ssid_hint">Network name (SSID)</string>
+    <string name="wifi_choose">Choose a network</string>
+    <string name="wifi_other">Other…</string>
+    <string name="wifi_connecting_short">Connecting…</string>
+    <string name="wifi_failed_short">Couldn\'t connect</string>
+    <string name="wifi_scanning">Searching…</string>
 </resources>

@@ -42,4 +42,9 @@
     <string name="wifi_toggle_system_note">Android 10 وما بعده يسمح فقط لتطبيقات النظام بتبديل Wi-Fi؛ يفتح هذا لوحة Wi-Fi في النظام.</string>
     <string name="wifi_add_network">إضافة شبكة</string>
     <string name="wifi_ssid_hint">اسم الشبكة (SSID)</string>
+    <string name="wifi_choose">اختر شبكة</string>
+    <string name="wifi_other">أخرى…</string>
+    <string name="wifi_connecting_short">جارٍ الاتصال…</string>
+    <string name="wifi_failed_short">تعذر الاتصال</string>
+    <string name="wifi_scanning">جارٍ البحث…</string>
 </resources>

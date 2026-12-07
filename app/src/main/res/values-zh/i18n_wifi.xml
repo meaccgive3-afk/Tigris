@@ -42,4 +42,9 @@
     <string name="wifi_toggle_system_note">Android 10 及以上仅允许系统应用切换 Wi-Fi;此项将打开系统 Wi-Fi 面板。</string>
     <string name="wifi_add_network">添加网络</string>
     <string name="wifi_ssid_hint">网络名称 (SSID)</string>
+    <string name="wifi_choose">选择网络</string>
+    <string name="wifi_other">其他…</string>
+    <string name="wifi_connecting_short">正在连接…</string>
+    <string name="wifi_failed_short">无法连接</string>
+    <string name="wifi_scanning">正在搜索…</string>
 </resources>

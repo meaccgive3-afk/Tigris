@@ -265,7 +265,7 @@ class RenderHomeTest {
         val act = c2.get()
         val pageCls = Class.forName("com.leslie.tvhome.SettingsActivity\$Page")
         SettingsActivity::class.java.getDeclaredMethod("open", pageCls).apply { isAccessible = true }.invoke(act, pageCls.getField("WIFI").get(null))
-        org.robolectric.shadows.ShadowLooper.idleMainLooper(2, java.util.concurrent.TimeUnit.SECONDS)
+        org.robolectric.shadows.ShadowLooper.idleMainLooper(100, java.util.concurrent.TimeUnit.MILLISECONDS)
         val bmp = Bitmap.createBitmap(1920, 1080, Bitmap.Config.ARGB_8888)
         val cv = Canvas(bmp)
         val caps = StringBuilder()
@@ -278,6 +278,7 @@ class RenderHomeTest {
             org.robolectric.shadows.ShadowLooper.idleMainLooper()
             val dlg = runCatching { SettingsActivity::class.java.getDeclaredField("activeDialog").apply { isAccessible = true }.get(act) as? android.app.Dialog }.getOrNull()
             repeat(times) {
+                org.robolectric.shadows.ShadowLooper.idleMainLooper(83, java.util.concurrent.TimeUnit.MILLISECONDS)
                 bmp.eraseColor(android.graphics.Color.BLACK)
                 lay(act.window.decorView); act.window.decorView.draw(cv)
                 if (dlg != null && dlg.isShowing) { lay(dlg.window!!.decorView); dlg.window!!.decorView.draw(cv) }
@@ -295,11 +296,11 @@ class RenderHomeTest {
             return p
         }
         val T0 = "Wi-Fi page (sample networks)"
-        snap(T0, 8)
+        snap(T0, 36)
         val majlis = rowFor(act.window.decorView, "Majlis")!!
         // Walk focus down the list with the real focus system.
         val ids = listOf("Home-5G", "Majlis")
-        for (name in ids) { rowFor(act.window.decorView, name)?.requestFocus(); org.robolectric.shadows.ShadowLooper.idleMainLooper(300, java.util.concurrent.TimeUnit.MILLISECONDS); snap("Selecting a network", 5) }
+        for (name in ids) { val rr = rowFor(act.window.decorView, name); println("FOCUSDBG " + name + " found=" + (rr != null) + " req=" + rr?.requestFocusFromTouch() + " focused=" + rr?.isFocused + " touch=" + rr?.isInTouchMode + " focusableTouch=" + rr?.isFocusableInTouchMode); org.robolectric.shadows.ShadowLooper.idleMainLooper(300, java.util.concurrent.TimeUnit.MILLISECONDS); snap("Selecting a network", 8) }
         majlis.performClick()
         org.robolectric.shadows.ShadowLooper.idleMainLooper(1, java.util.concurrent.TimeUnit.SECONDS)
         snap("Password dialog opens", 8)
