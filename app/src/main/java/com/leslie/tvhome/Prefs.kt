@@ -437,7 +437,8 @@ class Prefs(ctx: Context) {
         const val SAVER_PHOTOS = "photos"
         const val SAVER_AERIAL = "aerial"
         const val SAVER_CLOCK = "clock"
-        val SAVER_MODES = listOf(SAVER_PHOTOS, SAVER_AERIAL, SAVER_CLOCK)
+        const val SAVER_HERITAGE = "heritage"
+        val SAVER_MODES = listOf(SAVER_PHOTOS, SAVER_AERIAL, SAVER_CLOCK, SAVER_HERITAGE)
         const val CLOCK_SAVER_NEON = "neon"
         const val CLOCK_SAVER_FLIP = "flip"
         const val CLOCK_SAVER_MINIMAL = "minimal"

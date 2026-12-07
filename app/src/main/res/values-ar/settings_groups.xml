@@ -20,6 +20,7 @@
     <string name="settings_home_guard_section">الشاشة الرئيسية والتصحيح</string>
     <string name="settings_tv_section">التلفاز</string>
     <string name="saver_content_clock">الساعة</string>
+    <string name="saver_content_heritage">شرائح تراثية</string>
     <string name="clock_saver_style">نمط الساعة</string>
     <string name="clock_saver_style_help">أنابيب نيون، بطاقات قلابة، لوحة LCD أو خط كبير بسيط. يبدّل اليمين واليسار في جهاز التحكم النمط أيضًا أثناء عرض الساعة.</string>
     <string name="clock_saver_neon">نيون</string>

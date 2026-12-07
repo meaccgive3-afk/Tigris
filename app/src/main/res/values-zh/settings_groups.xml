@@ -21,6 +21,7 @@
     <string name="settings_home_guard_section">主屏幕与调试</string>
     <string name="settings_tv_section">电视</string>
     <string name="saver_content_clock">时钟</string>
+    <string name="saver_content_heritage">传统幻灯片</string>
     <string name="clock_saver_style">时钟样式</string>
     <string name="clock_saver_style_help">霓虹灯、翻页、液晶或极简大字。屏保显示时钟时，按遥控器左右键也能切换样式。</string>
     <string name="clock_saver_neon">霓虹</string>

@@ -542,6 +542,7 @@ class SettingsActivity : Activity() {
     private fun saverLabel(mode: String) = when (mode) {
         Prefs.SAVER_AERIAL -> I18n.text(R.string.i18n_settingsactivity_078)
         Prefs.SAVER_CLOCK -> I18n.text(R.string.saver_content_clock)
+        Prefs.SAVER_HERITAGE -> I18n.text(R.string.saver_content_heritage)
         else -> I18n.text(R.string.i18n_settingsactivity_079)
     }
 

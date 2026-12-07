@@ -201,6 +201,7 @@ class SaverHost(ctx: Context) : FrameLayout(ctx) {
     private fun choose(): Saver = when (Prefs(context).saverMode) {
         Prefs.SAVER_AERIAL -> AerialSaver(context) { post { usePhotos() } }
         Prefs.SAVER_CLOCK -> ClockSaver(context)
+        Prefs.SAVER_HERITAGE -> HeritageSaver(context)
         else -> photos()
     }
 

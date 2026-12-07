@@ -183,8 +183,14 @@ class RenderHomeTest {
      */
     @Test
     @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi")
-    fun renderPrayerVideo() {
-        val dir = File("/tmp/frames").also { it.deleteRecursively(); it.mkdirs() }
+    fun renderPrayerVideo() = prayerVideo()
+
+    @Test
+    @Config(sdk = [34], qualifiers = "w960dp-h540dp-land-xhdpi")
+    fun renderPrayerVideoEn() = prayerVideo()
+
+    private fun prayerVideo() {
+        val dir = File("/tmp/frames_" + java.util.Locale.getDefault().language).also { it.deleteRecursively(); it.mkdirs() }
         val act = setupHome()
         val root = act.window.decorView as android.widget.FrameLayout
         root.measure(View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY))
@@ -192,9 +198,10 @@ class RenderHomeTest {
         var offset = 0L
         val t0 = java.time.ZonedDateTime.now()
         PrayerAlertView.testClock = { t0.plus(java.time.Duration.ofMillis(offset)) }
-        val v = PrayerAlertView(act, Prayer.ASR, t0.plusSeconds(75)) { }
+        val v = PrayerAlertView(act, Prayer.ASR, t0.plusSeconds(600)) { }
         val content = HomeActivity::class.java.getDeclaredField("root").apply { isAccessible = true }.get(act) as android.widget.FrameLayout
         content.addView(v, android.widget.FrameLayout.LayoutParams(-2, -2, android.view.Gravity.TOP or android.view.Gravity.CENTER_HORIZONTAL).apply { topMargin = act.dp(36) })
+        v.start()  // the app's own entry point: begins the real 1 s tick
         var n = 0
         val bmp = Bitmap.createBitmap(1920, 1080, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bmp)
@@ -214,9 +221,9 @@ class RenderHomeTest {
         }
         v.translationY = 0f; v.scaleX = 1f; v.scaleY = 1f; v.alpha = 1f
         // Countdown: 75 s at 500 ms per frame (time-compressed 15x).
-        repeat(150) { offset += 500; org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMillis(500)); snap() }
+        repeat(300) { offset += 2000; org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMillis(2000)); snap() }
         repeat(16) { offset += 33; org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMillis(33)); snap() }  // pulse
-        repeat(60) { offset += 33; org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMillis(33)); snap() }  // hold final state
+        repeat(30) { offset += 2000; org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMillis(2000)); snap() }  // hold final state (60 s)
         // Exit: the real 380 ms slide-up fade, driven by hand.
         for (i in 1..12) {
             val p = i / 12f
@@ -227,5 +234,132 @@ class RenderHomeTest {
         repeat(6) { snap() }
         PrayerAlertView.testClock = null
         println("FRAMES " + n)
+    }
+
+    @Test @Config(sdk = [34], qualifiers = "w960dp-h540dp-land-xhdpi") fun renderWifiVideoEn() = wifiVideo()
+    @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi") fun renderWifiVideoAr() = wifiVideo()
+
+    /** Real Settings Wi-Fi page driven frame by frame: focus a network, type the password on the real keyboard, connect. */
+    private fun wifiVideo() {
+        val lang = java.util.Locale.getDefault().language
+        val dir = File("/tmp/wframes_$lang").also { it.deleteRecursively(); it.mkdirs() }
+        val app2 = ApplicationProvider.getApplicationContext<android.app.Application>()
+        org.robolectric.Shadows.shadowOf(app2).grantPermissions(android.Manifest.permission.ACCESS_FINE_LOCATION)
+        val wm = app2.getSystemService(android.content.Context.WIFI_SERVICE) as android.net.wifi.WifiManager
+        val swm = org.robolectric.Shadows.shadowOf(wm)
+        @Suppress("DEPRECATION") wm.setWifiEnabled(true)
+        fun connectedTo(name: String) {
+            val info = org.robolectric.shadow.api.Shadow.newInstanceOf(android.net.wifi.WifiInfo::class.java)
+            org.robolectric.Shadows.shadowOf(info).apply { setSSID("\"$name\""); setRssi(-52); setLinkSpeed(866) }
+            swm.setConnectionInfo(info)
+        }
+        connectedTo("Home-5G")
+        swm.setScanResults(listOf(
+            org.robolectric.shadows.ShadowScanResult.newInstance("Home-5G", "aa:bb:cc:00:00:01", "[WPA2-PSK-CCMP][ESS]", -52, 5180),
+            org.robolectric.shadows.ShadowScanResult.newInstance("Majlis", "aa:bb:cc:00:00:02", "[WPA2-PSK-CCMP][ESS]", -61, 2437),
+            org.robolectric.shadows.ShadowScanResult.newInstance("Cafe Guest", "aa:bb:cc:00:00:03", "[ESS]", -70, 2462),
+            org.robolectric.shadows.ShadowScanResult.newInstance("Salon", "aa:bb:cc:00:00:05", "[WPA2-PSK-CCMP][ESS]", -75, 2412),
+        ))
+        val c2 = Robolectric.buildActivity(SettingsActivity::class.java).create().start().resume().visible()
+        org.robolectric.shadows.ShadowLooper.idleMainLooper(2, java.util.concurrent.TimeUnit.SECONDS)
+        val act = c2.get()
+        val pageCls = Class.forName("com.leslie.tvhome.SettingsActivity\$Page")
+        SettingsActivity::class.java.getDeclaredMethod("open", pageCls).apply { isAccessible = true }.invoke(act, pageCls.getField("WIFI").get(null))
+        org.robolectric.shadows.ShadowLooper.idleMainLooper(2, java.util.concurrent.TimeUnit.SECONDS)
+        val bmp = Bitmap.createBitmap(1920, 1080, Bitmap.Config.ARGB_8888)
+        val cv = Canvas(bmp)
+        val caps = StringBuilder()
+        var n = 0
+        fun lay(v: View) {
+            v.measure(View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY))
+            v.layout(0, 0, 1920, 1080)
+        }
+        fun snap(cap: String, times: Int = 1) {
+            org.robolectric.shadows.ShadowLooper.idleMainLooper()
+            val dlg = runCatching { SettingsActivity::class.java.getDeclaredField("activeDialog").apply { isAccessible = true }.get(act) as? android.app.Dialog }.getOrNull()
+            repeat(times) {
+                bmp.eraseColor(android.graphics.Color.BLACK)
+                lay(act.window.decorView); act.window.decorView.draw(cv)
+                if (dlg != null && dlg.isShowing) { lay(dlg.window!!.decorView); dlg.window!!.decorView.draw(cv) }
+                FileOutputStream(File(dir, "f%04d.jpg".format(java.util.Locale.US, n++))).use { bmp.compress(Bitmap.CompressFormat.JPEG, 92, it) }
+                caps.append(cap).append('\n')
+            }
+        }
+        fun allViews(v: View, out: MutableList<View> = ArrayList()): MutableList<View> {
+            out.add(v); if (v is android.view.ViewGroup) for (i in 0 until v.childCount) allViews(v.getChildAt(i), out); return out
+        }
+        fun rowFor(root: View, label: String): View? {
+            val tv = allViews(root).firstOrNull { it is android.widget.TextView && it.text.toString() == label } ?: return null
+            var p: View? = tv
+            while (p != null && !(p.isClickable && p.isFocusable)) p = p.parent as? View
+            return p
+        }
+        val T0 = "Wi-Fi page (sample networks)"
+        snap(T0, 8)
+        val majlis = rowFor(act.window.decorView, "Majlis")!!
+        // Walk focus down the list with the real focus system.
+        val ids = listOf("Home-5G", "Majlis")
+        for (name in ids) { rowFor(act.window.decorView, name)?.requestFocus(); org.robolectric.shadows.ShadowLooper.idleMainLooper(300, java.util.concurrent.TimeUnit.MILLISECONDS); snap("Selecting a network", 5) }
+        majlis.performClick()
+        org.robolectric.shadows.ShadowLooper.idleMainLooper(1, java.util.concurrent.TimeUnit.SECONDS)
+        snap("Password dialog opens", 8)
+        val dlg = SettingsActivity::class.java.getDeclaredField("activeDialog").apply { isAccessible = true }.get(act) as android.app.Dialog
+        val dv = dlg.window!!.decorView
+        val field = findFirst(dv, android.widget.EditText::class.java)!!
+        val kb = findFirst(dv, OnScreenKeyboard::class.java)!!
+        kb.requestFocus()
+        val rowsM = OnScreenKeyboard::class.java.getDeclaredMethod("rows").apply { isAccessible = true }
+        val fr = OnScreenKeyboard::class.java.getDeclaredField("focusRow").apply { isAccessible = true }
+        val fc = OnScreenKeyboard::class.java.getDeclaredField("focusCol").apply { isAccessible = true }
+        fun press(match: (Any) -> Boolean) {
+            val rows = rowsM.invoke(kb) as List<*>
+            for ((ri, row) in rows.withIndex()) for ((ci, k) in (row as List<*>).withIndex()) if (match(k!!)) {
+                fr.setInt(kb, ri); fc.setInt(kb, ci); kb.invalidate(); snap("Typing the password on the on-screen keyboard", 2)
+                kb.onKeyUp(android.view.KeyEvent.KEYCODE_DPAD_CENTER, android.view.KeyEvent(android.view.KeyEvent.ACTION_UP, android.view.KeyEvent.KEYCODE_DPAD_CENTER))
+                snap("Typing the password on the on-screen keyboard", 2)
+                return
+            }
+        }
+        fun text(k: Any) = k.javaClass.getDeclaredField("text").apply { isAccessible = true }.get(k) as String?
+        fun id(k: Any) = k.javaClass.getDeclaredField("id").apply { isAccessible = true }.get(k) as String?
+        for (ch in "majlis2024") press { text(it) == ch.toString() }
+        press { id(it) == "eye" }
+        snap("Showing the password", 8)
+        press { id(it) == "eye" }
+        // Connect: the dialog's primary button, which runs the app's real connect path.
+        val btn = allViews(dv).firstOrNull { it is android.widget.TextView && it.text.toString() == I18n.text(R.string.wifi_connect) }!!
+        snap("Pressing Connect", 6)
+        connectedTo("Home-5G")
+        btn.performClick()
+        org.robolectric.shadows.ShadowLooper.idleMainLooper(300, java.util.concurrent.TimeUnit.MILLISECONDS)
+        snap("Connecting (sample: simulated connection)", 14)
+        connectedTo("Majlis")
+        org.robolectric.shadows.ShadowLooper.idleMainLooper(5, java.util.concurrent.TimeUnit.SECONDS)
+        snap("Connected (sample: simulated connection)", 24)
+        File(dir, "captions.txt").writeText(caps.toString())
+        println("FRAMES " + n + " field=" + field.text)
+    }
+
+    @Test @Config(sdk = [34], qualifiers = "ar-rSA-w960dp-h540dp-land-xhdpi")
+    fun renderHeritageSaver() {
+        val ctx = ApplicationProvider.getApplicationContext<android.app.Application>()
+        val dir = File("/tmp/hframes").also { it.deleteRecursively(); it.mkdirs() }
+        var now = 0L
+        val v = HeritageView(ctx)
+        v.timeSource = { now }
+        v.slideMillis = 6000
+        v.measure(View.MeasureSpec.makeMeasureSpec(1920, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY))
+        v.layout(0, 0, 1920, 1080)
+        v.start()
+        val bmp = Bitmap.createBitmap(1920, 1080, Bitmap.Config.ARGB_8888)
+        val cv = Canvas(bmp)
+        var n = 0
+        val total = 6000L * v.slideCount()
+        while (now < total) {
+            v.draw(cv)
+            FileOutputStream(File(dir, "f%04d.jpg".format(java.util.Locale.US, n++))).use { bmp.compress(Bitmap.CompressFormat.JPEG, 90, it) }
+            now += 125
+        }
+        println("HFRAMES " + n)
     }
 }

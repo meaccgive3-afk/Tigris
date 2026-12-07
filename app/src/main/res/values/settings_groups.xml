@@ -21,6 +21,12 @@
     <string name="settings_home_guard_section">Home screen &amp; debugging</string>
     <string name="settings_tv_section">TV</string>
     <string name="saver_content_clock">Clock</string>
+    <string name="saver_content_heritage">Heritage slides</string>
+    <string name="heritage_pride">عزنا بطبعنا</string>
+    <string name="heritage_alhamdulillah">الحمد لله</string>
+    <string name="heritage_subhan">سبحان الله وبحمده</string>
+    <string name="heritage_homeland">وطن نفخر به</string>
+    <string name="heritage_mashallah">ما شاء الله</string>
     <string name="clock_saver_style">Clock style</string>
     <string name="clock_saver_style_help">Neon tubes, flip cards, an LCD panel or large minimal type. Left and right on the remote also switch styles while the clock is showing.</string>
     <string name="clock_saver_neon">Neon</string>
