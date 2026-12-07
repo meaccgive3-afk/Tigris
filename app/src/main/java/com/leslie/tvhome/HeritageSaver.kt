@@ -42,7 +42,7 @@ class HeritageView(ctx: Context) : View(ctx) {
     /** Cross-dissolve length; kept below half the slide so a photo always has quiet time. */
     private val fadeMillis get() = minOf(3500L, slideMillis * 45 / 100)
 
-    private class Item(val file: String, val phrase: Int, val credit: String)
+    private class Item(val file: String, val phrase: Int, val credit: String, val art: Boolean = false)
 
     private val items: List<Item> = run {
         val phrases = mapOf(
@@ -50,18 +50,27 @@ class HeritageView(ctx: Context) : View(ctx) {
             "h4" to R.string.heritage_beauty, "h5" to R.string.heritage_subhan, "h6" to R.string.heritage_mashallah,
             "h9" to R.string.heritage_heritage)
         val arr = runCatching { JSONArray(ctx.assets.open("heritage/credits.json").bufferedReader().use { it.readText() }) }.getOrNull()
-        (0 until (arr?.length() ?: 0)).mapNotNull { i ->
+        val all = (0 until (arr?.length() ?: 0)).mapNotNull { i ->
             val o = arr!!.getJSONObject(i)
             val f = o.getString("file")
-            val phrase = phrases[f.removeSuffix(".jpg")] ?: return@mapNotNull null
-            Item(f, phrase, "Photo: " + o.optString("author").substringBefore(" from ") + " · " + o.optString("license") + " · Wikimedia Commons")
+            val art = o.optString("kind") == "art"
+            val phrase = if (art) 0 else (phrases[f.removeSuffix(".jpg")] ?: return@mapNotNull null)
+            Item(f, phrase, (if (art) "Artwork: " else "Photo: ") + o.optString("author").substringBefore(" from ") + " · " + o.optString("license") + " · Wikimedia Commons", art)
         }
+        // Finished calligraphy artwork is mixed in between the photos.
+        val photos = all.filter { !it.art }; val arts = all.filter { it.art }
+        val mixed = ArrayList<Item>()
+        var ai = 0
+        photos.forEachIndexed { i, ph -> mixed.add(ph); if (i % 2 == 0 && ai < arts.size) mixed.add(arts[ai++]) }
+        while (ai < arts.size) mixed.add(arts[ai++])
+        mixed
     }
 
     private var origin = timeSource()
     private var shift = 0
     private var running = false
     private val cache = HashMap<Int, Bitmap>()
+    private val blurred = HashMap<Int, Bitmap>()
     private val pending = HashSet<Int>()
     private val io = Executors.newSingleThreadExecutor()
     private val matrix = Matrix()
@@ -76,7 +85,7 @@ class HeritageView(ctx: Context) : View(ctx) {
 
     fun slideCount() = items.size
     fun start() { running = true; origin = timeSource(); preload(0); preload(1); invalidate() }
-    fun stop() { running = false; io.shutdownNow(); cache.clear() }
+    fun stop() { running = false; io.shutdownNow(); cache.clear(); blurred.clear() }
     fun jump(dir: Int) { shift += dir; origin = timeSource(); invalidate() }
 
     private fun bitmap(i: Int): Bitmap? {
@@ -125,7 +134,8 @@ class HeritageView(ctx: Context) : View(ctx) {
             }
         }
         c.restore()
-        shade(c, w, h)
+        val artW = (if (items[k].art) 1f - f else 0f) + (if (items[next].art) f else 0f)
+        shade(c, w, h, 1f - artW.coerceIn(0f, 1f))
         // Titles fade in a beat after their photo and out before it leaves.
         val inK = smooth(((u + X) / 1000f - 1.2f) / 1.6f)
         label(c, k, w, h, inK * (1f - smooth(f * 2.2f)))
@@ -137,6 +147,7 @@ class HeritageView(ctx: Context) : View(ctx) {
 
     /** Cover-fits the picture, zooms 1.05 to 1.17 and pans across its own slack over [progress] 0..1. */
     private fun drawPhoto(c: Canvas, b: Bitmap, w: Float, h: Float, progress: Float, index: Int) {
+        if (items[index].art && Math.abs(b.width.toFloat() / b.height / (w / h) - 1f) > 0.03f) { drawArt(c, b, w, h, progress, index); return }
         val base = maxOf(w / b.width, h / b.height)
         val zoomIn = index % 2 == 0
         val t = progress.coerceIn(0f, 1f)
@@ -153,20 +164,39 @@ class HeritageView(ctx: Context) : View(ctx) {
         c.drawBitmap(b, matrix, photo)
     }
 
-    private fun shade(c: Canvas, w: Float, h: Float) {
+    /** Finished artwork is shown whole (never cropped) over a soft, dimmed blow-up of itself. */
+    private fun drawArt(c: Canvas, b: Bitmap, w: Float, h: Float, progress: Float, index: Int) {
+        val t = progress.coerceIn(0f, 1f)
+        val small = blurred.getOrPut(index) { Bitmap.createScaledBitmap(b, 24, maxOf(1, 24 * b.height / b.width), true) }
+        val cover = maxOf(w / small.width, h / small.height) * 1.1f
+        matrix.reset(); matrix.postScale(cover, cover)
+        matrix.postTranslate((w - small.width * cover) / 2f, (h - small.height * cover) / 2f)
+        c.drawBitmap(small, matrix, photo)
+        p.style = Paint.Style.FILL; p.color = Color.argb(110, 0, 0, 0); c.drawRect(0f, 0f, w, h, p)
+        val fit = minOf(w * 0.94f / b.width, h * 0.90f / b.height)
+        val z = if (index % 2 == 0) 1f + 0.06f * t else 1.06f - 0.06f * t
+        val s = fit * z
+        matrix.reset(); matrix.postScale(s, s)
+        matrix.postTranslate((w - b.width * s) / 2f, (h - b.height * s) / 2f - h * 0.015f)
+        c.drawBitmap(b, matrix, photo)
+    }
+
+    private fun shade(c: Canvas, w: Float, h: Float, amount: Float) {
+        if (amount <= 0.01f) return
         if (scrim == null) {
             scrim = LinearGradient(0f, h * 0.45f, 0f, h, Color.TRANSPARENT, Color.argb(190, 0, 0, 0), Shader.TileMode.CLAMP)
             vignette = RadialGradient(w / 2, h / 2, w * 0.75f, Color.TRANSPARENT, Color.argb(110, 0, 0, 0), Shader.TileMode.CLAMP)
         }
         p.style = Paint.Style.FILL
-        p.shader = vignette; c.drawRect(0f, 0f, w, h, p)
-        p.shader = scrim; c.drawRect(0f, h * 0.45f, w, h, p); p.shader = null
+        p.alpha = (255 * amount).toInt(); p.shader = vignette; c.drawRect(0f, 0f, w, h, p)
+        p.shader = scrim; c.drawRect(0f, h * 0.45f, w, h, p); p.shader = null; p.alpha = 255
     }
 
     private fun label(c: Canvas, i: Int, w: Float, h: Float, alpha: Float) {
         if (alpha <= 0.01f) return
         val it = items[i]
         val a = (255 * alpha).toInt()
+        if (it.art) { credit.typeface = Fonts.inter(context, 400, 14f); credit.textSize = h * 0.0185f; credit.color = Color.argb((200 * alpha).toInt(), 255, 255, 255); credit.setShadowLayer(4f, 0f, 1f, Color.argb((200 * alpha).toInt(), 0, 0, 0)); c.drawText(it.credit, w / 2, h - h * 0.02f, credit); credit.clearShadowLayer(); return }
         val size = h * 0.105f
         txt.typeface = Fonts.inter(context, 700, 32f)
         txt.textSize = size
